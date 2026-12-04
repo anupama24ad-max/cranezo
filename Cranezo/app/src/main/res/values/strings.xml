@@ -1116,4 +1116,5 @@
     <string name="fh_time_over">Booked time is over</string>
     <string name="fh_total_price">Total price</string>
     <string name="fh_until">%1$s · until %2$s</string>
+    <string name="splash_tagline" translatable="false">Lift. Build. Move Smarter Together</string>
 </resources>

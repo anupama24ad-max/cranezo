@@ -148,6 +148,6 @@ dependencies {
 
 
     implementation(libs.coil.compose)
-    // animated logo loader (res/raw/cranezo_loader.gif)
+    // animated logo loader (res/raw/cranezo_loader.webp)
     implementation(libs.coil.gif)
 }

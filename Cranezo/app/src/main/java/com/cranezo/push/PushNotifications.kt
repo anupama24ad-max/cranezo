@@ -105,7 +105,7 @@ object PushNotifications {
             .getPendingIntent(requestCode, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
         val builder = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_cranezo)
             .setColor(ContextCompat.getColor(context, R.color.push_accent))
             .setContentTitle(title)
             .setContentText(body)

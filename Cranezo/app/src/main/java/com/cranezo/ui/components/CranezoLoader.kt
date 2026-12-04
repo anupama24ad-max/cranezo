@@ -15,41 +15,41 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.ImageLoader
 import coil.compose.AsyncImage
-import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.request.ImageRequest
 import com.cranezo.R
 
-/** One image loader that can play GIFs, shared by every loader on screen (the animation is decoded once) */
+/** One image loader that can play the animation, shared by every loader on screen (it is decoded once) */
 private object LoaderImageLoader {
     @Volatile private var instance: ImageLoader? = null
 
     fun get(context: Context): ImageLoader = instance ?: synchronized(this) {
         instance ?: ImageLoader.Builder(context.applicationContext)
-            .components {
-                // Android 9+ plays GIFs natively; older phones use Coil's own decoder
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) add(ImageDecoderDecoder.Factory()) else add(GifDecoder.Factory())
-            }
+            .components { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) add(ImageDecoderDecoder.Factory()) }
             .build()
             .also { instance = it }
     }
 }
 
 /**
- * The Cranezo logo animation (res/raw/cranezo_loader.gif), used instead of a spinner while a page loads.
- * [height] is the height of the logo; it is small on purpose (the picture is 3:4, so 72dp high is 54dp wide).
+ * The Cranezo logo animation (res/raw/cranezo_loader.webp), used instead of a spinner while a page loads.
+ * Phones older than Android 9 cannot play animated WebP, so they show the still logo.
+ * [height] is the height of the picture; its width is 2.5 times that.
  */
 @Composable
 fun CranezoLoader(modifier: Modifier = Modifier, height: Dp = 72.dp) {
     val context = LocalContext.current
     val loader = remember(context) { LoaderImageLoader.get(context) }
-    val request = remember(context) { ImageRequest.Builder(context).data(R.raw.cranezo_loader).build() }
+    val request = remember(context) {
+        val picture = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) R.raw.cranezo_loader else R.drawable.cranezo_logo_full
+        ImageRequest.Builder(context).data(picture).build()
+    }
     AsyncImage(
         model = request,
         imageLoader = loader,
         contentDescription = null,
         contentScale = ContentScale.Fit,
-        modifier = modifier.size(width = height * 0.75f, height = height)
+        modifier = modifier.size(width = height * 2.5f, height = height)
     )
 }
 
