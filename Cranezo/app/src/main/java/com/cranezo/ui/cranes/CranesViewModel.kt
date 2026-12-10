@@ -109,6 +109,7 @@ class CranesViewModel @Inject constructor(
 
             is CranesIntent.HourlyRateChanged -> updateForm { it.copy(hourlyRate = intent.value) }
             is CranesIntent.MinimumHoursChanged -> updateForm { it.copy(minimumHours = intent.value) }
+            is CranesIntent.DiscountsChanged -> updateForm { it.copy(discounts = intent.rows) }
             is CranesIntent.OperatorSelected -> updateForm { it.copy(operator = intent.operator) }
             is CranesIntent.AvailabilityChanged -> updateForm { it.copy(availability = intent.value) }
 
@@ -437,6 +438,7 @@ class CranesViewModel @Inject constructor(
             }
             put("hourly_rate", f.hourlyRate.trim().toDouble())
             f.minimumHours.trim().toIntOrNull()?.let { put("minimum_hours", it) }
+            put("hour_discounts", discountsArray(f.discounts))
             putIfPresent("operator_id", f.operator?.id)
             put("availability_status", f.availability)
             put("photos", photoPaths(f))
@@ -463,6 +465,17 @@ class CranesViewModel @Inject constructor(
                     showError(errorText(message))
                 })
         }
+    }
+
+    /** Rows with both boxes filled; the server checks the rest and explains what is wrong */
+    private fun filledDiscounts(rows: List<com.cranezo.ui.cranes.model.DiscountRow>) = rows.mapNotNull { row ->
+        val hours = row.hours.toIntOrNull()
+        val value = row.value.toDoubleOrNull()
+        if (hours != null && value != null) com.cranezo.ui.cranes.model.HourDiscount(hours, row.type, value) else null
+    }.sortedBy { it.hours }
+
+    private fun discountsArray(rows: List<com.cranezo.ui.cranes.model.DiscountRow>) = JSONArray().apply {
+        filledDiscounts(rows).forEach { put(JSONObject().put("hours", it.hours).put("type", it.type).put("value", it.value)) }
     }
 
     private fun photoPaths(form: CraneForm) = JSONArray(form.photos.mapNotNull { it.path })
@@ -507,6 +520,13 @@ class CranesViewModel @Inject constructor(
                     longitude = crane.longitude,
                     hourlyRate = crane.hourly_rate?.let { r -> if (r % 1.0 == 0.0) r.toLong().toString() else r.toString() }.orEmpty(),
                     minimumHours = crane.minimum_hours?.toString().orEmpty(),
+                    discounts = crane.hour_discounts.orEmpty().map { d ->
+                        com.cranezo.ui.cranes.model.DiscountRow(
+                            hours = d.hours?.toString().orEmpty(),
+                            type = d.type ?: com.cranezo.ui.cranes.model.DiscountRow.PERCENT,
+                            value = d.value?.let { v -> if (v % 1.0 == 0.0) v.toLong().toString() else v.toString() }.orEmpty()
+                        )
+                    },
                     operator = crane.operator?.let { op ->
                         com.cranezo.ui.cranes.model.Operator(
                             id = op.id, member_id = op.member_id, full_name = op.full_name,
@@ -550,6 +570,9 @@ class CranesViewModel @Inject constructor(
         val rate = f.hourlyRate.trim().toDouble()
         if (rate != o.hourly_rate) body.put("hourly_rate", rate)
         f.minimumHours.trim().toIntOrNull()?.let { if (it != o.minimum_hours) body.put("minimum_hours", it) }
+        if (filledDiscounts(f.discounts) != o.hour_discounts.orEmpty().sortedBy { it.hours }) {
+            body.put("hour_discounts", discountsArray(f.discounts))
+        }
         // The API has no way to clear the operator, so only a chosen one is sent
         f.operator?.id?.let { if (it != o.operator?.id) body.put("operator_id", it) }
         if (f.availability != o.availability_status) body.put("availability_status", f.availability)

@@ -20,6 +20,10 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 # ---- Cranezo ----
+# Crashlytics: keep file names and line numbers so crash reports are readable
+-keepattributes SourceFile,LineNumberTable
+-keep public class * extends java.lang.Exception
+
 # API models are read and written by Gson through reflection: keep their field names.
 -keepclassmembers class com.cranezo.** { <fields>; }
 -keep class com.cranezo.**.model.** { *; }

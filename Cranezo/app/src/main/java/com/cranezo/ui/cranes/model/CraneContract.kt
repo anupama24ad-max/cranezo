@@ -19,6 +19,14 @@ data class DocumentEntry(
     val expiry: String = ""
 )
 
+/** One discount row of the form, as typed */
+data class DiscountRow(val hours: String = "", val type: String = PERCENT, val value: String = "") {
+    companion object {
+        const val PERCENT = "percent"
+        const val AMOUNT = "amount"
+    }
+}
+
 /** What the owner has typed in the Add / Edit Crane form. Ids come from the form-options API. */
 data class CraneForm(
     val craneTypeId: Int? = null,
@@ -31,6 +39,7 @@ data class CraneForm(
     val longitude: Double? = null,
     val hourlyRate: String = "",
     val minimumHours: String = "",
+    val discounts: List<DiscountRow> = emptyList(),
     val operator: Operator? = null,
     val availability: Int = Availability.AVAILABLE,
     // The first photo is the cover photo
@@ -110,6 +119,7 @@ sealed interface CranesIntent {
     data class GpsLocationFound(val location: String?, val latitude: Double, val longitude: Double) : CranesIntent
     data class HourlyRateChanged(val value: String) : CranesIntent
     data class MinimumHoursChanged(val value: String) : CranesIntent
+    data class DiscountsChanged(val rows: List<DiscountRow>) : CranesIntent
     data class OperatorSelected(val operator: Operator?) : CranesIntent
     data class AvailabilityChanged(val value: Int) : CranesIntent
 

@@ -9,6 +9,7 @@ plugins {
     id("kotlin-kapt")
     id("dagger.hilt.android.plugin")
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 val defaultToken = project.findProperty("defaultToken") ?: "default_value_if_not_found"
@@ -145,6 +146,9 @@ dependencies {
     // Firebase Cloud Messaging (push notifications)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-messaging")
+    // Crash reports, and Google Analytics (screens and breadcrumbs that lead to a crash)
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
 
 
     implementation(libs.coil.compose)

@@ -1101,4 +1101,14 @@
     <string name="crane_operator_save">ఆపరేటర్‌ను జోడించండి</string>
     <string name="crane_operator_owner_added">మీరు జోడించారు</string>
     <string name="crane_operator_registered">నమోదైంది</string>
+    <string name="disc_title">ఎక్కువ సమయం బుకింగ్‌పై తగ్గింపు</string>
+    <string name="disc_hint">ఐచ్ఛికం. ఎక్కువ గంటలు బుక్ చేసే కస్టమర్లు తక్కువ చెల్లిస్తారు.</string>
+    <string name="disc_from_hours">ఎన్ని గంటల నుండి</string>
+    <string name="disc_percent_off">శాతం తగ్గింపు</string>
+    <string name="disc_amount_off">₹ తగ్గింపు</string>
+    <string name="disc_remove">తొలగించు</string>
+    <string name="disc_add">+ తగ్గింపు జోడించు</string>
+    <string name="disc_customers_see">కస్టమర్లకు కనిపించేది</string>
+    <string name="disc_hours">%1$d గంటలు</string>
+    <string name="disc_save">%1$s ఆదా</string>
 </resources>

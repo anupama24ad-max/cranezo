@@ -12,6 +12,8 @@ data class RequestEstimate(
     val found: Int? = null,
     val search_radius_km: Double? = null,
     val hours: Int? = null,
+    // the lowest price nearby for each number of hours, with the saving for booking longer
+    val hour_options: List<com.cranezo.ui.cranes.model.HourPrice>? = null,
     val price_range: AmountRange? = null,
     val distance_charge_range: AmountRange? = null,
     // crane hire + travel charge, and how far the nearest free crane is

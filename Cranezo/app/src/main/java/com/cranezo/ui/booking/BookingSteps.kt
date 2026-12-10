@@ -786,6 +786,14 @@ private fun StepEstimateCard(vm: BookingViewModel?, state: BookingUiState) {
         vm.requestBody()?.let { rvm.estimate(it) }
     }
     val e = rs.estimate
+    // tap a card to book that many hours: "2 hrs this much, 3 hrs this much, you save this"
+    val options = e?.hour_options.orEmpty()
+    if (state.durationType == "hours" && options.any { (it.discount_amount ?: 0.0) > 0 }) {
+        com.cranezo.ui.cranes.components.HourPriceStrip(options, selected = state.hours) {
+            vm.onIntent(BookingIntent.HoursChanged(it))
+        }
+        Spacer(modifier = Modifier.height(dimen_10))
+    }
     GlassCard(contentPadding = dimen_14) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconBadge(icon = Icons.Default.CurrencyRupee, accent = AmberPrimary, size = dimen_36, filled = true)

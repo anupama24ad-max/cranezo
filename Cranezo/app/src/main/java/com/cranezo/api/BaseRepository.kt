@@ -59,6 +59,10 @@ suspend inline fun <T> safeApiCall(
 
     } catch (e: Exception) {
         e.printStackTrace()
+        // a network problem is normal; anything else is a bug worth seeing in Crashlytics
+        if (e !is IOException && e !is HttpException && e !is kotlinx.coroutines.CancellationException) {
+            com.cranezo.utils.CrashReporter.record(e)
+        }
         when (e) {
             is HttpException -> {
                 Log.e("TAG", "HttpException :${e} ")

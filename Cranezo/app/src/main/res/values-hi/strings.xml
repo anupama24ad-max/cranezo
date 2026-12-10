@@ -1101,4 +1101,14 @@
     <string name="crane_operator_save">ऑपरेटर जोड़ें</string>
     <string name="crane_operator_owner_added">आपने जोड़ा</string>
     <string name="crane_operator_registered">पंजीकृत</string>
+    <string name="disc_title">लंबी बुकिंग पर छूट</string>
+    <string name="disc_hint">वैकल्पिक। ज़्यादा घंटे बुक करने वाले ग्राहक कम भुगतान करते हैं।</string>
+    <string name="disc_from_hours">कितने घंटे से</string>
+    <string name="disc_percent_off">प्रतिशत छूट</string>
+    <string name="disc_amount_off">₹ छूट</string>
+    <string name="disc_remove">हटाएँ</string>
+    <string name="disc_add">+ छूट जोड़ें</string>
+    <string name="disc_customers_see">ग्राहकों को दिखेगा</string>
+    <string name="disc_hours">%1$d घंटे</string>
+    <string name="disc_save">%1$s बचाएँ</string>
 </resources>

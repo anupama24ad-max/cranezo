@@ -1116,5 +1116,14 @@
     <string name="fh_time_over">Booked time is over</string>
     <string name="fh_total_price">Total price</string>
     <string name="fh_until">%1$s · until %2$s</string>
-    <string name="splash_tagline" translatable="false">Lift. Build. Move Smarter Together</string>
+    <string name="disc_title">Discount for longer bookings</string>
+    <string name="disc_hint">Optional. Customers who book more hours pay less.</string>
+    <string name="disc_from_hours">From hours</string>
+    <string name="disc_percent_off">Percent off</string>
+    <string name="disc_amount_off">₹ off</string>
+    <string name="disc_remove">Remove</string>
+    <string name="disc_add">+ Add discount</string>
+    <string name="disc_customers_see">Customers will see</string>
+    <string name="disc_hours">%1$d hrs</string>
+    <string name="disc_save">Save %1$s</string>
 </resources>

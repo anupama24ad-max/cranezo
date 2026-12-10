@@ -1,9 +1,11 @@
 package com.cranezo.utils
 
 import android.util.Log
+import com.cranezo.BuildConfig
 
 object CLog {
-   private val isLoggingAvailable = true
+   // release builds log nothing: messages include server addresses and responses
+   private val isLoggingAvailable = BuildConfig.DEBUG
    @JvmStatic fun d(TAG: String, msg: String) {
        if (isLoggingAvailable) {
            Log.d(TAG, msg)

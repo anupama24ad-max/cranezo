@@ -247,6 +247,12 @@ private fun DetailsContent(crane: Crane, onManageDocuments: () -> Unit) {
             }
         }
 
+        // Longer bookings, lower price (only when the owner set discounts)
+        if (!crane.hour_discounts.isNullOrEmpty()) {
+            Textview(text = stringResource(R.string.disc_title), size = font_15, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+            com.cranezo.ui.cranes.components.HourPriceStrip(crane.hour_prices.orEmpty())
+        }
+
         OperatorCard(crane)
 
         // Documents

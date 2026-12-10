@@ -31,6 +31,9 @@ data class Crane(
     val longitude: Double? = null,
     val hourly_rate: Double? = null,
     val minimum_hours: Int? = null,
+    val hour_discounts: List<HourDiscount>? = null,
+    // what the crane costs for the minimum booking and for each discounted length
+    val hour_prices: List<HourPrice>? = null,
     val availability_status: Int? = null,
     val availability_label: String? = null,
     val approval_status: Int? = null,
@@ -116,4 +119,15 @@ data class Operator(
     val is_online: Boolean? = null,
     // the monthly wage the owner pays (0 = paid per job)
     val monthly_salary: Double? = null
+)
+
+/** "From [hours] hours, [value] percent (or rupees) off" */
+data class HourDiscount(val hours: Int? = null, val type: String? = null, val value: Double? = null)
+
+data class HourPrice(
+    val hours: Int? = null,
+    val regular_price: Double? = null,
+    val discount_amount: Double? = null,
+    val discount_percent: Double? = null,
+    val price: Double? = null
 )

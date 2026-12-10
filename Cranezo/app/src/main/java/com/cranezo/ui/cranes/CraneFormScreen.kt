@@ -436,6 +436,13 @@ fun CraneFormScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
+                    Spacer(modifier = Modifier.height(dimen_14))
+                    com.cranezo.ui.cranes.components.HourDiscountEditor(
+                        rate = form.hourlyRate,
+                        minimumHours = form.minimumHours,
+                        rows = form.discounts,
+                        onChange = { onIntent(CranesIntent.DiscountsChanged(it)) }
+                    )
                 }
 
                 // No operator here: the owner chooses the operator for each job after a customer books

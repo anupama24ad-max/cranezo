@@ -70,7 +70,15 @@ class Cranezo : Application(), Application.ActivityLifecycleCallbacks, coil.Imag
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { com.cranezo.update.AppUpdate.check(repo) }
         }
     }
-    override fun onActivityResumed(activity: Activity) {}
+    override fun onActivityResumed(activity: Activity) {
+        // read on every screen, so it follows login, logout and role switches
+        val signedIn = sm.isUserLoggedIn()
+        com.cranezo.utils.CrashReporter.setUser(
+            if (signedIn) sm.getData(AppStrings.SessionValues.userId, "") else "",
+            if (signedIn) sm.getUserRole() else "signed out"
+        )
+        com.cranezo.utils.CrashReporter.log("Screen: " + activity.javaClass.simpleName)
+    }
     override fun onActivityPaused(activity: Activity) {}
     override fun onActivityStopped(activity: Activity) {
         started = (started - 1).coerceAtLeast(0)
