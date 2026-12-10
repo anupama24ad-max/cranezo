@@ -128,7 +128,7 @@ fun GlassFieldBox(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
-            .glassEffect(RoundedCornerShape(dimen_14))
+            .glassEffect(RoundedCornerShape(dimen_14), inset = true)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(horizontal = dimen_12),
         verticalAlignment = verticalAlignment,

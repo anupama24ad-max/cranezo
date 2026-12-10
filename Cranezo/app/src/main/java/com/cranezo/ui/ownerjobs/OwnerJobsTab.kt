@@ -163,7 +163,6 @@ fun OwnerJobsTab(
                                 .weight(1f)
                                 .clip(RoundedCornerShape(dimen_14))
                                 .background(if (selected) AmberPrimary.copy(alpha = 0.18f) else appColors.subtleFill)
-                                .border(dimen_1, if (selected) AmberPrimary else Color.Transparent, RoundedCornerShape(dimen_14))
                                 .clickable { onIntent(OwnerJobsIntent.SelectTab(key)) }
                                 .padding(vertical = dimen_10, horizontal = dimen_4),
                             horizontalAlignment = Alignment.CenterHorizontally

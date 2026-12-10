@@ -851,6 +851,7 @@
     <string name="sp_close_request">అభ్యర్థన ముగించండి</string>
     <string name="sp_msg_closed">అభ్యర్థన ముగిసింది</string>
     <string name="ch_welcome">స్వాగతం</string>
+    <string name="ch_pick_crane">మీకు ఏ క్రేన్ కావాలి?</string>
     <string name="ch_no_recent">ఇంకా బుకింగ్‌లు లేవు. మీ మొదటి క్రేన్ బుక్ చేయండి</string>
 
     <!-- Simplified operator flow, customer timer, push channels -->

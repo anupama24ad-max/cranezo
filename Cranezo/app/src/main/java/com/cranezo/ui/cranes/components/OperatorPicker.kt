@@ -197,8 +197,7 @@ private fun OperatorRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) AmberPrimary.copy(alpha = 0.12f) else appColors.subtleFill)
-            .border(dimen_1, if (selected) AmberPrimary else appColors.subtleBorder, shape)
+            .background(if (selected) AmberPrimary.copy(alpha = 0.20f) else appColors.subtleFill)
             .clickable { onClick() }
             .padding(dimen_10),
         verticalAlignment = Alignment.CenterVertically

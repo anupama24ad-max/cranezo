@@ -851,6 +851,7 @@
     <string name="sp_close_request">अनुरोध बंद करें</string>
     <string name="sp_msg_closed">अनुरोध बंद हो गया</string>
     <string name="ch_welcome">स्वागत है</string>
+    <string name="ch_pick_crane">आपको कौन सी क्रेन चाहिए?</string>
     <string name="ch_no_recent">अभी कोई बुकिंग नहीं। अपनी पहली क्रेन बुक करें</string>
 
     <!-- Simplified operator flow, customer timer, push channels -->

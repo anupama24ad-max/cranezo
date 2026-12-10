@@ -219,8 +219,7 @@ private fun RoleRow(acc: RoleAccount, busy: Boolean, enabled: Boolean, onClick: 
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (current) AmberPrimary.copy(alpha = 0.10f) else appColors.subtleFill)
-            .border(if (current) dimen_1 else 0.dp, if (current) AmberPrimary else Color.Transparent, shape)
+            .background(if (current) AmberPrimary.copy(alpha = 0.20f) else appColors.subtleFill)
             .clickable(enabled = enabled && !current && !blocked, onClick = onClick)
             .padding(dimen_12),
         verticalAlignment = Alignment.CenterVertically

@@ -91,6 +91,11 @@ class BookingActivity :
 
         private const val EXTRA_BOOKING = "booking_id"
         private const val EXTRA_TRACK = "open_track"
+        private const val EXTRA_CRANE_TYPE = "crane_type"
+
+        /** Book a Crane with the type already chosen (tapped on Home): opens at step 2, Back goes to step 1 */
+        fun typeIntent(context: Context, craneTypeId: Int): Intent =
+            intent(context).putExtra(EXTRA_CRANE_TYPE, craneTypeId)
 
         /** Opens the live tracking of one booking (from a "crane is on the way" notice) */
         fun trackIntent(context: Context, bookingId: String): Intent =
@@ -173,6 +178,9 @@ class BookingActivity :
             }
         }
 
+        // a crane type tapped on Home: choose it and move on to its sizes (only once, not again after rotating)
+        var typeApplied by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+
         // Back to an earlier step of the same flow
         val backTo: (String) -> Unit = { route -> nav.popBackStack(route, inclusive = false) }
 
@@ -186,6 +194,17 @@ class BookingActivity :
                 nav.navigate(BookingRoutes.CAPACITY)
                 nav.navigate(BookingRoutes.LOCATION)
                 nav.navigate(BookingRoutes.DATETIME)
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            val type = intent.getIntExtra(EXTRA_CRANE_TYPE, -1)
+            if (type != -1 && !typeApplied) {
+                typeApplied = true
+                vm.onIntent(BookingIntent.SelectCraneType(type))
+                vm.onIntent(BookingIntent.LoadOptions)
+                androidx.compose.runtime.withFrameNanos { } // the screens below must be set up before moving
+                nav.navigate(BookingRoutes.CAPACITY)
             }
         }
 

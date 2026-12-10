@@ -71,8 +71,7 @@ private fun MethodRow(selected: Boolean, title: Int, sub: Int, icon: @Composable
     val shape = RoundedCornerShape(dimen_16)
     Row(
         modifier = Modifier.fillMaxWidth().clip(shape)
-            .background(if (selected) AmberPrimary.copy(alpha = 0.12f) else appColors.subtleFill)
-            .border(dimen_1, if (selected) AmberPrimary else appColors.textHint.copy(alpha = 0.2f), shape)
+            .background(if (selected) AmberPrimary.copy(alpha = 0.18f) else appColors.subtleFill)
             .clickable { onClick() }.padding(dimen_14),
         verticalAlignment = Alignment.CenterVertically
     ) {

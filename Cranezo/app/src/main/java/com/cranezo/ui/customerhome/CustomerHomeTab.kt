@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -63,6 +64,7 @@ import com.cranezo.ui.components.ShimmerImage
 import com.cranezo.R
 import com.cranezo.ui.booking.BookingActivity
 import com.cranezo.ui.booking.BookingRoutes
+import com.cranezo.ui.booking.model.BookingChoice
 import com.cranezo.ui.booking.components.BookingTag
 import com.cranezo.ui.booking.model.MyJobCrane
 import com.cranezo.ui.booking.model.MyJobItem
@@ -132,13 +134,17 @@ private val previewHome = CustomerHome(
     )
 )
 
+private val previewTypes = listOf("Mobile Crane", "Crawler Crane", "Tower Crane")
+    .mapIndexed { i, name -> BookingChoice(id = i + 1, name = name) }
+
 @Preview(showBackground = true, heightDp = 900)
 @Composable
 fun CustomerHomeTab(
     vm: CustomerHomeViewModel? = null,
     onProfile: () -> Unit = {}
 ) {
-    val state = vm?.uiState?.collectAsStateWithLifecycle()?.value ?: CustomerHomeState(home = previewHome, loaded = true)
+    val state = vm?.uiState?.collectAsStateWithLifecycle()?.value
+        ?: CustomerHomeState(home = previewHome, loaded = true, craneTypes = previewTypes)
     val context = LocalContext.current
     // On opening and whenever the app comes back to the foreground
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm?.refresh() }
@@ -148,6 +154,8 @@ fun CustomerHomeTab(
 
     com.cranezo.ui.mainhome.components.HomeScreenColumn(
         spacing = dimen_12,
+        footerLight = R.drawable.home_footer_customer_light,
+        footerDark = R.drawable.home_footer_customer_dark,
         hero = {
             val name = home?.greeting_name?.takeIf { it.isNotBlank() }
             HomeHeader(
@@ -167,6 +175,9 @@ fun CustomerHomeTab(
 
         // the order happening now comes first, before anything else on Home
         home?.current_order?.let { CurrentOrderCard(it) }
+
+        // one tap on a crane starts the booking with that type already chosen
+        CraneTypePicker(state.craneTypes) { id -> context.startActivity(BookingActivity.typeIntent(context, id)) }
 
         BannerCarousel(home?.banners.orEmpty().sortedBy { it.sort_order ?: 0 }) { runBannerAction(context, it, onProfile) }
 
@@ -194,7 +205,7 @@ fun CustomerHomeTab(
                         Spacer(modifier = Modifier.height(dimen_10))
                         Textview(item.title.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold, maxLines = 2)
                         Spacer(modifier = Modifier.height(dimen_2))
-                        Textview(item.subtitle.orEmpty(), size = font_11, color = appColors.textSecondary, maxLines = 2)
+                        Textview(item.subtitle.orEmpty(), size = font_12, color = appColors.textSecondary, maxLines = 2)
                     }
                 }
             }
@@ -242,6 +253,46 @@ fun CustomerHomeTab(
             }
         }
         Spacer(modifier = Modifier.height(dimen_8))
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// "Which crane do you need?": photo cards that scroll sideways
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun CraneTypePicker(types: List<BookingChoice>, onPick: (Int) -> Unit) {
+    if (types.isEmpty()) return
+    Spacer(modifier = Modifier.height(dimen_4))
+    Textview(stringResource(R.string.ch_pick_crane), size = font_18, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+    Row(
+        // every card is as tall as the tallest one, also when a name needs two lines
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(dimen_10)
+    ) {
+        types.forEach { type ->
+            val id = type.id ?: return@forEach
+            Column(
+                modifier = Modifier
+                    .width(dimen_140)
+                    .fillMaxHeight()
+                    .glassEffect(RoundedCornerShape(dimen_16))
+                    .clickable { onPick(id) }
+                    .padding(dimen_8),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                CraneImage(
+                    path = type.image,
+                    modifier = Modifier.fillMaxWidth().height(dimen_104),
+                    contentScale = ContentScale.Fit
+                )
+                Spacer(modifier = Modifier.height(dimen_8))
+                Textview(
+                    type.name.orEmpty(), size = font_13, color = appColors.textPrimary, fontWeight = FontWeight.Bold,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2
+                )
+            }
+        }
     }
 }
 

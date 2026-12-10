@@ -1,12 +1,14 @@
 package com.cranezo.ui.cranes.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -112,7 +114,7 @@ private fun TypeChip(label: String, selected: Boolean, onClick: () -> Unit) {
         color = if (selected) AmberPrimary else appColors.textSecondary,
         modifier = Modifier
             .clip(RoundedCornerShape(dimen_10))
-            .border(dimen_1, if (selected) AmberPrimary else appColors.textSecondary.copy(alpha = 0.3f), RoundedCornerShape(dimen_10))
+            .background(if (selected) AmberPrimary.copy(alpha = 0.22f) else appColors.subtleFill)
             .clickable(onClick = onClick)
             .padding(horizontal = dimen_16, vertical = dimen_8)
     )
@@ -124,7 +126,10 @@ private fun TypeChip(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 fun HourPriceStrip(prices: List<HourPrice>, selected: Int? = null, onSelect: ((Int) -> Unit)? = null) {
     Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        // every card is as tall as the tallest one (only discounted cards have a "Save" line)
+        modifier = Modifier
+            .horizontalScroll(rememberScrollState())
+            .height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(dimen_8)
     ) {
         prices.forEach { p ->
@@ -133,12 +138,13 @@ fun HourPriceStrip(prices: List<HourPrice>, selected: Int? = null, onSelect: ((I
             val saving = p.discount_amount ?: 0.0
             Column(
                 modifier = Modifier
+                    .fillMaxHeight()
                     .clip(RoundedCornerShape(dimen_12))
-                    .background(if (isSelected) AmberPrimary.copy(alpha = 0.14f) else appColors.subtleFill)
-                    .border(dimen_1, if (isSelected) AmberPrimary else appColors.subtleFill, RoundedCornerShape(dimen_12))
+                    .background(if (isSelected) AmberPrimary.copy(alpha = 0.22f) else appColors.subtleFill)
                     .then(if (onSelect != null) Modifier.clickable { onSelect(hours) } else Modifier)
                     .padding(horizontal = dimen_14, vertical = dimen_10),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
                 Textview(stringResource(R.string.disc_hours, hours), size = font_12, color = appColors.textSecondary)
                 Textview(rupees(p.price), size = font_15, color = appColors.textPrimary, fontWeight = FontWeight.Bold)

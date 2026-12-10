@@ -234,6 +234,9 @@ fun CurvedHero(
 fun HomeScreenColumn(
     spacing: Dp,
     hero: @Composable () -> Unit,
+    // the artwork at the bottom; the customer Home has its own
+    @androidx.annotation.DrawableRes footerLight: Int = R.drawable.home_footer_light,
+    @androidx.annotation.DrawableRes footerDark: Int = R.drawable.home_footer_dark,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Column(
@@ -252,7 +255,7 @@ fun HomeScreenColumn(
         // The brand artwork closes every Home, like the end of the Rapido home: it comes into view when you
         // scroll to the bottom. Transparent, so it sits on the app background; the light and dark versions follow the app theme.
         androidx.compose.foundation.Image(
-            painter = themePainter(R.drawable.home_footer_light, R.drawable.home_footer_dark),
+            painter = themePainter(footerLight, footerDark),
             contentDescription = null,
             contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
             modifier = Modifier.fillMaxWidth()
@@ -548,13 +551,12 @@ fun StatusChip(
     color: Color,
     modifier: Modifier = Modifier
 ) {
-    // the same pill as BookingTag: soft fill, thin border, room around one line of text
+    // the same pill as BookingTag: soft fill, room around one line of text
     val pill = RoundedCornerShape(50)
     Box(
         modifier = modifier
             .clip(pill)
             .background(com.cranezo.ui.theme.badgeFill(color))
-            .border(androidx.compose.ui.unit.Dp(1.5f), color, pill)
             .padding(horizontal = dimen_10, vertical = dimen_4),
         contentAlignment = Alignment.Center
     ) {

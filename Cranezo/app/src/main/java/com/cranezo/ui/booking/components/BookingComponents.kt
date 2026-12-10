@@ -232,8 +232,8 @@ fun PriceLine(label: String, value: String, bold: Boolean = false, valueColor: C
 }
 
 /**
- * Status / info pill such as "Completed", "Verified" or "CRN018": a rounded pill with a soft tinted fill, a thin
- * border in the same colour, room around the text and one line only, so neighbouring words never touch it.
+ * Status / info pill such as "Completed", "Verified" or "CRN018": a rounded pill with a soft tinted fill,
+ * room around the text and one line only, so neighbouring words never touch it.
  */
 @Composable
 fun BookingTag(text: String, color: Color, modifier: Modifier = Modifier) {
@@ -242,7 +242,6 @@ fun BookingTag(text: String, color: Color, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(pill)
             .background(com.cranezo.ui.theme.badgeFill(color))
-            .border(androidx.compose.ui.unit.Dp(1.5f), color, pill)
             .padding(horizontal = dimen_10, vertical = dimen_4),
         contentAlignment = Alignment.Center
     ) {

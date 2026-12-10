@@ -249,7 +249,6 @@ fun StatusBadge(
         modifier = modifier
             .clip(RoundedCornerShape(dimen_12))
             .background(com.cranezo.ui.theme.badgeFill(color))
-            .border(androidx.compose.ui.unit.Dp(1.5f), color, RoundedCornerShape(dimen_12))
             .padding(horizontal = dimen_8, vertical = dimen_3),
         verticalAlignment = Alignment.CenterVertically
     ) {

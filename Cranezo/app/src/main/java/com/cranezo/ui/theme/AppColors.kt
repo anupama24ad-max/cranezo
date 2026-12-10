@@ -77,15 +77,15 @@ val DarkAppColors = AppColors(
     textHint = Color(0xFF64748B),
     primaryText = Color(0xFFF59E0B),
     primaryTint = Color(0xFFF59E0B).copy(alpha = 0.12f),
-    // card.fill: translucent glass, so the corner glows show through
-    glassTop = Color(0xFF0A1226).copy(alpha = 0.55f),
-    glassBottom = Color(0xFF0A1226).copy(alpha = 0.55f),
+    // card.fill: a solid navy a step above the page, so cards stand out without an outline
+    glassTop = Color(0xFF111B31),
+    glassBottom = Color(0xFF0E172A),
     glassSheen = Color(0xFFFFFFFF).copy(alpha = 0.04f),
     // card.borderTop (top-lit edge) to card.border
     glassBorderTop = Color(0xFFFFFFFF).copy(alpha = 0.18f),
     glassBorderBottom = Color(0xFFFFFFFF).copy(alpha = 0.10f),
     glassShadow = Color.Transparent,
-    glassInset = Color(0xFFFFFFFF).copy(alpha = 0.04f),
+    glassInset = Color(0xFFFFFFFF).copy(alpha = 0.05f),
     subtleFill = Color(0xFFFFFFFF).copy(alpha = 0.06f),
     subtleBorder = Color(0xFF1A2A47),
     imageVeil = Color.Transparent,
@@ -123,7 +123,7 @@ val LightAppColors = AppColors(
     glassBorderTop = Color(0xFFC3D0E4),
     glassBorderBottom = Color(0xFFB4C3DA),
     glassShadow = Color(0xFF1E3A8A).copy(alpha = 0.18f),
-    glassInset = Color(0xFF0F172A).copy(alpha = 0.05f),
+    glassInset = Color(0xFF0F172A).copy(alpha = 0.06f),
     subtleFill = Color(0xFFE2E9F4),
     subtleBorder = Color(0xFFB9C7DC),
     imageVeil = Color(0xFFFFFFFF),

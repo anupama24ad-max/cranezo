@@ -86,7 +86,6 @@ fun CraneStatusBadge(
         modifier = modifier
             .clip(RoundedCornerShape(dimen_10))
             .background(com.cranezo.ui.theme.badgeFill(color))
-            .border(androidx.compose.ui.unit.Dp(1.5f), color, RoundedCornerShape(dimen_10))
             .padding(horizontal = dimen_8, vertical = dimen_3),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -383,7 +382,8 @@ fun CraneSmallButton(
     Row(
         modifier = modifier
             .height(height)
-            .glassEffect(RoundedCornerShape(dimen_10))
+            .clip(RoundedCornerShape(50))
+            .background(appColors.subtleFill)
             .clickable { onClick() }
             .padding(horizontal = dimen_12),
         verticalAlignment = Alignment.CenterVertically,

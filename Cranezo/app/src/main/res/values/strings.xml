@@ -1004,6 +1004,7 @@
     <string name="sp_close_request">Close request</string>
     <string name="sp_msg_closed">Request closed</string>
     <string name="ch_welcome">Welcome</string>
+    <string name="ch_pick_crane">Which crane do you need?</string>
     <string name="ch_no_recent">No bookings yet. Book your first crane</string>
 
     <!-- Simplified operator flow, customer timer, push channels -->

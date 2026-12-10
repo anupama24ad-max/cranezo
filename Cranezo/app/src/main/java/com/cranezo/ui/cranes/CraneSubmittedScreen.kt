@@ -142,12 +142,11 @@ fun CraneSubmittedScreen(
                     onClick = onViewDetails
                 )
                 Spacer(modifier = Modifier.height(dimen_10))
-                // Outlined button: no fill, amber edge and text
+                // Second button: a light amber fill, so the main one stays the stronger of the two
                 CommonGradientButton(
                     text = stringResource(R.string.crane_back_to_list),
-                    gradientColors = listOf(Color.Transparent, Color.Transparent),
-                    textColor = AmberPrimary,
-                    modifier = Modifier.border(dimen_1, AmberPrimary, RoundedCornerShape(dimen_34)),
+                    gradientColors = listOf(AmberPrimary.copy(alpha = 0.16f), AmberPrimary.copy(alpha = 0.16f)),
+                    textColor = appColors.primaryText,
                     onClick = onBackToList
                 )
             }

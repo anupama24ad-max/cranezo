@@ -134,8 +134,7 @@ fun OwnerEarningsTab(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(dimen_12))
-                        .background(if (selected) AmberPrimary.copy(alpha = 0.12f) else appColors.subtleFill)
-                        .border(dimen_1, if (selected) AmberPrimary else appColors.textHint.copy(alpha = 0.3f), RoundedCornerShape(dimen_12))
+                        .background(if (selected) AmberPrimary.copy(alpha = 0.22f) else appColors.subtleFill)
                         .clickable { onIntent(OwnerEarningsIntent.SelectPeriod(key)) }
                         .padding(vertical = dimen_10),
                     contentAlignment = Alignment.Center
@@ -173,7 +172,7 @@ fun OwnerEarningsTab(
                         Row(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(dimen_8))
-                                .border(dimen_1, appColors.textHint.copy(alpha = 0.3f), RoundedCornerShape(dimen_8))
+                                .background(appColors.subtleFill)
                                 .padding(horizontal = dimen_8, vertical = dimen_4),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -429,7 +428,6 @@ private fun TrendCard(state: OwnerEarningsState, onIntent: (OwnerEarningsIntent)
                     Box(
                         modifier = Modifier.clip(RoundedCornerShape(dimen_8))
                             .background(if (selected) AmberPrimary.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
-                            .border(dimen_1, if (selected) AmberPrimary else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(dimen_8))
                             .clickable { onIntent(OwnerEarningsIntent.SelectRange(key)) }
                             .padding(horizontal = dimen_10, vertical = dimen_4)
                     ) {

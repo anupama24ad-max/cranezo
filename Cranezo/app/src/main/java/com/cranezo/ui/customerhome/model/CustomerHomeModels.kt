@@ -67,5 +67,7 @@ data class CurrentOrder(
 
 data class CustomerHomeState(
     val home: CustomerHome? = null,
-    val loaded: Boolean = false
+    val loaded: Boolean = false,
+    // the crane types with their photos, for one-tap booking
+    val craneTypes: List<com.cranezo.ui.booking.model.BookingChoice> = emptyList()
 )

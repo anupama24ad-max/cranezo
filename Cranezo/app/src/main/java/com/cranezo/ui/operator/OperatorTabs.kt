@@ -550,7 +550,6 @@ fun OperatorEarningsTab(
                 Box(
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
                         .background(if (selected) com.cranezo.ui.theme.badgeFill(AmberPrimary) else appColors.subtleFill)
-                        .border(androidx.compose.ui.unit.Dp(1.5f), if (selected) AmberPrimary else Color.Transparent, RoundedCornerShape(50))
                         .clickable { vm?.onIntent(OperatorTabsIntent.SetEarningsPeriod(key)) }
                         .padding(vertical = dimen_8),
                     contentAlignment = Alignment.Center

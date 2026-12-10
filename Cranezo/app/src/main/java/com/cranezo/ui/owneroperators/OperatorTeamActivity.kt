@@ -138,8 +138,7 @@ private fun PayTermsForm(initial: PayTerms, onChange: (PayTerms) -> Unit) {
             val on = type == key
             Box(
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(dimen_12))
-                    .background(if (on) AmberPrimary.copy(alpha = 0.10f) else appColors.subtleFill)
-                    .border(dimen_1, if (on) AmberPrimary.copy(alpha = 0.7f) else Color.Transparent, RoundedCornerShape(dimen_12))
+                    .background(if (on) AmberPrimary.copy(alpha = 0.22f) else appColors.subtleFill)
                     .clickable { type = key }.padding(vertical = dimen_10, horizontal = dimen_4),
                 contentAlignment = Alignment.Center
             ) {

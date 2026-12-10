@@ -64,7 +64,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -329,7 +328,7 @@ fun LabeledField(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(height)
-                    .glassEffect(fieldShape)
+                    .glassEffect(fieldShape, inset = true)
                     .padding(horizontal = dimen_12),
                 contentAlignment = Alignment.CenterStart
             ) {
@@ -1243,6 +1242,7 @@ fun GlassOtpField(
                                 .glassEffect(
                                     shape = shape,
                                     backgroundColor = glassBgColor,
+                                    inset = true,
                                     borderColor = borderColor
                                 ),
                             contentAlignment = Alignment.Center
@@ -1908,13 +1908,13 @@ fun ConfirmCategoryBottomSheet(
                 horizontalArrangement = Arrangement.spacedBy(dimen_12)
             ) {
                 // Cancel Button
-                OutlinedButton(
+                Button(
                     onClick = onCancel,
                     modifier = Modifier
                         .weight(1f)
                         .height(dimen_48),
                     shape = RoundedCornerShape(dimen_12),
-                    border = androidx.compose.foundation.BorderStroke(dimen_1, MidGrey)
+                    colors = ButtonDefaults.buttonColors(containerColor = WhitishGrey)
                 ) {
                     Textview(
                         text = "Cancel",
@@ -2156,11 +2156,7 @@ fun LogoutBottomSheet(
                             .weight(1f)
                             .height(dimen_46)
                             .clip(RoundedCornerShape(dimen_24))
-                            .border(
-                                width = dimen_1,
-                                color = WhitishGrey,
-                                shape = RoundedCornerShape(dimen_24)
-                            )
+                            .background(WhitishGrey)
                             .clickable { onCancel() },
                         contentAlignment = Alignment.Center
                     ) {
@@ -2302,31 +2298,23 @@ fun <T : Any> LazyGridListViewMinMax(
  *
  * @param shape Shape of the glass container.
  * @param backgroundColor Optional tint drawn over the glass fill. Unspecified = plain glass.
- * @param borderColor Optional solid edge color. Unspecified = the shining edge of the theme.
- * @param borderWidth Width of the edge stroke.
- * @param inset Darkens the fill, for tiles nested inside another glass card.
+ * @param borderColor Optional highlight colour, drawn as a light tint (cards have no outline).
+ * @param borderWidth Not used any more; kept so callers still compile.
+ * @param inset A filled, almost flat surface, for fields and tiles nested inside a card.
  */
 fun Modifier.glassEffect(
-    shape: Shape = RoundedCornerShape(dimen_16),
+    shape: Shape = RoundedCornerShape(dimen_20),
     backgroundColor: Color = Color.Unspecified,
     borderColor: Color = Color.Unspecified,
     borderWidth: Dp = dimen_1,
     inset: Boolean = false
 ): Modifier = composed {
     val colors = appColors
-    // Tiles nested in a card shine softer than the card itself, so the card stays the brighter level
-    val shinePeak = colors.glassBorderTop.let { it.copy(alpha = it.alpha * if (inset) 0.5f else 1f) }
-    val shine = remember(shinePeak) { shineBrush(shinePeak) }
-    // Light mode: a clear grey outline (the white shine edge disappears on white screens)
-    val borderBrush = if (borderColor.isSpecified) SolidColor(borderColor)
-    // (the shadow only darkens the bottom / right, so the left edge relies on this outline: keep it clearly visible)
-    else if (!colors.isDark) SolidColor(Color(0xFF0F172A).copy(alpha = if (inset) 0.20f else 0.26f))
-    else Brush.linearGradient(listOf(colors.glassBorderTop, colors.glassBorderBottom))
-
     this
         .then(
             if (colors.isDark && colors.glassShadow == Color.Transparent) Modifier else Modifier.shadow(
-                elevation = dimen_8,
+                // fields and tiles inside a card sit almost flat; cards float
+                elevation = if (inset) dimen_1 else dimen_8,
                 shape = shape,
                 clip = false,
                 ambientColor = colors.glassShadow,
@@ -2337,34 +2325,8 @@ fun Modifier.glassEffect(
         .background(Brush.verticalGradient(listOf(colors.glassTop, colors.glassBottom)))
         .then(if (inset) Modifier.background(colors.glassInset) else Modifier)
         .then(if (backgroundColor.isSpecified) Modifier.background(backgroundColor) else Modifier)
-        .drawBehind {
-            drawRect(
-                brush = Brush.radialGradient(
-                    colors = listOf(colors.glassSheen, Color.Transparent),
-                    center = Offset.Zero,
-                    radius = size.maxDimension * 0.8f
-                )
-            )
-        }
-        .border(borderWidth, borderBrush, shape)
-}
-
-/**
- * Gradient for the shining edge: runs from the top-right to the bottom-left corner, starts dim,
- * peaks across the middle and fades to transparent. The edge therefore catches the light at the
- * top-left and bottom-right of a card and disappears at the opposite corners.
- */
-private fun shineBrush(peak: Color): Brush = object : ShaderBrush() {
-    override fun createShader(size: Size): Shader = LinearGradientShader(
-        from = Offset(size.width, 0f),
-        to = Offset(0f, size.height),
-        colors = listOf(
-            peak.copy(alpha = peak.alpha * 0.25f),
-            peak,
-            peak.copy(alpha = peak.alpha * 0.8f),
-            Color.Transparent
-        )
-    )
+        // no outlines: a highlight colour (selected, focused, warning) tints the whole surface instead
+        .then(if (borderColor.isSpecified) Modifier.background(borderColor.copy(alpha = borderColor.alpha * 0.16f)) else Modifier)
 }
 
 /**
@@ -2396,7 +2358,7 @@ fun GlassBox(
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(dimen_16),
+    shape: Shape = RoundedCornerShape(dimen_20),
     contentPadding: Dp = dimen_16,
     // Minimum height of the card type; the card grows with its content, never shrinks below it
     minHeight: Dp = dimen_64,

@@ -50,7 +50,6 @@ fun OwnerReportScreen(vm: FinanceViewModel, onBack: () -> Unit) {
                 Box(
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
                         .background(if (selected) badgeFill(AmberPrimary) else appColors.subtleFill)
-                        .border(androidx.compose.ui.unit.Dp(1.5f), if (selected) AmberPrimary else Color.Transparent, RoundedCornerShape(50))
                         .clickable { period = key }
                         .padding(vertical = dimen_8),
                     contentAlignment = Alignment.Center

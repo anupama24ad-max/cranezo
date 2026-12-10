@@ -4,6 +4,7 @@ import android.app.Application
 import com.cranezo.api.isRequestCallSuspendSuccess
 import com.cranezo.core.BaseViewModel
 import com.cranezo.repository.Repository
+import com.cranezo.ui.booking.model.BookingChoice
 import com.cranezo.ui.customerhome.model.CustomerHome
 import com.cranezo.ui.customerhome.model.CustomerHomeState
 import com.cranezo.utils.AppMethods
@@ -26,6 +27,7 @@ class CustomerHomeViewModel @Inject constructor(
 
     private companion object {
         const val CACHE_KEY = "customer_home_cache"
+        const val TYPES_CACHE_KEY = "customer_home_crane_types"
     }
 
     private val gson = Gson()
@@ -33,13 +35,17 @@ class CustomerHomeViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(
         CustomerHomeState(
             home = sm.getData(CACHE_KEY, "").takeIf { it.isNotEmpty() }
-                ?.let { runCatching { gson.fromJson(it, CustomerHome::class.java) }.getOrNull() }
+                ?.let { runCatching { gson.fromJson(it, CustomerHome::class.java) }.getOrNull() },
+            craneTypes = sm.getData(TYPES_CACHE_KEY, "").takeIf { it.isNotEmpty() }
+                ?.let { runCatching { gson.fromJson(it, Array<BookingChoice>::class.java).toList() }.getOrNull() }
+                .orEmpty()
         )
     )
     val uiState: StateFlow<CustomerHomeState> = _uiState.asStateFlow()
 
     /** Called when Home opens and when the app returns to the foreground. */
     fun refresh() {
+        loadCraneTypes()
         runWhenOnline {
             repo.customerHome(AppMethods.getToken(sm)).isRequestCallSuspendSuccess(
                 success = { r ->
@@ -50,6 +56,20 @@ class CustomerHomeViewModel @Inject constructor(
                     }
                 },
                 failure = { _, _, _ -> _uiState.update { it.copy(loaded = true) } }
+            )
+        }
+    }
+
+    /** The same list as step 1 of Book a Crane. If it fails, Home simply does not show the row. */
+    private fun loadCraneTypes() {
+        runWhenOnline {
+            repo.bookingOptionsApi(AppMethods.getToken(sm)).isRequestCallSuspendSuccess(
+                success = { r ->
+                    r?.data?.crane_types?.let { types ->
+                        sm.setData(TYPES_CACHE_KEY, gson.toJson(types))
+                        _uiState.update { it.copy(craneTypes = types) }
+                    }
+                }
             )
         }
     }
