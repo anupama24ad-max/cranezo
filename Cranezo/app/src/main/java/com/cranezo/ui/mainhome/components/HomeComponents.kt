@@ -236,7 +236,8 @@ fun HomeScreenColumn(
     hero: @Composable () -> Unit,
     // the artwork at the bottom; the customer Home has its own
     @androidx.annotation.DrawableRes footerLight: Int = R.drawable.home_footer_light,
-    @androidx.annotation.DrawableRes footerDark: Int = R.drawable.home_footer_dark,
+    // null = no artwork in dark mode
+    @androidx.annotation.DrawableRes footerDark: Int? = R.drawable.home_footer_dark,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Column(
@@ -254,12 +255,14 @@ fun HomeScreenColumn(
         )
         // The brand artwork closes every Home, like the end of the Rapido home: it comes into view when you
         // scroll to the bottom. Transparent, so it sits on the app background; the light and dark versions follow the app theme.
-        androidx.compose.foundation.Image(
-            painter = themePainter(footerLight, footerDark),
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
-            modifier = Modifier.fillMaxWidth()
-        )
+        if (!appColors.isDark || footerDark != null) {
+            androidx.compose.foundation.Image(
+                painter = themePainter(footerLight, footerDark ?: footerLight),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
@@ -443,11 +446,10 @@ fun StatTile(
     accent: Color,
     modifier: Modifier = Modifier
 ) {
-    // Sits on the Fleet Overview glass card, so it is the darker inset level
     Row(
         modifier = modifier
-            .glassEffect(RoundedCornerShape(dimen_12), inset = true)
-            .padding(horizontal = dimen_10, vertical = dimen_12),
+            .glassEffect(RoundedCornerShape(dimen_16))
+            .padding(horizontal = dimen_12, vertical = dimen_14),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconBadge(iconRes = icon, accent = accent, size = dimen_36)

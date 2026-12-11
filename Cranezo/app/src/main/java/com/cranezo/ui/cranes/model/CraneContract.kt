@@ -27,10 +27,15 @@ data class DiscountRow(val hours: String = "", val type: String = PERCENT, val v
     }
 }
 
+/** "25 Ton" -> "25" */
+fun tonsOf(capacityName: String?): String =
+    Regex("\\d+(\\.\\d+)?").find(capacityName.orEmpty())?.value.orEmpty()
+
 /** What the owner has typed in the Add / Edit Crane form. Ids come from the form-options API. */
 data class CraneForm(
     val craneTypeId: Int? = null,
-    val capacityId: Int? = null,
+    // typed by the owner, in tons
+    val capacityTons: String = "",
     val fuelTypeId: Int? = null,
     val modelName: String = "",
     val registration: String = "",
@@ -38,7 +43,8 @@ data class CraneForm(
     val latitude: Double? = null,
     val longitude: Double? = null,
     val hourlyRate: String = "",
-    val minimumHours: String = "",
+    // an 8 hour shift is the shortest booking
+    val minimumHours: String = "8",
     val discounts: List<DiscountRow> = emptyList(),
     val operator: Operator? = null,
     val availability: Int = Availability.AVAILABLE,
@@ -98,7 +104,7 @@ data class CranesUiState(
             if (mode != FormMode.EDIT) return false
             return crane.approval_status == ApprovalStatus.REJECTED ||
                     form.craneTypeId != crane.crane_type ||
-                    form.capacityId != crane.capacity ||
+                    form.capacityTons.toDoubleOrNull() != tonsOf(crane.capacity_name).toDoubleOrNull() ||
                     !form.registration.trim().equals(crane.registration_number.orEmpty().trim(), ignoreCase = true)
         }
 }
@@ -111,7 +117,7 @@ sealed interface CranesIntent {
     data object StartAdd : CranesIntent
     data class StartEdit(val crane: Crane) : CranesIntent
     data class CraneTypeChanged(val id: Int) : CranesIntent
-    data class CapacityChanged(val id: Int) : CranesIntent
+    data class CapacityChanged(val tons: String) : CranesIntent
     data class FuelTypeChanged(val id: Int) : CranesIntent
     data class ModelChanged(val value: String) : CranesIntent
     data class RegistrationChanged(val value: String) : CranesIntent

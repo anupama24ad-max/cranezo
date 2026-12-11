@@ -1,5 +1,7 @@
 package com.cranezo.ui.mainhome
 
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.background
@@ -296,7 +298,7 @@ private fun RoleHomeScreen(
 }
 
 /**
- * Glass bottom bar. Tabs come from [MainHomeTabs] so every role gets its own set; a tab flagged
+ * Bottom bar. Tabs come from [MainHomeTabs] so every role gets its own set; a tab flagged
  * `isCenterAction` is drawn as the raised round button.
  */
 @Composable
@@ -311,11 +313,15 @@ fun CustomBottomBar(
             .navigationBarsPadding()
             .padding(horizontal = dimen_20, vertical = dimen_12)
     ) {
-        // Glass is a separate layer so the raised center button can overflow the bar
+        // The surface is a separate layer so the raised center button can overflow the bar
+        val shape = RoundedCornerShape(dimen_26)
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .glassEffect(RoundedCornerShape(dimen_26), inset = true)
+                .shadow(dimen_14, shape, clip = false, ambientColor = Color(0x590F172A), spotColor = Color(0x590F172A))
+                .clip(shape)
+                .background(appColors.navBar)
+                .border(dimen_1, appColors.navBarEdge, shape)
         )
         Row(
             modifier = Modifier
@@ -353,7 +359,12 @@ private fun BottomBarItem(
         ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(modifier = Modifier.size(dimen_28), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .size(width = dimen_52, height = dimen_28)
+                .background(if (selected && !tab.isCenterAction) AmberPrimary.copy(alpha = 0.18f) else Color.Transparent, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
             if (tab.isCenterAction) {
                 Box(
                     modifier = Modifier
@@ -390,16 +401,6 @@ private fun BottomBarItem(
             maxLines = 1
         )
 
-        Spacer(modifier = Modifier.height(dimen_4))
-
-        // Selected indicator
-        Box(
-            modifier = Modifier
-                .width(dimen_16)
-                .height(dimen_2)
-                .clip(CircleShape)
-                .background(if (selected && !tab.isCenterAction) AmberPrimary else Color.Transparent)
-        )
     }
 }
 

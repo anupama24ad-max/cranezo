@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vehicles_title">ഏതൊക്കെ വാഹനങ്ങൾ ഓടിക്കാനറിയാം?</string>
+    <string name="cr_button">ഡിലീറ്റ് അല്ലെങ്കിൽ ഉടമയെ മാറ്റുക</string>
+    <string name="cr_title">എന്താണ് വേണ്ടത്?</string>
+    <string name="cr_delete">ഈ ക്രെയിൻ ഡിലീറ്റ് ചെയ്യുക</string>
+    <string name="cr_delete_hint">അക്കൗണ്ടിൽ നിന്ന് നീക്കുക</string>
+    <string name="cr_transfer">ഉടമയെ മാറ്റുക</string>
+    <string name="cr_transfer_hint">മറ്റൊരു Cranezo ഉടമയ്ക്ക് നൽകുക</string>
+    <string name="cr_other">മറ്റുള്ളവ</string>
+    <string name="cr_other_hint">എന്താണ് വേണ്ടതെന്ന് പറയൂ</string>
+    <string name="cr_delete_warning">ഈ ക്രെയിനിന്റെ പഴയ ജോലികൾ, ഓർഡറുകൾ, പേയ്‌മെന്റ് ചരിത്രം എന്നിവ അക്കൗണ്ടിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യും. ഇത് തിരിച്ചെടുക്കാനാവില്ല.</string>
+    <string name="cr_delete_agree">എനിക്ക് മനസ്സിലായി, ഈ ക്രെയിൻ ഡിലീറ്റ് ചെയ്യണം</string>
+    <string name="cr_new_owner_mobile">പുതിയ ഉടമയുടെ മൊബൈൽ നമ്പർ</string>
+    <string name="cr_new_owner_mobile_hint">10 അക്ക മൊബൈൽ നമ്പർ നൽകുക</string>
+    <string name="cr_message">എന്താണ് വേണ്ടത്?</string>
+    <string name="cr_note">കുറിപ്പ് (ഓപ്ഷണൽ)</string>
+    <string name="cr_message_hint">ഇവിടെ എഴുതുക</string>
+    <string name="cr_send">അഭ്യർത്ഥന അയയ്ക്കുക</string>
+    <string name="cr_sent_title">അഭ്യർത്ഥന അയച്ചു</string>
+    <string name="cr_sent_message">അഭ്യർത്ഥന അയച്ചു. ഞങ്ങളുടെ ടീം 3 മുതൽ 4 പ്രവൃത്തി ദിവസത്തിനകം പരിശോധിക്കും.</string>
+    <string name="cr_ok">ശരി</string>
+    <string name="cr_waiting">അഭ്യർത്ഥന അയച്ചു. പരിശോധനയ്ക്ക് 3 മുതൽ 4 പ്രവൃത്തി ദിവസം എടുക്കും.</string>
+    <string name="cr_rejected">കഴിഞ്ഞ അഭ്യർത്ഥന അംഗീകരിച്ചില്ല: %1$s</string>
+    <string name="bk_tons_label">അല്ലെങ്കിൽ വേണ്ട ടൺ ടൈപ്പ് ചെയ്യുക</string>
+    <string name="bk_tons_hint">ഉദാഹരണം: 25</string>
+    <string name="bk_tons_next_size">%1$s ക്രെയിനുകൾ ഞങ്ങൾ തിരയും</string>
+    <string name="bk_tons_too_big">ലഭ്യമായ ഏറ്റവും വലിയ ക്രെയിൻ %1$s</string>
+    <string name="home_fleet_overview_subtitle">നിങ്ങളുടെ ക്രെയിനുകൾ ഒറ്റനോട്ടത്തിൽ.</string>
+    <string name="inv_title">ഇൻവോയ്സ്</string>
+    <string name="inv_saved">ഇൻവോയ്സ് Downloads ഫോൾഡറിൽ സേവ് ചെയ്തു.</string>
+    <string name="inv_failed">ഇൻവോയ്സ് ഉണ്ടാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ.</string>
+</resources>

@@ -460,7 +460,8 @@ data class BookingActions(
     val can_request_extra_time: Boolean? = null,
     val can_pay: Boolean? = null,
     val can_rate: Boolean? = null,
-    val can_view_receipt: Boolean? = null
+    val can_view_receipt: Boolean? = null,
+    val can_download_invoice: Boolean? = null
 )
 
 // ---- My Jobs, Track My Cranes ----

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vehicles_title">ನೀವು ಯಾವ ವಾಹನ ಓಡಿಸಬಲ್ಲಿರಿ?</string>
+    <string name="cr_button">ಅಳಿಸಿ ಅಥವಾ ಮಾಲೀಕರನ್ನು ಬದಲಿಸಿ</string>
+    <string name="cr_title">ನಿಮಗೆ ಏನು ಬೇಕು?</string>
+    <string name="cr_delete">ಈ ಕ್ರೇನ್ ಅಳಿಸಿ</string>
+    <string name="cr_delete_hint">ನಿಮ್ಮ ಖಾತೆಯಿಂದ ತೆಗೆಯಿರಿ</string>
+    <string name="cr_transfer">ಮಾಲೀಕರನ್ನು ಬದಲಿಸಿ</string>
+    <string name="cr_transfer_hint">ಬೇರೆ Cranezo ಮಾಲೀಕರಿಗೆ ನೀಡಿ</string>
+    <string name="cr_other">ಇತರೆ</string>
+    <string name="cr_other_hint">ನಿಮಗೆ ಏನು ಬೇಕು ತಿಳಿಸಿ</string>
+    <string name="cr_delete_warning">ಈ ಕ್ರೇನ್‌ನ ಹಿಂದಿನ ಎಲ್ಲಾ ಕೆಲಸ, ಆರ್ಡರ್ ಮತ್ತು ಪಾವತಿ ಇತಿಹಾಸ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ಹಿಂಪಡೆಯಲಾಗದು.</string>
+    <string name="cr_delete_agree">ನನಗೆ ಅರ್ಥವಾಗಿದೆ, ಈ ಕ್ರೇನ್ ಅಳಿಸಬೇಕು</string>
+    <string name="cr_new_owner_mobile">ಹೊಸ ಮಾಲೀಕರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</string>
+    <string name="cr_new_owner_mobile_hint">10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ</string>
+    <string name="cr_message">ನಿಮಗೆ ಏನು ಬೇಕು?</string>
+    <string name="cr_note">ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)</string>
+    <string name="cr_message_hint">ಇಲ್ಲಿ ಬರೆಯಿರಿ</string>
+    <string name="cr_send">ವಿನಂತಿ ಕಳುಹಿಸಿ</string>
+    <string name="cr_sent_title">ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ</string>
+    <string name="cr_sent_message">ನಿಮ್ಮ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ನಮ್ಮ ತಂಡ 3 ರಿಂದ 4 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.</string>
+    <string name="cr_ok">ಸರಿ</string>
+    <string name="cr_waiting">ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಪರಿಶೀಲನೆಗೆ 3 ರಿಂದ 4 ಕೆಲಸದ ದಿನ ಬೇಕು.</string>
+    <string name="cr_rejected">ನಿಮ್ಮ ಹಿಂದಿನ ವಿನಂತಿ ಒಪ್ಪಿಗೆಯಾಗಿಲ್ಲ: %1$s</string>
+    <string name="bk_tons_label">ಅಥವಾ ನಿಮಗೆ ಬೇಕಾದ ಟನ್ ಟೈಪ್ ಮಾಡಿ</string>
+    <string name="bk_tons_hint">ಉದಾಹರಣೆಗೆ 25</string>
+    <string name="bk_tons_next_size">%1$s ಕ್ರೇನ್‌ಗಳನ್ನು ಹುಡುಕುತ್ತೇವೆ</string>
+    <string name="bk_tons_too_big">ಲಭ್ಯವಿರುವ ದೊಡ್ಡ ಕ್ರೇನ್ %1$s</string>
+    <string name="home_fleet_overview_subtitle">ನಿಮ್ಮ ಕ್ರೇನ್‌ಗಳು ಒಂದೇ ನೋಟದಲ್ಲಿ.</string>
+    <string name="inv_title">ಇನ್‌ವಾಯ್ಸ್</string>
+    <string name="inv_saved">ಇನ್‌ವಾಯ್ಸ್ ನಿಮ್ಮ Downloads ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="inv_failed">ಇನ್‌ವಾಯ್ಸ್ ತಯಾರಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

@@ -85,7 +85,9 @@ data class OperatorBlock(
     val owner: OperatorOwner? = null,
     val assigned_cranes_count: Int? = null,
     val assigned_crane: AssignedCrane? = null,
-    val documents: List<OperatorDocument>? = null
+    val documents: List<OperatorDocument>? = null,
+    // the vehicles the operator can drive
+    val categories: List<NamedItem>? = null
 )
 
 data class OperatorOwner(

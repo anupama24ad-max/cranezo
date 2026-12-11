@@ -118,7 +118,6 @@
     <string name="field_owner_id_hint">मालिक ID दर्ज करें (जैसे ONR659897)</string>
     <string name="doc_license_front">लाइसेंस आगे का भाग</string>
     <string name="doc_license_back">लाइसेंस पीछे का भाग</string>
-    <string name="doc_voter_id">वोटर आईडी कार्ड</string>
     <string name="doc_aadhaar">आधार कार्ड</string>
     <string name="doc_pan">पैन कार्ड</string>
     <string name="doc_other">अन्य दस्तावेज़</string>
@@ -994,8 +993,8 @@
     <string name="crane_section_availability">उपलब्धता</string>
     <string name="crane_field_type">क्रेन का प्रकार</string>
     <string name="crane_field_type_hint">क्रेन का प्रकार चुनें</string>
-    <string name="crane_field_capacity">क्षमता (श्रेणी)</string>
-    <string name="crane_field_capacity_hint">क्षमता चुनें</string>
+    <string name="crane_field_capacity">क्षमता (टन)</string>
+    <string name="crane_field_capacity_hint">जैसे 25</string>
     <string name="crane_field_fuel">ईंधन का प्रकार</string>
     <string name="crane_field_fuel_hint">ईंधन का प्रकार चुनें</string>
     <string name="crane_field_model">मॉडल</string>
@@ -1006,7 +1005,7 @@
     <string name="crane_field_location_hint">स्थान डालें (शहर, राज्य)</string>
     <string name="crane_field_rate">प्रति घंटा दर (₹)</string>
     <string name="crane_field_rate_hint">प्रति घंटा दर डालें</string>
-    <string name="crane_field_min_hours">न्यूनतम घंटे</string>
+    <string name="crane_field_min_hours">न्यूनतम घंटे (8 से 12)</string>
     <string name="crane_field_min_hours_hint">न्यूनतम घंटे डालें</string>
     <string name="crane_field_operator">ऑपरेटर असाइन करें</string>
     <string name="crane_field_operator_hint">ऑपरेटर चुनें</string>
@@ -1036,13 +1035,13 @@
     <string name="crane_reverify_confirm">सेव करें और दोबारा भेजें</string>
     <string name="crane_msg_generic_error">कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।</string>
     <string name="crane_msg_select_type">कृपया क्रेन का प्रकार चुनें</string>
-    <string name="crane_msg_select_capacity">कृपया क्षमता चुनें</string>
+    <string name="crane_msg_select_capacity">कृपया क्षमता टन में लिखें</string>
     <string name="crane_msg_enter_registration">कृपया पंजीकरण नंबर डालें</string>
     <string name="crane_msg_enter_location">कृपया क्रेन का स्थान डालें</string>
     <string name="crane_msg_add_photo">कृपया कम से कम एक फ़ोटो जोड़ें</string>
     <string name="crane_msg_upload_documents">कृपया सभी ज़रूरी दस्तावेज़ अपलोड करें</string>
     <string name="crane_msg_rate_invalid">प्रति घंटा दर 0 से ज़्यादा होनी चाहिए</string>
-    <string name="crane_msg_min_hours_invalid">न्यूनतम घंटे कम से कम 1 की पूरी संख्या होनी चाहिए</string>
+    <string name="crane_msg_min_hours_invalid">न्यूनतम घंटे 8 से 12 के बीच होने चाहिए</string>
     <string name="crane_msg_fix_uploads">जो फ़ाइलें अपलोड नहीं हुईं उन्हें दोबारा भेजें या हटाएँ</string>
     <string name="crane_msg_no_changes">सेव करने के लिए कोई बदलाव नहीं है</string>
     <string name="crane_msg_choose_document">पहले बदलने के लिए फ़ाइल चुनें</string>

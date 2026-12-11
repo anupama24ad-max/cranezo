@@ -91,7 +91,7 @@ class CranesViewModel @Inject constructor(
             is CranesIntent.StartEdit -> startEdit(intent.crane)
 
             is CranesIntent.CraneTypeChanged -> updateForm { it.copy(craneTypeId = intent.id) }
-            is CranesIntent.CapacityChanged -> updateForm { it.copy(capacityId = intent.id) }
+            is CranesIntent.CapacityChanged -> updateForm { it.copy(capacityTons = intent.tons) }
             is CranesIntent.FuelTypeChanged -> updateForm { it.copy(fuelTypeId = intent.id) }
             is CranesIntent.ModelChanged -> updateForm { it.copy(modelName = intent.value) }
             is CranesIntent.RegistrationChanged -> updateForm { it.copy(registration = intent.value) }
@@ -305,7 +305,7 @@ class CranesViewModel @Inject constructor(
         val minHours = f.minimumHours.trim()
         return when {
             f.craneTypeId == null -> string(R.string.crane_msg_select_type)
-            f.capacityId == null -> string(R.string.crane_msg_select_capacity)
+            (f.capacityTons.toDoubleOrNull() ?: 0.0) !in 1.0..5000.0 -> string(R.string.crane_msg_select_capacity)
             f.registration.isBlank() -> string(R.string.crane_msg_enter_registration)
             f.photos.isEmpty() -> string(R.string.crane_msg_add_photo)
             state.mode == FormMode.ADD && state.documentTypes.any { it.required != false && f.documents[it.id]?.upload?.path == null } ->
@@ -313,7 +313,7 @@ class CranesViewModel @Inject constructor(
 
             f.location.isBlank() -> string(R.string.crane_msg_enter_location)
             rate == null || rate <= 0 -> string(R.string.crane_msg_rate_invalid)
-            minHours.isNotEmpty() && (minHours.toIntOrNull() ?: 0) < 1 -> string(R.string.crane_msg_min_hours_invalid)
+            minHours.isNotEmpty() && (minHours.toIntOrNull() ?: 0) !in 8..12 -> string(R.string.crane_msg_min_hours_invalid)
             else -> null
         }
     }
@@ -427,7 +427,7 @@ class CranesViewModel @Inject constructor(
         val body = JSONObject().apply {
             val f = state.form
             put("crane_type", f.craneTypeId)
-            put("capacity", f.capacityId)
+            put("capacity_tons", f.capacityTons.toDouble())
             putIfPresent("fuel_type", f.fuelTypeId)
             putIfPresent("model_name", f.modelName)
             put("registration_number", f.registration.trim())
@@ -511,7 +511,7 @@ class CranesViewModel @Inject constructor(
                 original = crane,
                 form = CraneForm(
                     craneTypeId = crane.crane_type,
-                    capacityId = crane.capacity,
+                    capacityTons = com.cranezo.ui.cranes.model.tonsOf(crane.capacity_name),
                     fuelTypeId = crane.fuel_type,
                     modelName = crane.model_name.orEmpty(),
                     registration = crane.registration_number.orEmpty(),
@@ -552,7 +552,8 @@ class CranesViewModel @Inject constructor(
         val body = JSONObject()
 
         if (f.craneTypeId != o.crane_type) body.put("crane_type", f.craneTypeId)
-        if (f.capacityId != o.capacity) body.put("capacity", f.capacityId)
+        val tons = f.capacityTons.toDouble()
+        if (tons != com.cranezo.ui.cranes.model.tonsOf(o.capacity_name).toDoubleOrNull()) body.put("capacity_tons", tons)
         if (f.fuelTypeId != null && f.fuelTypeId != o.fuel_type) body.put("fuel_type", f.fuelTypeId)
         if (f.modelName.isNotBlank() && f.modelName.trim() != o.model_name.orEmpty()) body.putIfPresent("model_name", f.modelName)
         if (!f.registration.trim().equals(o.registration_number.orEmpty(), ignoreCase = true)) {

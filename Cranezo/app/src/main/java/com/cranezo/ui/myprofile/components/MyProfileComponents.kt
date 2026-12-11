@@ -360,7 +360,7 @@ fun LogoutConfirmSheet(
                     text = stringResource(R.string.mp_logout),
                     modifier = Modifier.weight(1f),
                     onClick = onConfirm,
-                    gradientColors = listOf(Red, DarkRed, Maroon),
+                    gradientColors = listOf(Red, Red),
                     textColor = Color.White
                 )
             }

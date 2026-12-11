@@ -277,6 +277,11 @@ private fun ProfileFormItemView(
             )
         }
 
+        ProfileFormItem.Vehicles -> com.cranezo.ui.common.VehicleChecklist(
+            selected = uiState.vehicles,
+            onChange = { onIntent(ProfileIntent.VehiclesChanged(it)) }
+        )
+
         is ProfileFormItem.Documents -> {
             val (required, optional) = item.documents.partition { it.required }
             Column(verticalArrangement = Arrangement.spacedBy(dimen_8)) {

@@ -53,7 +53,6 @@ import com.cranezo.utils.imagePicker.rememberImagePickerController
 /** The request field that replaces a document: the license has a front and a back. */
 private fun replaceField(key: String?, back: Boolean): String? = when (key) {
     "operator_license" -> if (back) PKey.LICENSE_BACK else PKey.LICENSE_FRONT
-    "voter_id" -> PKey.VOTER_FILE
     "aadhar_card" -> PKey.AADHAR_FILE
     "pan_card" -> PKey.PAN_FILE
     "other_documents" -> PKey.OTHER_FILE
@@ -115,6 +114,13 @@ fun OperatorDocumentsScreen(
         subtitle = stringResource(R.string.mp_documents_subtitle),
         onBack = onBack
     ) {
+        // Which vehicles this operator can drive
+        if (vm != null && state.profile?.operator != null) {
+            com.cranezo.ui.common.VehicleChecklist(
+                selected = state.profile.operator.categories.orEmpty().mapNotNull { it.id },
+                onChange = { vm.onIntent(MyProfileIntent.VehiclesChanged(it)) }
+            )
+        }
         state.profile?.operator?.documents.orEmpty().forEach { doc ->
             val (subtitle, expired) = documentSubtitle(doc)
             val busy = state.uploadingDocument != null &&

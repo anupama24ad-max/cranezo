@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crane delete / owner change requests, operator vehicles, typed tons -->
+    <string name="vehicles_title">आप कौन से वाहन चला सकते हैं?</string>
+    <string name="cr_button">क्रेन हटाएँ या मालिक बदलें</string>
+    <string name="cr_title">आपको क्या चाहिए?</string>
+    <string name="cr_delete">यह क्रेन हटाएँ</string>
+    <string name="cr_delete_hint">इसे अपने खाते से निकालें</string>
+    <string name="cr_transfer">मालिक बदलें</string>
+    <string name="cr_transfer_hint">इसे किसी दूसरे Cranezo मालिक को दें</string>
+    <string name="cr_other">अन्य</string>
+    <string name="cr_other_hint">हमें बताएँ कि आपको क्या चाहिए</string>
+    <string name="cr_delete_warning">इस क्रेन के सभी पुराने काम, ऑर्डर और भुगतान का इतिहास आपके खाते से हट जाएगा। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="cr_delete_agree">मैं समझता/समझती हूँ और इस क्रेन को हटाना चाहता/चाहती हूँ</string>
+    <string name="cr_new_owner_mobile">नए मालिक का मोबाइल नंबर</string>
+    <string name="cr_new_owner_mobile_hint">10 अंकों का मोबाइल नंबर डालें</string>
+    <string name="cr_message">आपको क्या चाहिए?</string>
+    <string name="cr_note">टिप्पणी (वैकल्पिक)</string>
+    <string name="cr_message_hint">यहाँ लिखें</string>
+    <string name="cr_send">अनुरोध भेजें</string>
+    <string name="cr_sent_title">अनुरोध भेज दिया गया</string>
+    <string name="cr_sent_message">आपका अनुरोध भेज दिया गया है। हमारी टीम 3 से 4 कार्य दिवसों में इसकी जाँच करेगी।</string>
+    <string name="cr_ok">ठीक है</string>
+    <string name="cr_waiting">अनुरोध भेज दिया गया है। जाँच में 3 से 4 कार्य दिवस लगते हैं।</string>
+    <string name="cr_rejected">आपका पिछला अनुरोध मंज़ूर नहीं हुआ: %1$s</string>
+    <string name="bk_tons_label">या ज़रूरी टन लिखें</string>
+    <string name="bk_tons_hint">जैसे 25</string>
+    <string name="bk_tons_next_size">हम %1$s की क्रेन खोजेंगे</string>
+    <string name="bk_tons_too_big">सबसे बड़ी उपलब्ध क्रेन %1$s की है</string>
+    <string name="home_fleet_overview_subtitle">आपकी क्रेनें एक नज़र में।</string>
+    <string name="inv_title">इनवॉइस</string>
+    <string name="inv_saved">इनवॉइस आपके डाउनलोड फ़ोल्डर में सेव हो गया।</string>
+    <string name="inv_failed">इनवॉइस नहीं बन पाया। कृपया दोबारा कोशिश करें।</string>
+</resources>

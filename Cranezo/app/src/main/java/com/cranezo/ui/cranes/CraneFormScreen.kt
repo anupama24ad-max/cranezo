@@ -273,14 +273,17 @@ fun CraneFormScreen(
                                 onOpen = { if (options?.crane_types.isNullOrEmpty()) onIntent(CranesIntent.RetryOptionList(6)) },
                                 modifier = Modifier.weight(1f)
                             )
-                            GlassSelectField(
+                            GlassInputField(
                                 label = stringResource(R.string.crane_field_capacity),
-                                value = nameOf(options?.capacities, form.capacityId, state.original?.capacity_name),
+                                value = form.capacityTons,
+                                onValueChange = { v ->
+                                    // Numbers only, with one decimal point
+                                    val cleaned = v.filter { it.isDigit() || it == '.' }.take(6)
+                                    if (cleaned.count { it == '.' } <= 1) onIntent(CranesIntent.CapacityChanged(cleaned))
+                                },
                                 placeholder = stringResource(R.string.crane_field_capacity_hint),
-                                options = options?.capacities.asSelectOptions(),
-                                onSelected = { onIntent(CranesIntent.CapacityChanged(it.id)) },
                                 isRequired = true,
-                                onOpen = { if (options?.capacities.isNullOrEmpty()) onIntent(CranesIntent.RetryOptionList(7)) },
+                                keyboardType = KeyboardType.Decimal,
                                 modifier = Modifier.weight(1f)
                             )
                         }

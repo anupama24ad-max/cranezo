@@ -228,6 +228,20 @@ interface RestApi {
 
 
 
+    // ---- Crane delete / owner change requests, and the vehicles an operator can drive ----
+
+    @POST
+    suspend fun craneChangeCreateApi(@Url url: String, @HeaderMap headers: Map<String, String>, @Body body: RequestBody): Response<ApiResult<com.cranezo.ui.cranes.components.CraneChange>>
+
+    @POST
+    suspend fun craneChangeListApi(@Url url: String, @HeaderMap headers: Map<String, String>, @Body body: RequestBody): Response<ApiResult<List<com.cranezo.ui.cranes.components.CraneChange>>>
+
+    @POST
+    suspend fun newOwnerApi(@Url url: String, @HeaderMap headers: Map<String, String>, @Body body: RequestBody): Response<ApiResult<com.cranezo.ui.cranes.components.NewOwner>>
+
+    @POST
+    suspend fun vehicleTypesApi(@Url url: String, @HeaderMap headers: Map<String, String>, @Body body: RequestBody): Response<ApiResult<List<com.cranezo.ui.common.VehicleType>>>
+
     // ---- Booking, Crane Requests, Notifications (all POST with a JSON body; the path is passed in) ----
 
     @POST

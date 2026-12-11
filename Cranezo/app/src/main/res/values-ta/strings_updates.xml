@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vehicles_title">எந்த வாகனங்களை ஓட்ட முடியும்?</string>
+    <string name="cr_button">நீக்கு அல்லது உரிமையாளரை மாற்று</string>
+    <string name="cr_title">உங்களுக்கு என்ன வேண்டும்?</string>
+    <string name="cr_delete">இந்தக் கிரேனை நீக்கு</string>
+    <string name="cr_delete_hint">உங்கள் கணக்கிலிருந்து அகற்று</string>
+    <string name="cr_transfer">உரிமையாளரை மாற்று</string>
+    <string name="cr_transfer_hint">வேறு Cranezo உரிமையாளருக்குக் கொடு</string>
+    <string name="cr_other">மற்றவை</string>
+    <string name="cr_other_hint">உங்களுக்கு என்ன வேண்டும் என்று சொல்லுங்கள்</string>
+    <string name="cr_delete_warning">இந்தக் கிரேனின் பழைய வேலைகள், ஆர்டர்கள், கட்டண வரலாறு அனைத்தும் உங்கள் கணக்கிலிருந்து நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="cr_delete_agree">புரிந்துகொண்டேன், இந்தக் கிரேனை நீக்க விரும்புகிறேன்</string>
+    <string name="cr_new_owner_mobile">புதிய உரிமையாளரின் மொபைல் எண்</string>
+    <string name="cr_new_owner_mobile_hint">10 இலக்க மொபைல் எண்ணை உள்ளிடவும்</string>
+    <string name="cr_message">உங்களுக்கு என்ன வேண்டும்?</string>
+    <string name="cr_note">குறிப்பு (விருப்பம்)</string>
+    <string name="cr_message_hint">இங்கே எழுதுங்கள்</string>
+    <string name="cr_send">கோரிக்கை அனுப்பு</string>
+    <string name="cr_sent_title">கோரிக்கை அனுப்பப்பட்டது</string>
+    <string name="cr_sent_message">உங்கள் கோரிக்கை அனுப்பப்பட்டது. எங்கள் குழு 3 முதல் 4 வேலை நாட்களில் பரிசீலிக்கும்.</string>
+    <string name="cr_ok">சரி</string>
+    <string name="cr_waiting">கோரிக்கை அனுப்பப்பட்டது. பரிசீலனைக்கு 3 முதல் 4 வேலை நாட்கள் ஆகும்.</string>
+    <string name="cr_rejected">உங்கள் கடைசிக் கோரிக்கை ஏற்கப்படவில்லை: %1$s</string>
+    <string name="bk_tons_label">அல்லது தேவையான டன் அளவைத் தட்டச்சு செய்யவும்</string>
+    <string name="bk_tons_hint">எடுத்துக்காட்டு: 25</string>
+    <string name="bk_tons_next_size">%1$s கிரேன்களைத் தேடுவோம்</string>
+    <string name="bk_tons_too_big">கிடைக்கும் மிகப்பெரிய கிரேன் %1$s</string>
+    <string name="home_fleet_overview_subtitle">உங்கள் கிரேன்கள் ஒரே பார்வையில்.</string>
+    <string name="inv_title">விலைப்பட்டியல்</string>
+    <string name="inv_saved">விலைப்பட்டியல் Downloads கோப்புறையில் சேமிக்கப்பட்டது.</string>
+    <string name="inv_failed">விலைப்பட்டியலை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+</resources>

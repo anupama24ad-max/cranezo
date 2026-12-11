@@ -109,6 +109,6 @@ class ChooseLanguageViewModel @Inject constructor(
 
     companion object {
         // Badge letters are not part of the dropdown API, so they are mapped by language id
-        private val languageBadges = mapOf(1 to "Aa", 2 to "ఆ", 3 to "आ")
+        private val languageBadges = mapOf(1 to "Aa", 2 to "ఆ", 3 to "आ", 901 to "அ", 902 to "ಅ", 903 to "അ")
     }
 }

@@ -4,4 +4,8 @@
     <cache-path
         name="images"
         path="images/" />
+    <!-- Invoice PDFs on Android 9 and older (see InvoicePdf.kt) -->
+    <cache-path
+        name="invoices"
+        path="invoices/" />
 </paths>

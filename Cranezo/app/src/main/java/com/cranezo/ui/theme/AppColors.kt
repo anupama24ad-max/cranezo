@@ -60,7 +60,10 @@ data class AppColors(
     val bodyTop: Color,
     val bodyMid: Color,
     val bodyBottom: Color,
-    val bodyShine: Color
+    val bodyShine: Color,
+    // The bottom bar and the thin edge that separates it from the page
+    val navBar: Color,
+    val navBarEdge: Color
 )
 
 val DarkAppColors = AppColors(
@@ -98,14 +101,16 @@ val DarkAppColors = AppColors(
     bodyTop = Color(0xFF040810),
     bodyMid = Color(0xFF040810),
     bodyBottom = Color(0xFF040810),
-    bodyShine = Color.Transparent
+    bodyShine = Color.Transparent,
+    navBar = Color(0xFF182542),
+    navBarEdge = Color(0xFF2C3D63)
 )
 
 val LightAppColors = AppColors(
     isDark = false,
-    bgBase = Color(0xFFEAF0F9),
-    bgCenter = Color(0xFFE6EDF7),
-    bgEdge = Color(0xFFE6EDF7),
+    bgBase = Color(0xFFFFFFFF),
+    bgCenter = Color(0xFFFFFFFF),
+    bgEdge = Color(0xFFFFFFFF),
     glowBlue = Color(0xFF2563EB),
     glowBlueAlpha = 0.10f,
     glowAmber = Color(0xFFF59E0B),
@@ -115,30 +120,30 @@ val LightAppColors = AppColors(
     textHint = Color(0xFF94A3B8),
     primaryText = Color(0xFFC2410C),
     primaryTint = Color(0xFFF59E0B).copy(alpha = 0.14f),
-    // card.fill: clean white cards with a soft blue-grey edge and a light shadow
-    // white cards on a soft blue-grey page, with a clearer edge and a deeper shadow, so every card stands out
-    glassTop = Color(0xFFFFFFFF),
-    glassBottom = Color(0xFFFFFFFF),
+    // card.fill: soft gray cards on a pure white page, lifted by a light shadow
+    glassTop = Color(0xFFF4F6F9),
+    glassBottom = Color(0xFFF1F4F8),
     glassSheen = Color(0xFFFFFFFF),
-    glassBorderTop = Color(0xFFC3D0E4),
-    glassBorderBottom = Color(0xFFB4C3DA),
-    glassShadow = Color(0xFF1E3A8A).copy(alpha = 0.18f),
-    glassInset = Color(0xFF0F172A).copy(alpha = 0.06f),
-    subtleFill = Color(0xFFE2E9F4),
-    subtleBorder = Color(0xFFB9C7DC),
+    glassBorderTop = Color(0xFFE2E8F0),
+    glassBorderBottom = Color(0xFFD8DFE9),
+    glassShadow = Color(0xFF0F172A).copy(alpha = 0.10f),
+    glassInset = Color(0xFF0F172A).copy(alpha = 0.035f),
+    subtleFill = Color(0xFFE9EDF3),
+    subtleBorder = Color(0xFFD3DAE5),
     imageVeil = Color(0xFFFFFFFF),
-    screenTop = Color(0xFFDCE7F7),
-    screenBottom = Color(0xFFEEF2F9),
+    screenTop = Color(0xFFFFFFFF),
+    screenBottom = Color(0xFFFFFFFF),
     screenGlow = Color(0x33FFA000),
     heroTop = Color(0xFF0B1F3F),
     heroBottom = Color(0xFF050A15),
     heroGlow = Color(0xFFF59E0B),
-    // A fresh light page: a faint sky-blue at the top fading into a cool near-white. White cards and amber buttons
-    // stand out on it; nothing is yellow or grey-brown.
-    bodyTop = Color(0xFFDCE7F7),
-    bodyMid = Color(0xFFE8EEF8),
-    bodyBottom = Color(0xFFEEF2F9),
-    bodyShine = Color(0xFFF5F8FD)
+    // The light page is pure white; cards and buttons carry the colour
+    bodyTop = Color(0xFFFFFFFF),
+    bodyMid = Color(0xFFFFFFFF),
+    bodyBottom = Color(0xFFFFFFFF),
+    bodyShine = Color.Transparent,
+    navBar = Color(0xFFFFFFFF),
+    navBarEdge = Color(0xFFDDE3EC)
 )
 
 val LocalAppColors = staticCompositionLocalOf { DarkAppColors }

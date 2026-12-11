@@ -88,7 +88,7 @@ class OperatorTeamActivity : BaseVMComposeActivity<OperatorTeamViewModel>(Operat
                 onVerify = { code -> vm.verifyOtp(state.verifying!!.id.orEmpty(), code) },
                 onResend = { vm.resendOtp(state.verifying!!.id.orEmpty()) }
             )
-            screen == "new" -> NewOperatorScreen(state.busy, back) { n, m, e, t -> vm.addNew(n, m, e, t) }
+            screen == "new" -> NewOperatorScreen(state.busy, back) { n, m, e, t, v -> vm.addNew(n, m, e, t, v) }
             screen == "find" -> FindOperatorScreen(state, back, onSearch = { vm.search(it) }) { id, t, msg -> vm.sendRequest(id, t, msg) }
             screen == "edit" && editing != null -> EditTermsScreen(editing!!, state.busy, back) { t -> vm.saveTerms(editing!!.id.orEmpty(), t) }
             else -> TeamListScreen(
@@ -259,7 +259,8 @@ private fun TeamListScreen(
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun NewOperatorScreen(busy: Boolean, onBack: () -> Unit, onAdd: (String, String, String, PayTerms) -> Unit) {
+private fun NewOperatorScreen(busy: Boolean, onBack: () -> Unit, onAdd: (String, String, String, PayTerms, List<Int>) -> Unit) {
+    var vehicles by remember { mutableStateOf(emptyList<Int>()) }
     var name by rememberSaveable { mutableStateOf("") }
     var mobile by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -269,7 +270,7 @@ private fun NewOperatorScreen(busy: Boolean, onBack: () -> Unit, onAdd: (String,
         bottom = {
             CommonGradientButton(
                 text = stringResource(R.string.ot_add_new), enabled = !busy && name.isNotBlank() && mobile.length >= 6,
-                onClick = { onAdd(name, mobile, email, terms) }
+                onClick = { onAdd(name, mobile, email, terms, vehicles) }
             )
         }
     ) {
@@ -283,6 +284,7 @@ private fun NewOperatorScreen(busy: Boolean, onBack: () -> Unit, onAdd: (String,
             Spacer(modifier = Modifier.height(dimen_12))
             GlassInputField(label = stringResource(R.string.ot_email), value = email, onValueChange = { email = it }, placeholder = "name@example.com", keyboardType = KeyboardType.Email)
         }
+        com.cranezo.ui.common.VehicleChecklist(selected = vehicles, onChange = { vehicles = it })
         GlassCard(contentPadding = dimen_14) { PayTermsForm(PayTerms(), onChange = { terms = it }) }
     }
 }

@@ -110,9 +110,10 @@ class OperatorTeamViewModel @Inject constructor(
     }
 
     /** A brand-new operator the owner types in (they sign in later with this mobile number) */
-    fun addNew(name: String, mobile: String, email: String, terms: PayTerms) {
+    fun addNew(name: String, mobile: String, email: String, terms: PayTerms, vehicles: List<Int>) {
         val body = termsJson(terms, JSONObject().put("full_name", name.trim()).put("mobile_number", mobile.trim()))
         if (email.isNotBlank()) body.put("user_email", email.trim())
+        body.put("operator_categories", org.json.JSONArray(vehicles))
         post<TeamOperator>("owner/operators/add", body, { op ->
             showSuccess(string(R.string.ot_operator_added))
             // an OTP was sent to the operator: the owner types it next

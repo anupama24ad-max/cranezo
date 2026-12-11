@@ -118,7 +118,6 @@
     <string name="field_owner_id_hint">Enter Owner ID (e.g. ONR659897)</string>
     <string name="doc_license_front">License Front</string>
     <string name="doc_license_back">License Back</string>
-    <string name="doc_voter_id">Voter ID Card</string>
     <string name="doc_aadhaar">Aadhaar Card</string>
     <string name="doc_pan">PAN Card</string>
     <string name="doc_other">Other Documents</string>
@@ -285,8 +284,8 @@
     <string name="crane_section_availability">Availability</string>
     <string name="crane_field_type">Crane Type</string>
     <string name="crane_field_type_hint">Select crane type</string>
-    <string name="crane_field_capacity">Capacity (Class)</string>
-    <string name="crane_field_capacity_hint">Select capacity</string>
+    <string name="crane_field_capacity">Capacity (Tons)</string>
+    <string name="crane_field_capacity_hint">e.g. 25</string>
     <string name="crane_field_fuel">Fuel Type</string>
     <string name="crane_field_fuel_hint">Select fuel type</string>
     <string name="crane_field_model">Model</string>
@@ -297,7 +296,7 @@
     <string name="crane_field_location_hint">Enter location (City, State)</string>
     <string name="crane_field_rate">Hourly Rate (₹)</string>
     <string name="crane_field_rate_hint">Enter hourly rate</string>
-    <string name="crane_field_min_hours">Minimum Hours</string>
+    <string name="crane_field_min_hours">Minimum Hours (8 to 12)</string>
     <string name="crane_field_min_hours_hint">Enter minimum hours</string>
     <string name="crane_field_operator">Assign Operator</string>
     <string name="crane_field_operator_hint">Select operator</string>
@@ -329,13 +328,13 @@
     <!-- Owner cranes: validation and errors -->
     <string name="crane_msg_generic_error">Something went wrong. Please try again.</string>
     <string name="crane_msg_select_type">Please select the crane type</string>
-    <string name="crane_msg_select_capacity">Please select the capacity</string>
+    <string name="crane_msg_select_capacity">Please enter the capacity in tons</string>
     <string name="crane_msg_enter_registration">Please enter the registration number</string>
     <string name="crane_msg_enter_location">Please enter the crane location</string>
     <string name="crane_msg_add_photo">Please add at least one photo</string>
     <string name="crane_msg_upload_documents">Please upload all the required documents</string>
     <string name="crane_msg_rate_invalid">Hourly rate must be greater than 0</string>
-    <string name="crane_msg_min_hours_invalid">Minimum hours must be a whole number of at least 1</string>
+    <string name="crane_msg_min_hours_invalid">Minimum hours must be between 8 and 12</string>
     <string name="crane_msg_fix_uploads">Retry or remove the files that failed to upload</string>
     <string name="crane_msg_no_changes">There are no changes to save</string>
     <string name="crane_msg_choose_document">Choose a file to replace first</string>

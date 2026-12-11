@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -31,7 +33,9 @@ import com.cranezo.ui.components.GlassCard
 import com.cranezo.ui.components.Textview
 import com.cranezo.ui.mainhome.components.SuccessGreen
 import com.cranezo.ui.theme.*
+import com.cranezo.utils.downloadInvoice
 import com.cranezo.utils.formatServerDateTime
+import kotlinx.coroutines.launch
 import com.cranezo.utils.rupees
 
 /** The customer's receipt for a paid booking: who, what, every bill line, each payment, total paid. Can be shared. */
@@ -47,8 +51,20 @@ fun ReceiptScreen(vm: BookingViewModel, onBack: () -> Unit) {
         bottom = {
             if (r != null) {
                 val text = receiptText(r, context)
+                val scope = rememberCoroutineScope()
+                val canDownload = state.booking?.actions?.can_download_invoice == true
+                if (canDownload) {
+                    CommonGradientButton(
+                        text = stringResource(R.string.oj_download_invoice), leftIcon = Icons.Default.Download,
+                        onClick = { scope.launch { downloadInvoice(context, r) } }
+                    )
+                    Spacer(modifier = Modifier.height(dimen_8))
+                }
                 CommonGradientButton(
                     text = stringResource(R.string.rc_share), leftIcon = Icons.Default.Share,
+                    // the second button is the quiet one
+                    gradientColors = if (canDownload) listOf(appColors.subtleFill, appColors.subtleFill) else listOf(AmberPrimary, AmberSecondary),
+                    textColor = if (canDownload) appColors.textPrimary else androidx.compose.ui.graphics.Color.Black,
                     onClick = {
                         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
                             .putExtra(Intent.EXTRA_SUBJECT, r.receipt_no.orEmpty())

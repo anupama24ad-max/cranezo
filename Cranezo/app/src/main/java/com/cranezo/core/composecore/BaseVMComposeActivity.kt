@@ -12,6 +12,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -202,7 +203,16 @@ abstract class BaseVMComposeActivity<VM : BaseViewModel>(
 //                        .statusBarsPadding()
 //                        .navigationBarsPadding()
                     ) {
-                        Content(viewModel)
+                        // Tablets: the screens are designed for a phone, so they sit in a centred column
+                        // instead of stretching across the whole width. Phones are narrower than this and fill it.
+                        Box(
+                            Modifier.fillMaxSize().background(com.cranezo.ui.theme.appColors.bgBase),
+                            contentAlignment = Alignment.TopCenter
+                        ) {
+                            Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
+                                Content(viewModel)
+                            }
+                        }
                         if (isLoading) LoadingOverlay()
 
                         // No internet / slow internet: a small card at the bottom of the page, not a popup

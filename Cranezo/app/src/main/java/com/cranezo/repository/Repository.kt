@@ -226,6 +226,20 @@ class Repository @Inject constructor(val api: RestApi) {
     suspend fun switchRoleApi(headers: Map<String, String>, jsonObj: JSONObject): Resource<ApiResult<com.cranezo.ui.verifyotp.model.VerifyOtpApiResponse>?> =
         safeApiCall(conflictAsError = true) { api.switchRoleApi(headers, json(jsonObj)) }
 
+    // ---- Crane delete / owner change requests, and the vehicles an operator can drive ----
+
+    suspend fun craneChangeCreateApi(h: Map<String, String>, body: JSONObject) =
+        safeApiCall(conflictAsError = true) { api.craneChangeCreateApi("owner/cranes/change-requests/create", h, json(body)) }
+
+    suspend fun craneChangeListApi(h: Map<String, String>, body: JSONObject) =
+        safeApiCall(conflictAsError = true) { api.craneChangeListApi("owner/cranes/change-requests/list", h, json(body)) }
+
+    suspend fun newOwnerApi(h: Map<String, String>, body: JSONObject) =
+        safeApiCall(conflictAsError = true) { api.newOwnerApi("owner/cranes/change-requests/find-owner", h, json(body)) }
+
+    suspend fun vehicleTypesApi(h: Map<String, String>, body: JSONObject) =
+        safeApiCall(conflictAsError = true) { api.vehicleTypesApi("dropdowns", h, json(body)) }
+
     // ---- Booking, Crane Requests, Notifications ----
 
     suspend fun bookingOptionsApi(h: Map<String, String>): Resource<ApiResult<BookingOptions>?> =

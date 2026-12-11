@@ -88,6 +88,7 @@ class MyProfileViewModel @Inject constructor(
                 setIsLoading(false)
             }
             is MyProfileIntent.DocumentSelected -> replaceDocument(intent.field, intent.uri)
+            is MyProfileIntent.VehiclesChanged -> saveVehicles(intent.ids)
 
             MyProfileIntent.LoadLanguages -> loadLanguages()
             is MyProfileIntent.SelectLanguage -> _uiState.update { it.copy(selectedLanguageId = intent.id) }
@@ -117,6 +118,13 @@ class MyProfileViewModel @Inject constructor(
     }
 
     private fun headers() = AppMethods.getToken(sm)
+
+    /** Saved as soon as a box is ticked; the box moves back when saving fails. */
+    private fun saveVehicles(ids: List<Int>) {
+        runWhenOnline {
+            postUpdate(JSONObject().put("operator_categories", org.json.JSONArray(ids)), onSuccess = {}, onFail = {})
+        }
+    }
 
     // ---------------------------------------------------------------------------------------
     // Personal Information

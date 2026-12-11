@@ -47,7 +47,7 @@ private fun previewPrice(rate: Double, rows: List<DiscountRow>, hours: Int): Hou
 /** Add / Edit Crane: "book longer, pay less" rows, with the prices customers will see underneath */
 @Composable
 fun HourDiscountEditor(rate: String, minimumHours: String, rows: List<DiscountRow>, onChange: (List<DiscountRow>) -> Unit) {
-    val minimum = maxOf(2, minimumHours.toIntOrNull() ?: 4)
+    val minimum = maxOf(8, minimumHours.toIntOrNull() ?: 8)
     fun update(index: Int, row: DiscountRow) = onChange(rows.mapIndexed { i, old -> if (i == index) row else old })
 
     Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {

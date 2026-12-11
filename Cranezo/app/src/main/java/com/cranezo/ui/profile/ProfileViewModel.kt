@@ -100,6 +100,8 @@ class ProfileViewModel @Inject constructor(
 
             is ProfileIntent.RetryOptions -> loadOptions(listOf(intent.source))
 
+            is ProfileIntent.VehiclesChanged -> _uiState.update { it.copy(vehicles = intent.ids) }
+
             ProfileIntent.SaveProfile -> saveProfile()
         }
     }
@@ -365,6 +367,7 @@ class ProfileViewModel @Inject constructor(
                     put(AppStrings.InputData.owner_id, text(ProfileField.OWNER_ID).uppercase())
                 }
                 state.documents.forEach { (document, upload) -> put(document.apiField, upload.path) }
+                put("operator_categories", org.json.JSONArray(state.vehicles))
             }
         }
         return json

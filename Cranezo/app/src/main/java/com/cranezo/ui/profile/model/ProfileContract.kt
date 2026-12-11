@@ -48,8 +48,7 @@ enum class ProfileDocument(
 ) {
     OPERATOR_LICENSE_FRONT(R.string.doc_license_front, "operator_license_front", true),
     OPERATOR_LICENSE_BACK(R.string.doc_license_back, "operator_license_back", true),
-    VOTER_ID(R.string.doc_voter_id, "voter_id_file", true),
-    AADHAAR_CARD(R.string.doc_aadhaar, "aadhar_card_file", false),
+    AADHAAR_CARD(R.string.doc_aadhaar, "aadhar_card_file", true),
     PAN_CARD(R.string.doc_pan, "pan_card_file", false),
     OTHER(R.string.doc_other, "other_document_file", false);
 
@@ -119,6 +118,9 @@ sealed interface ProfileFormItem {
     ) : ProfileFormItem
 
     data class Documents(val documents: List<ProfileDocument>) : ProfileFormItem
+
+    /** Check boxes: which vehicles the operator can drive. */
+    data object Vehicles : ProfileFormItem
 }
 
 /**
@@ -327,6 +329,7 @@ object ProfileFormSchema {
                 Icons.Default.Work, FieldKind.SELECT, OptionSource.EXPERIENCE, required = true
             )
         )
+        add(ProfileFormItem.Vehicles)
         add(
             ProfileFormItem.Section(
                 title = R.string.section_documents,
@@ -408,7 +411,9 @@ data class ProfileUiState(
     // Options of every dropdown, filled from the dropdown API
     val options: Map<OptionSource, List<SelectOption>> = emptyMap(),
     val photo: FileUpload? = null,
-    val documents: Map<ProfileDocument, FileUpload> = emptyMap()
+    val documents: Map<ProfileDocument, FileUpload> = emptyMap(),
+    // ids of the vehicles an operator ticked
+    val vehicles: List<Int> = emptyList()
 ) {
     @get:StringRes
     val subtitleRes: Int get() = ProfileFormSchema.subtitle(role)
@@ -452,6 +457,7 @@ sealed interface ProfileIntent {
     data class PhotoSelected(val uri: String) : ProfileIntent
     data class DocumentSelected(val document: ProfileDocument, val uri: String) : ProfileIntent
     data class RetryOptions(val source: OptionSource) : ProfileIntent
+    data class VehiclesChanged(val ids: List<Int>) : ProfileIntent
     data object SaveProfile : ProfileIntent
 }
 

@@ -6,12 +6,16 @@ import java.util.Locale
 
 /**
  * Languages the app is translated into. [id] is the language id of the backend
- * (1: English, 2: Telugu, 3: Hindi, see registerOrLogin), [tag] the matching locale.
+ * (1: English, 2: Telugu, 3: Hindi, 901: Tamil, 902: Kannada, 903: Malayalam), [tag] the matching locale.
  */
 enum class AppLanguage(val id: Int, val tag: String) {
     ENGLISH(1, "en"),
     TELUGU(2, "te"),
-    HINDI(3, "hi");
+    HINDI(3, "hi"),
+    // fixed ids, see backend/src/constants/newDropdowns.js
+    TAMIL(901, "ta"),
+    KANNADA(902, "kn"),
+    MALAYALAM(903, "ml");
 
     companion object {
         fun fromId(id: Int): AppLanguage = entries.firstOrNull { it.id == id } ?: ENGLISH
@@ -23,7 +27,7 @@ enum class AppLanguage(val id: Int, val tag: String) {
  *
  * The chosen language id is kept in the session (see ChooseLanguageViewModel). Every Activity wraps
  * its base context with [wrap], so `stringResource(...)` and `getString(...)` then return the text
- * of that language (res/values, values-te, values-hi).
+ * of that language (res/values, values-te, values-hi, values-ta, values-kn, values-ml).
  */
 object LocaleHelper {
 

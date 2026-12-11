@@ -126,7 +126,8 @@ data class OwnerJob(
     val evidence: EvidenceCounts? = null,
     val can_view_live_location: Boolean? = null,
     val can_view_evidence: Boolean? = null,
-    val can_download_invoice: Boolean? = null
+    val can_download_invoice: Boolean? = null,
+    val invoice: com.cranezo.ui.booking.model.ReceiptInfo? = null
 )
 
 data class EvidenceArrival(val arrived_at: String? = null, val confirmed_at: String? = null, val confirmed_by: String? = null)

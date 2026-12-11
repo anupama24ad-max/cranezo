@@ -118,7 +118,6 @@
     <string name="field_owner_id_hint">యజమాని ID నమోదు చేయండి (ఉదా. ONR659897)</string>
     <string name="doc_license_front">లైసెన్స్ ముందు వైపు</string>
     <string name="doc_license_back">లైసెన్స్ వెనుక వైపు</string>
-    <string name="doc_voter_id">ఓటర్ ఐడి కార్డ్</string>
     <string name="doc_aadhaar">ఆధార్ కార్డ్</string>
     <string name="doc_pan">పాన్ కార్డ్</string>
     <string name="doc_other">ఇతర పత్రాలు</string>
@@ -994,8 +993,8 @@
     <string name="crane_section_availability">లభ్యత</string>
     <string name="crane_field_type">క్రేన్ రకం</string>
     <string name="crane_field_type_hint">క్రేన్ రకాన్ని ఎంచుకోండి</string>
-    <string name="crane_field_capacity">సామర్థ్యం (తరగతి)</string>
-    <string name="crane_field_capacity_hint">సామర్థ్యాన్ని ఎంచుకోండి</string>
+    <string name="crane_field_capacity">సామర్థ్యం (టన్నులు)</string>
+    <string name="crane_field_capacity_hint">ఉదా. 25</string>
     <string name="crane_field_fuel">ఇంధన రకం</string>
     <string name="crane_field_fuel_hint">ఇంధన రకాన్ని ఎంచుకోండి</string>
     <string name="crane_field_model">మోడల్</string>
@@ -1006,7 +1005,7 @@
     <string name="crane_field_location_hint">ప్రదేశం నమోదు చేయండి (నగరం, రాష్ట్రం)</string>
     <string name="crane_field_rate">గంటకు రేటు (₹)</string>
     <string name="crane_field_rate_hint">గంట రేటును నమోదు చేయండి</string>
-    <string name="crane_field_min_hours">కనీస గంటలు</string>
+    <string name="crane_field_min_hours">కనీస గంటలు (8 నుండి 12)</string>
     <string name="crane_field_min_hours_hint">కనీస గంటలను నమోదు చేయండి</string>
     <string name="crane_field_operator">ఆపరేటర్‌ను కేటాయించండి</string>
     <string name="crane_field_operator_hint">ఆపరేటర్‌ను ఎంచుకోండి</string>
@@ -1036,13 +1035,13 @@
     <string name="crane_reverify_confirm">సేవ్ చేసి మళ్లీ సమర్పించండి</string>
     <string name="crane_msg_generic_error">ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="crane_msg_select_type">దయచేసి క్రేన్ రకాన్ని ఎంచుకోండి</string>
-    <string name="crane_msg_select_capacity">దయచేసి సామర్థ్యాన్ని ఎంచుకోండి</string>
+    <string name="crane_msg_select_capacity">దయచేసి సామర్థ్యాన్ని టన్నుల్లో నమోదు చేయండి</string>
     <string name="crane_msg_enter_registration">దయచేసి రిజిస్ట్రేషన్ నంబర్ నమోదు చేయండి</string>
     <string name="crane_msg_enter_location">దయచేసి క్రేన్ ప్రదేశాన్ని నమోదు చేయండి</string>
     <string name="crane_msg_add_photo">దయచేసి కనీసం ఒక ఫోటో జోడించండి</string>
     <string name="crane_msg_upload_documents">దయచేసి అవసరమైన అన్ని పత్రాలను అప్‌లోడ్ చేయండి</string>
     <string name="crane_msg_rate_invalid">గంట రేటు 0 కంటే ఎక్కువ ఉండాలి</string>
-    <string name="crane_msg_min_hours_invalid">కనీస గంటలు కనీసం 1 అనే పూర్ణ సంఖ్య అయి ఉండాలి</string>
+    <string name="crane_msg_min_hours_invalid">కనీస గంటలు 8 మరియు 12 మధ్య ఉండాలి</string>
     <string name="crane_msg_fix_uploads">అప్‌లోడ్ విఫలమైన ఫైళ్లను మళ్లీ ప్రయత్నించండి లేదా తొలగించండి</string>
     <string name="crane_msg_no_changes">సేవ్ చేయడానికి మార్పులు ఏవీ లేవు</string>
     <string name="crane_msg_choose_document">ముందుగా మార్చడానికి ఫైల్‌ను ఎంచుకోండి</string>

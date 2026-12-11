@@ -49,6 +49,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cranezo.ui.components.ShimmerImage
 import com.cranezo.R
+import kotlinx.coroutines.launch
 import com.cranezo.core.composecore.BaseVMComposeActivity
 import com.cranezo.ui.booking.components.BookingScaffold
 import com.cranezo.ui.booking.components.BookingTag
@@ -360,8 +361,12 @@ fun OwnerJobDetailsScreen(
         }
         // every payment of this job (advance, final, failed attempts)
         TransactionHistory(job.transactions)
-        if (job.can_download_invoice == true) {
-            CommonGradientButton(text = stringResource(R.string.oj_download_invoice), onClick = {})
+        job.invoice?.takeIf { job.can_download_invoice == true }?.let { invoice ->
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            CommonGradientButton(text = stringResource(R.string.oj_download_invoice), onClick = {
+                scope.launch { com.cranezo.utils.downloadInvoice(context, invoice) }
+            })
         }
         Spacer(modifier = Modifier.height(dimen_8))
     }

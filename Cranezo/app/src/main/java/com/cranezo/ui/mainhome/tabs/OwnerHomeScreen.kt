@@ -190,59 +190,62 @@ fun OwnerHomeScreen(
         // and paid jobs still waiting for an operator
         OwnerActionSection(state, onNavigate)
 
-        // Fleet Overview: its own panel (deep navy in dark mode, glass in light mode) holding the 4 tiles
-        GlassCard(
-            contentPadding = dimen_14,
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(dimen_20),
-            backgroundColor = if (appColors.isDark) DarkBluish.copy(alpha = 0.55f) else androidx.compose.ui.graphics.Color.Unspecified
-        ) {
-            SectionTitle(
-                text = stringResource(R.string.home_fleet_overview),
-                icon = R.drawable.fleet_ic
+        // Fleet Overview: a plain heading with the 4 tiles under it, like Quick Actions
+        Column {
+            Textview(
+                stringResource(R.string.home_fleet_overview),
+                size = font_16,
+                color = appColors.textPrimary,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
             )
-            Spacer(modifier = Modifier.height(dimen_14))
-            Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
-                TwoColumnRow(
-                    left = {
-                        StatTile(
-                            twoDigits(fleet.totalCranes),
-                            stringResource(R.string.home_total_cranes),
-                            R.drawable.crane_ic,
-                            InfoBlue,
-                            it
-                        )
-                    },
-                    right = {
-                        StatTile(
-                            twoDigits(fleet.availableCranes),
-                            stringResource(R.string.home_available_cranes),
-                            R.drawable.crane_ic,
-                            SuccessGreen,
-                            it
-                        )
-                    }
-                )
-                TwoColumnRow(
-                    left = {
-                        StatTile(
-                            twoDigits(fleet.busyCranes),
-                            stringResource(R.string.home_busy_cranes),
-                            R.drawable.crane_ic,
-                            AmberPrimary,
-                            it
-                        )
-                    },
-                    right = {
-                        StatTile(
-                            twoDigits(fleet.pendingVerification),
-                            stringResource(R.string.home_pending_verification),
-                            R.drawable.doc_ic,
-                            InfoBlue,
-                            it
-                        )
-                    }
-                )
-            }
+            Spacer(modifier = Modifier.height(dimen_2))
+            Textview(
+                stringResource(R.string.home_fleet_overview_subtitle),
+                size = font_11,
+                color = appColors.textSecondary
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
+            TwoColumnRow(
+                left = {
+                    StatTile(
+                        twoDigits(fleet.totalCranes),
+                        stringResource(R.string.home_total_cranes),
+                        R.drawable.crane_ic,
+                        InfoBlue,
+                        it
+                    )
+                },
+                right = {
+                    StatTile(
+                        twoDigits(fleet.availableCranes),
+                        stringResource(R.string.home_available_cranes),
+                        R.drawable.crane_ic,
+                        SuccessGreen,
+                        it
+                    )
+                }
+            )
+            TwoColumnRow(
+                left = {
+                    StatTile(
+                        twoDigits(fleet.busyCranes),
+                        stringResource(R.string.home_busy_cranes),
+                        R.drawable.crane_ic,
+                        AmberPrimary,
+                        it
+                    )
+                },
+                right = {
+                    StatTile(
+                        twoDigits(fleet.pendingVerification),
+                        stringResource(R.string.home_pending_verification),
+                        R.drawable.doc_ic,
+                        InfoBlue,
+                        it
+                    )
+                }
+            )
         }
 
         TwoColumnRow(

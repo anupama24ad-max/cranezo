@@ -1,5 +1,6 @@
 package com.cranezo.ui.mainhome.tabs
 
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -454,8 +455,9 @@ fun HomeProfileScreen(
 
         CommonGradientButton(
             text = stringResource(R.string.home_logout),
-            gradientColors = listOf(Red, DarkRed, Maroon),
-            textColor = Color.White,
+            gradientColors = listOf(Red.copy(alpha = 0.10f), Red.copy(alpha = 0.10f)),
+            textColor = if (appColors.isDark) Color(0xFFF87171) else Color(0xFFDC2626),
+            leftIcon = Icons.AutoMirrored.Filled.Logout,
             onClick = { showLogout = true }
         )
     }

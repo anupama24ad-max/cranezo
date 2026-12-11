@@ -306,6 +306,9 @@ private fun DetailsContent(crane: Crane, onManageDocuments: () -> Unit) {
             }
         }
 
+        // Delete the crane, move it to another owner, or ask for something else
+        crane.id?.let { com.cranezo.ui.cranes.components.CraneChangeSection(it) }
+
         Spacer(modifier = Modifier.height(dimen_16))
     }
 }

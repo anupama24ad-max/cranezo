@@ -155,7 +155,7 @@ fun CustomerHomeTab(
     com.cranezo.ui.mainhome.components.HomeScreenColumn(
         spacing = dimen_12,
         footerLight = R.drawable.home_footer_customer_light,
-        footerDark = R.drawable.home_footer_customer_dark,
+        footerDark = null,
         hero = {
             val name = home?.greeting_name?.takeIf { it.isNotBlank() }
             HomeHeader(

@@ -74,6 +74,12 @@ android {
         compose = true
         buildConfig = true
     }
+    // The language is chosen inside the app, so Play Store downloads must include all of them
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 kotlin {

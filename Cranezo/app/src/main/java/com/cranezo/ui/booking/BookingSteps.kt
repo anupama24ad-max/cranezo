@@ -101,7 +101,7 @@ private val previewOptions = BookingOptions(
         StartTypeOption("scheduled", "Schedule for later", "Pick a date and time that works for you.")
     ),
     duration_types = listOf(
-        DurationTypeOption("hours", "Hours", "Select the number of hours (Minimum 4 hours)", min = 4, max = 12, default = 8),
+        DurationTypeOption("hours", "Hours", "Select the number of hours (Minimum 8 hours)", min = 8, max = 12, default = 8),
         DurationTypeOption("full_day", "Full day", "Typically 8 hours per day", hours = 8),
         DurationTypeOption("days", "Multiple Days", "Select the number of days", min = 1, max = 30, default = 1),
         DurationTypeOption("months", "Monthly", "Select the number of months (30 days each)", min = 1, max = 6, default = 1)
@@ -287,6 +287,7 @@ fun CapacityStep(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onNext: 
         }
     ) {
         StepTitle(R.string.bk_capacity_title, R.string.bk_capacity_subtitle)
+        TypedTons(state) { vm?.onIntent(BookingIntent.SelectCapacity(it)) }
         // Small tiles, 3 per row: "16 Ton" with its class (Light ... Extra heavy) under it
         state.options?.capacities.orEmpty().chunked(3).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(dimen_10)) {
@@ -326,6 +327,43 @@ fun CapacityStep(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onNext: 
             }
         }
         NotSureRow()
+    }
+}
+
+/**
+ * "Type the tons you need": picks that size, or the next bigger one when there is no crane of exactly that size.
+ */
+@Composable
+private fun TypedTons(state: BookingUiState, onPick: (Int) -> Unit) {
+    var typed by rememberSaveable { mutableStateOf("") }
+    val sizes = state.options?.capacities.orEmpty()
+        .mapNotNull { c -> CapacityInfo.tons(c.name)?.let { it to c } }
+        .sortedBy { it.first }
+    val wanted = typed.toDoubleOrNull()
+    val match = wanted?.let { w -> sizes.firstOrNull { it.first >= w } }
+
+    Column(verticalArrangement = Arrangement.spacedBy(dimen_6)) {
+        GlassInputField(
+            label = stringResource(R.string.bk_tons_label),
+            value = typed,
+            onValueChange = { v ->
+                // Numbers only, with one decimal point
+                val cleaned = v.filter { it.isDigit() || it == '.' }.take(6)
+                if (cleaned.count { it == '.' } > 1) return@GlassInputField
+                typed = cleaned
+                val tons = cleaned.toDoubleOrNull() ?: return@GlassInputField
+                sizes.firstOrNull { it.first >= tons }?.second?.id?.let(onPick)
+            },
+            placeholder = stringResource(R.string.bk_tons_hint),
+            keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal
+        )
+        if (wanted != null && sizes.isNotEmpty()) {
+            if (match == null) {
+                Textview(stringResource(R.string.bk_tons_too_big, capacityLabel(sizes.last().second.name)), size = font_12, color = AmberPrimary)
+            } else if (match.first != wanted) {
+                Textview(stringResource(R.string.bk_tons_next_size, capacityLabel(match.second.name)), size = font_12, color = appColors.textSecondary)
+            }
+        }
     }
 }
 
@@ -639,7 +677,7 @@ private fun DurationChoices(state: BookingUiState, vm: BookingViewModel?) {
                     Textview(type.description.orEmpty(), size = font_11, color = appColors.textSecondary, maxLines = 2)
                 }
                 when (type.id) {
-                    "hours" -> Stepper(state.hours, type.min ?: 4, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
+                    "hours" -> Stepper(state.hours, type.min ?: 8, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
                     "days" -> Stepper(state.days, type.min ?: 1, type.max ?: 30) { vm?.onIntent(BookingIntent.DaysChanged(it)) }
                     "months" -> Stepper(state.months, type.min ?: 1, type.max ?: 6) { vm?.onIntent(BookingIntent.MonthsChanged(it)) }
                     else -> RadioDot(selected)
@@ -723,7 +761,7 @@ fun DurationStep(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onNext: 
                         Textview(type.description.orEmpty(), size = font_11, color = appColors.textSecondary)
                     }
                     when (type.id) {
-                        "hours" -> Stepper(state.hours, type.min ?: 4, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
+                        "hours" -> Stepper(state.hours, type.min ?: 8, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
                         "days" -> Stepper(state.days, type.min ?: 1, type.max ?: 30) { vm?.onIntent(BookingIntent.DaysChanged(it)) }
                     "months" -> Stepper(state.months, type.min ?: 1, type.max ?: 6) { vm?.onIntent(BookingIntent.MonthsChanged(it)) }
                         else -> RadioDot(selected)

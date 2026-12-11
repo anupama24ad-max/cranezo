@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Crane delete / owner change requests, operator vehicles, typed tons -->
+    <string name="vehicles_title">మీరు ఏ వాహనాలు నడపగలరు?</string>
+    <string name="cr_button">క్రేన్ తొలగించండి లేదా యజమానిని మార్చండి</string>
+    <string name="cr_title">మీకు ఏం కావాలి?</string>
+    <string name="cr_delete">ఈ క్రేన్‌ను తొలగించండి</string>
+    <string name="cr_delete_hint">దీన్ని మీ ఖాతా నుండి తీసివేయండి</string>
+    <string name="cr_transfer">యజమానిని మార్చండి</string>
+    <string name="cr_transfer_hint">దీన్ని మరో Cranezo యజమానికి ఇవ్వండి</string>
+    <string name="cr_other">ఇతరాలు</string>
+    <string name="cr_other_hint">మీకు ఏం కావాలో చెప్పండి</string>
+    <string name="cr_delete_warning">ఈ క్రేన్‌కు సంబంధించిన పాత పనులు, ఆర్డర్లు, చెల్లింపుల చరిత్ర అంతా మీ ఖాతా నుండి తొలగిపోతుంది. దీన్ని వెనక్కి తీసుకోలేరు.</string>
+    <string name="cr_delete_agree">నాకు అర్థమైంది, ఈ క్రేన్‌ను తొలగించాలనుకుంటున్నాను</string>
+    <string name="cr_new_owner_mobile">కొత్త యజమాని మొబైల్ నంబర్</string>
+    <string name="cr_new_owner_mobile_hint">10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి</string>
+    <string name="cr_message">మీకు ఏం కావాలి?</string>
+    <string name="cr_note">గమనిక (ఐచ్ఛికం)</string>
+    <string name="cr_message_hint">ఇక్కడ రాయండి</string>
+    <string name="cr_send">అభ్యర్థన పంపండి</string>
+    <string name="cr_sent_title">అభ్యర్థన పంపబడింది</string>
+    <string name="cr_sent_message">మీ అభ్యర్థన పంపబడింది. మా బృందం 3 నుండి 4 పని దినాల్లో పరిశీలిస్తుంది.</string>
+    <string name="cr_ok">సరే</string>
+    <string name="cr_waiting">అభ్యర్థన పంపబడింది. పరిశీలనకు 3 నుండి 4 పని దినాలు పడుతుంది.</string>
+    <string name="cr_rejected">మీ గత అభ్యర్థన ఆమోదించబడలేదు: %1$s</string>
+    <string name="bk_tons_label">లేదా మీకు కావలసిన టన్నులు టైప్ చేయండి</string>
+    <string name="bk_tons_hint">ఉదాహరణకు 25</string>
+    <string name="bk_tons_next_size">మేము %1$s క్రేన్‌ల కోసం వెతుకుతాం</string>
+    <string name="bk_tons_too_big">అందుబాటులో ఉన్న అతిపెద్ద క్రేన్ %1$s</string>
+    <string name="home_fleet_overview_subtitle">మీ క్రేన్లు ఒక్క చూపులో.</string>
+    <string name="inv_title">ఇన్వాయిస్</string>
+    <string name="inv_saved">ఇన్వాయిస్ మీ డౌన్‌లోడ్స్ ఫోల్డర్‌లో సేవ్ అయింది.</string>
+    <string name="inv_failed">ఇన్వాయిస్ తయారు చేయలేకపోయాం. మళ్ళీ ప్రయత్నించండి.</string>
+</resources>
