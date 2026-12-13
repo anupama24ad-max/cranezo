@@ -87,7 +87,8 @@ fun HomeHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Textview(text = greeting(), size = font_14, color = appColors.textSecondary)
+            // black in light mode, white in dark mode
+            Textview(text = greeting(), size = font_14, color = appColors.textPrimary)
             Spacer(modifier = Modifier.height(dimen_2))
             Row(verticalAlignment = Alignment.Bottom) {
                 Textview(
@@ -444,11 +445,13 @@ fun StatTile(
     label: String,
     icon: Int,
     accent: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = modifier
             .glassEffect(RoundedCornerShape(dimen_16))
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = dimen_12, vertical = dimen_14),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -465,48 +468,6 @@ fun StatTile(
             )
             Textview(text = label, size = font_10, color = appColors.textSecondary, maxLines = 1)
         }
-    }
-}
-
-/** Card with a title, a big value and a caption, e.g. "Earnings / ₹24,500 / Today's earnings". */
-@Composable
-fun MetricCard(
-    title: String,
-    value: String,
-    caption: String,
-    @DrawableRes icon: Int,
-    accent: Color,
-    isBorder: Boolean = false,
-    modifier: Modifier = Modifier,
-    onClick: (() -> Unit)? = null
-) {
-    GlassCard(
-        modifier = modifier,
-        shape = RoundedCornerShape(dimen_16),
-        contentPadding = dimen_12,
-        onClick = onClick
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(iconRes = icon, accent = accent, size = dimen_28, isBorder = isBorder)
-            Spacer(modifier = Modifier.width(dimen_8))
-            Textview(
-                text = title,
-                size = font_11,
-                color = appColors.textSecondary,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                modifier = Modifier.weight(1f)
-            )
-        }
-        Spacer(modifier = Modifier.height(dimen_14))
-        Textview(
-            text = value,
-            size = font_22,
-            color = appColors.textPrimary,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1
-        )
-        Textview(text = caption, size = font_10, color = appColors.textSecondary)
     }
 }
 

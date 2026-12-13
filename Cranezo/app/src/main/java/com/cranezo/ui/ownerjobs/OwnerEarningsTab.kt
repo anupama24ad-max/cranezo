@@ -141,7 +141,7 @@ fun OwnerEarningsTab(
                 ) {
                     Textview(
                         stringResource(label), size = font_12, maxLines = 1,
-                        color = if (selected) AmberPrimary else appColors.textPrimary,
+                        color = appColors.textPrimary,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                     )
                 }
@@ -431,7 +431,7 @@ private fun TrendCard(state: OwnerEarningsState, onIntent: (OwnerEarningsIntent)
                             .clickable { onIntent(OwnerEarningsIntent.SelectRange(key)) }
                             .padding(horizontal = dimen_10, vertical = dimen_4)
                     ) {
-                        Textview(stringResource(label), size = font_11, color = if (selected) AmberPrimary else appColors.textSecondary, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
+                        Textview(stringResource(label), size = font_11, color = if (selected) appColors.textPrimary else appColors.textSecondary, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
                     }
                 }
             }

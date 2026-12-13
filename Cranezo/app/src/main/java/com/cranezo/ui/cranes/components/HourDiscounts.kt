@@ -111,7 +111,7 @@ fun HourDiscountEditor(rate: String, minimumHours: String, rows: List<DiscountRo
 private fun TypeChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Textview(
         label, size = font_15, fontWeight = FontWeight.Bold,
-        color = if (selected) AmberPrimary else appColors.textSecondary,
+        color = if (selected) appColors.textPrimary else appColors.textSecondary,
         modifier = Modifier
             .clip(RoundedCornerShape(dimen_10))
             .background(if (selected) AmberPrimary.copy(alpha = 0.22f) else appColors.subtleFill)

@@ -30,7 +30,6 @@ import com.cranezo.ui.components.ScreenBackground
 import com.cranezo.ui.mainhome.components.CurvedHero
 import com.cranezo.ui.mainhome.components.HomeHeader
 import com.cranezo.ui.mainhome.components.InfoBlue
-import com.cranezo.ui.mainhome.components.MetricCard
 import com.cranezo.ui.mainhome.components.QuickActionTile
 import com.cranezo.ui.mainhome.components.SectionTitle
 import com.cranezo.ui.mainhome.components.StatTile
@@ -190,7 +189,7 @@ fun OwnerHomeScreen(
         // and paid jobs still waiting for an operator
         OwnerActionSection(state, onNavigate)
 
-        // Fleet Overview: a plain heading with the 4 tiles under it, like Quick Actions
+        // Fleet Overview: a plain heading with the 6 tiles under it, like Quick Actions
         Column {
             Textview(
                 stringResource(R.string.home_fleet_overview),
@@ -246,34 +245,30 @@ fun OwnerHomeScreen(
                     )
                 }
             )
+            // today's jobs and earnings: the same tile as the fleet numbers, so they belong to one grid
+            TwoColumnRow(
+                left = {
+                    StatTile(
+                        twoDigits(state.owner.todaysJobs),
+                        stringResource(R.string.home_todays_jobs),
+                        R.drawable.my_jobs_ic,
+                        AmberPrimary,
+                        it,
+                        onClick = { onNavigate(Dest.Jobs.route) }
+                    )
+                },
+                right = {
+                    StatTile(
+                        state.owner.todaysEarnings,
+                        stringResource(R.string.home_todays_earnings_caption),
+                        R.drawable.earnings_ic,
+                        SuccessGreen,
+                        it,
+                        onClick = { onNavigate(Dest.Earnings.route) }
+                    )
+                }
+            )
         }
-
-        TwoColumnRow(
-            left = {
-                MetricCard(
-                    title = stringResource(R.string.home_todays_jobs),
-                    value = twoDigits(state.owner.todaysJobs),
-                    caption = stringResource(R.string.home_jobs_scheduled),
-                    icon = R.drawable.my_jobs_ic,
-                    accent = AmberPrimary,
-                    isBorder = true,
-                    modifier = it,
-                    onClick = { onNavigate(Dest.Jobs.route) }
-                )
-            },
-            right = {
-                MetricCard(
-                    title = stringResource(R.string.home_earnings),
-                    value = state.owner.todaysEarnings,
-                    caption = stringResource(R.string.home_todays_earnings_caption),
-                    icon = R.drawable.earnings_ic,
-                    accent = SuccessGreen,
-                    isBorder = true,
-                    modifier = it,
-                    onClick = { onNavigate(Dest.Earnings.route) }
-                )
-            }
-        )
 
         // Quick Actions: Add Crane (highlighted), My Cranes, Jobs, Earnings
         Column {
