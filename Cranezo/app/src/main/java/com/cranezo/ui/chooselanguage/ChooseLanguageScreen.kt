@@ -45,7 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cranezo.R
 import com.cranezo.ui.components.ContinueButton
-import com.cranezo.ui.components.GlassBox
+import com.cranezo.ui.components.FrostedBox
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalConfiguration
 import com.cranezo.ui.components.ScreenBackground
 import com.cranezo.ui.components.Textview
 import com.cranezo.ui.components.TextviewWithGradient
@@ -107,30 +111,32 @@ fun ChooseLanguageScreen(
                 // Spacious area to show the crane hero illustration
                 Spacer(modifier = Modifier.weight(1f))
 
-                // Glassmorphic Language Options
+                // Language options: see-through cards in the lower half only, scrolling inside it,
+                // so the crane photo stays visible above
+                val listHeight = (LocalConfiguration.current.screenHeightDp * 0.45f).dp
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(dimen_16)
+                        .fillMaxWidth()
+                        .heightIn(max = listHeight)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(dimen_10)
                 ) {
                     languages.forEach { item ->
                         val isSelected = selectedLanguageId == item.id
 
-                        GlassBox(
+                        FrostedBox(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
                                     vm?.onIntent(ChooseLanguageIntent.SelectLanguage(item.id))
                                 },
                             shape = RoundedCornerShape(dimen_16),
-                            backgroundColor = if (isSelected) LightYellow.copy(alpha = 0.10f) else Color.Unspecified,
-                            borderColor = if (isSelected) LightYellow else Color.Unspecified,
-                            borderWidth = if (isSelected) dimen_1 * 1.5f else dimen_1
+                            highlight = if (isSelected) LightYellow.copy(alpha = 0.22f) else Color.Unspecified
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = dimen_16, vertical = dimen_14),
+                                    .padding(horizontal = dimen_16, vertical = dimen_10),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Badge with Language character

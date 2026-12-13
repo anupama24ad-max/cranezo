@@ -96,6 +96,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -1178,6 +1179,8 @@ fun GlassOtpField(
     glassBgColor: Color = Color.Unspecified,
     textColor: Color = Color.Unspecified,
     cursorColor: Color = LightYellow,
+    // see-through blurred cells, for the photo screens
+    frosted: Boolean = false,
     onDone: () -> Unit = {}
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -1236,17 +1239,7 @@ fun GlassOtpField(
                             else -> inactiveBorderColor
                         }
 
-                        Box(
-                            modifier = Modifier
-                                .size(cellWidth, cellHeight)
-                                .glassEffect(
-                                    shape = shape,
-                                    backgroundColor = glassBgColor,
-                                    inset = true,
-                                    borderColor = borderColor
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
+                        val cell: @Composable () -> Unit = {
                             if (charAtCell != null) {
                                 Textview(
                                     text = charAtCell,
@@ -1262,6 +1255,27 @@ fun GlassOtpField(
                                     fontWeight = FontWeight.Light
                                 )
                             }
+                        }
+                        if (frosted) {
+                            FrostedBox(
+                                shape = shape,
+                                modifier = Modifier.size(cellWidth, cellHeight),
+                                highlight = if (borderColor.isSpecified) borderColor.copy(alpha = borderColor.alpha * 0.18f) else Color.Unspecified
+                            ) {
+                                Box(modifier = Modifier.align(Alignment.Center)) { cell() }
+                            }
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .size(cellWidth, cellHeight)
+                                    .glassEffect(
+                                        shape = shape,
+                                        backgroundColor = glassBgColor,
+                                        inset = true,
+                                        borderColor = borderColor
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) { cell() }
                         }
                     }
                 }
@@ -2411,10 +2425,22 @@ fun ScreenBackground(
     val heroRes = if (colors.isDark) darkImageRes else (lightImageRes ?: darkImageRes)
     val useImage = heroRes != null && heroRes != R.drawable.app_bg
 
-    Box(modifier = modifier.fillMaxSize()) {
-        if (useImage && heroRes != null) {
+    // on photo screens, frosted cards read the photo and its place from here
+    val heroPainter = if (useImage && heroRes != null) painterResource(id = heroRes) else null
+    var heroSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    var heroOrigin by remember { mutableStateOf(Offset.Zero) }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .onGloballyPositioned {
+                heroSize = it.size
+                heroOrigin = it.positionInRoot()
+            }
+    ) {
+        if (heroPainter != null) {
             Image(
-                painter = painterResource(id = heroRes),
+                painter = heroPainter,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
@@ -2481,7 +2507,11 @@ fun ScreenBackground(
                     )
                 }
         )
-        content()
+        androidx.compose.runtime.CompositionLocalProvider(
+            LocalBackdrop provides heroPainter?.let { Backdrop(it, heroSize, heroOrigin) }
+        ) {
+            content()
+        }
     }
 }
 

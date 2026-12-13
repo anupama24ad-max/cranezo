@@ -133,6 +133,7 @@ fun VerifyOtpScreen(
                         cellHeight = dimen_66,
                         cornerRadius = dimen_8,
                         gap = dimen_8,
+                        frosted = true,
                         onDone = { vm?.onIntent(VerifyOtpIntent.VerifyOtp) }
                     )
                 }
