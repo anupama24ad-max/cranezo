@@ -313,7 +313,7 @@ class CranesViewModel @Inject constructor(
 
             f.location.isBlank() -> string(R.string.crane_msg_enter_location)
             rate == null || rate <= 0 -> string(R.string.crane_msg_rate_invalid)
-            minHours.isNotEmpty() && (minHours.toIntOrNull() ?: 0) !in 8..12 -> string(R.string.crane_msg_min_hours_invalid)
+            minHours.isNotEmpty() && (minHours.toIntOrNull() ?: 0) !in 1..12 -> string(R.string.crane_msg_min_hours_invalid)
             else -> null
         }
     }

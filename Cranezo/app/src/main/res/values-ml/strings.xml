@@ -257,7 +257,7 @@
     <string name="crane_field_location_hint">സ്ഥലം നൽകുക (നഗരം, സംസ്ഥാനം)</string>
     <string name="crane_field_rate">മണിക്കൂർ നിരക്ക് (₹)</string>
     <string name="crane_field_rate_hint">മണിക്കൂർ നിരക്ക് നൽകുക</string>
-    <string name="crane_field_min_hours">കുറഞ്ഞ മണിക്കൂർ (8 മുതൽ 12)</string>
+    <string name="crane_field_min_hours">കുറഞ്ഞ മണിക്കൂർ</string>
     <string name="crane_field_min_hours_hint">കുറഞ്ഞ മണിക്കൂർ നൽകുക</string>
     <string name="crane_field_operator">ഓപ്പറേറ്ററെ ഏൽപ്പിക്കുക</string>
     <string name="crane_field_operator_hint">ഓപ്പറേറ്ററെ തിരഞ്ഞെടുക്കുക</string>
@@ -293,7 +293,7 @@
     <string name="crane_msg_add_photo">കുറഞ്ഞത് ഒരു ഫോട്ടോ ചേർക്കുക</string>
     <string name="crane_msg_upload_documents">ആവശ്യമായ എല്ലാ രേഖകളും അപ്‌ലോഡ് ചെയ്യുക</string>
     <string name="crane_msg_rate_invalid">മണിക്കൂർ നിരക്ക് 0-ൽ കൂടുതലായിരിക്കണം</string>
-    <string name="crane_msg_min_hours_invalid">കുറഞ്ഞ മണിക്കൂർ 8 നും 12 നും ഇടയിലായിരിക്കണം</string>
+    <string name="crane_msg_min_hours_invalid">കുറഞ്ഞ മണിക്കൂർ 1 നും 12 നും ഇടയിലായിരിക്കണം</string>
     <string name="crane_msg_fix_uploads">പരാജയപ്പെട്ട ഫയലുകൾ വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ നീക്കുക</string>
     <string name="crane_msg_no_changes">സേവ് ചെയ്യാൻ മാറ്റങ്ങളില്ല</string>
     <string name="crane_msg_choose_document">ആദ്യം മാറ്റാനുള്ള ഫയൽ തിരഞ്ഞെടുക്കുക</string>

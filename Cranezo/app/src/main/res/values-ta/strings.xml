@@ -257,7 +257,7 @@
     <string name="crane_field_location_hint">இருப்பிடத்தை உள்ளிடவும் (நகரம், மாநிலம்)</string>
     <string name="crane_field_rate">மணிநேரக் கட்டணம் (₹)</string>
     <string name="crane_field_rate_hint">மணிநேரக் கட்டணத்தை உள்ளிடவும்</string>
-    <string name="crane_field_min_hours">குறைந்தபட்ச மணி (8 முதல் 12)</string>
+    <string name="crane_field_min_hours">குறைந்தபட்ச மணி</string>
     <string name="crane_field_min_hours_hint">குறைந்தபட்ச மணியை உள்ளிடவும்</string>
     <string name="crane_field_operator">ஆபரேட்டரை ஒதுக்கு</string>
     <string name="crane_field_operator_hint">ஆபரேட்டரைத் தேர்ந்தெடுக்கவும்</string>
@@ -293,7 +293,7 @@
     <string name="crane_msg_add_photo">குறைந்தது ஒரு படமாவது சேர்க்கவும்</string>
     <string name="crane_msg_upload_documents">தேவையான அனைத்து ஆவணங்களையும் பதிவேற்றவும்</string>
     <string name="crane_msg_rate_invalid">மணிநேரக் கட்டணம் 0-ஐ விட அதிகமாக இருக்க வேண்டும்</string>
-    <string name="crane_msg_min_hours_invalid">குறைந்தபட்ச மணி 8 முதல் 12 வரை இருக்க வேண்டும்</string>
+    <string name="crane_msg_min_hours_invalid">குறைந்தபட்ச மணி 1 முதல் 12 வரை இருக்க வேண்டும்</string>
     <string name="crane_msg_fix_uploads">பதிவேறாத கோப்புகளை மீண்டும் முயற்சிக்கவும் அல்லது நீக்கவும்</string>
     <string name="crane_msg_no_changes">சேமிக்க எந்த மாற்றமும் இல்லை</string>
     <string name="crane_msg_choose_document">முதலில் மாற்ற வேண்டிய கோப்பைத் தேர்ந்தெடுக்கவும்</string>

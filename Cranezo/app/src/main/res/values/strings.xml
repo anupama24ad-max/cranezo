@@ -296,7 +296,7 @@
     <string name="crane_field_location_hint">Enter location (City, State)</string>
     <string name="crane_field_rate">Hourly Rate (₹)</string>
     <string name="crane_field_rate_hint">Enter hourly rate</string>
-    <string name="crane_field_min_hours">Minimum Hours (8 to 12)</string>
+    <string name="crane_field_min_hours">Minimum Hours</string>
     <string name="crane_field_min_hours_hint">Enter minimum hours</string>
     <string name="crane_field_operator">Assign Operator</string>
     <string name="crane_field_operator_hint">Select operator</string>
@@ -334,7 +334,7 @@
     <string name="crane_msg_add_photo">Please add at least one photo</string>
     <string name="crane_msg_upload_documents">Please upload all the required documents</string>
     <string name="crane_msg_rate_invalid">Hourly rate must be greater than 0</string>
-    <string name="crane_msg_min_hours_invalid">Minimum hours must be between 8 and 12</string>
+    <string name="crane_msg_min_hours_invalid">Minimum hours must be between 1 and 12</string>
     <string name="crane_msg_fix_uploads">Retry or remove the files that failed to upload</string>
     <string name="crane_msg_no_changes">There are no changes to save</string>
     <string name="crane_msg_choose_document">Choose a file to replace first</string>

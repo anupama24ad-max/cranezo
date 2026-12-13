@@ -43,8 +43,7 @@ data class CraneForm(
     val latitude: Double? = null,
     val longitude: Double? = null,
     val hourlyRate: String = "",
-    // an 8 hour shift is the shortest booking
-    val minimumHours: String = "8",
+    val minimumHours: String = "",
     val discounts: List<DiscountRow> = emptyList(),
     val operator: Operator? = null,
     val availability: Int = Availability.AVAILABLE,
