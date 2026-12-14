@@ -50,6 +50,8 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
+                <action android:name="com.bookcranezo.OPEN_PUSH" />
+                <!-- old name, kept while the server still sends it as click_action -->
                 <action android:name="com.cranezo.OPEN_PUSH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
