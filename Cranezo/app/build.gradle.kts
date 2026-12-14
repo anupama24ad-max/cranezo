@@ -21,11 +21,11 @@ val mapsApiKey: String = run {
 }
 
 android {
-    namespace = "com.bookcranezo"
+    namespace = "com.cranezo"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.bookcranezo"
+        applicationId = "com.cranezo"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

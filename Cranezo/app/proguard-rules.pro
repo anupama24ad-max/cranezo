@@ -25,9 +25,9 @@
 -keep public class * extends java.lang.Exception
 
 # API models are read and written by Gson through reflection: keep their field names.
--keepclassmembers class com.bookcranezo.** { <fields>; }
--keep class com.bookcranezo.**.model.** { *; }
--keep class com.bookcranezo.api.** { *; }
+-keepclassmembers class com.cranezo.** { <fields>; }
+-keep class com.cranezo.**.model.** { *; }
+-keep class com.cranezo.api.** { *; }
 -keepattributes Signature, *Annotation*, InnerClasses, EnclosingMethod
 -keep class * extends com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
