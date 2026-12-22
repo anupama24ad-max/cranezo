@@ -244,9 +244,26 @@ fun MainHomeScreen(vm: MainHomeViewModel? = null) {
                             }
                         }
                         // An owner whose plan has expired can only renew: every tab but Profile is replaced by the renew screen
-                        if (state.role == UserRole.CRANE_OWNER && state.owner.subState == "expired" && tab.dest != Dest.Profile) {
-                            com.cranezo.ui.mainhome.components.SubscriptionLockedScreen(onRefresh = { onIntent(MainHomeIntent.RefreshOwnerHome) })
-                            return@composable
+                        // (The owner can still look around; Home shows a renew pop-up and the cranes are inactive for customers.)
+                        if (state.role == UserRole.CRANE_OWNER && state.owner.subState == "expired" && tab.dest == Dest.Home) {
+                            var showRenew by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
+                            if (showRenew) {
+                                val ctx = androidx.compose.ui.platform.LocalContext.current
+                                androidx.compose.material3.AlertDialog(
+                                    onDismissRequest = { showRenew = false },
+                                    title = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.sub_locked_title)) },
+                                    text = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.sub_locked_msg)) },
+                                    confirmButton = {
+                                        androidx.compose.material3.TextButton(onClick = {
+                                            showRenew = false
+                                            ctx.startActivity(com.cranezo.ui.subscription.SubscriptionActivity.intent(ctx))
+                                        }) { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.sub_locked_button)) }
+                                    },
+                                    dismissButton = {
+                                        androidx.compose.material3.TextButton(onClick = { showRenew = false }) { androidx.compose.material3.Text("OK") }
+                                    }
+                                )
+                            }
                         }
                         when (tab.dest) {
                             Dest.Home -> if (opVm != null) OperatorHomeTab(

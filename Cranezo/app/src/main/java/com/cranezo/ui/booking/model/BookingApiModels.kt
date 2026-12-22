@@ -173,6 +173,8 @@ data class BookingPayment(
     val extra_time_amount: Double? = null,
     val final_total: Double? = null,
     val balance_due: Double? = null,
+    val fee_in_advance: Double? = null,
+    val fee_in_balance: Double? = null,
     val payment_reference: String? = null,
     val paid_at: String? = null,
     val payment_methods: List<PaymentMethodOption>? = null,
@@ -510,6 +512,8 @@ data class ActiveTrack(
 // ---- POST /places/search and /places/reverse (address search for the location step) ----
 
 data class PlaceHit(val label: String? = null, val latitude: Double? = null, val longitude: Double? = null)
+
+data class PincodeInfo(val pincode: String? = null, val city: String? = null, val state: String? = null, val area: String? = null)
 
 data class PlaceLabel(val label: String? = null)
 

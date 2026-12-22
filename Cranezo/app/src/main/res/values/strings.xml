@@ -49,7 +49,7 @@
     <string name="role_customer_subtitle">Book cranes for your\nprojects easily.</string>
     <string name="role_owner">Crane Owner</string>
     <string name="role_owner_subtitle">List your cranes and\nget more business</string>
-    <string name="role_operator">Operation/Captain</string>
+    <string name="role_operator">Operator/Captain</string>
     <string name="role_operator_subtitle">Get jobs and start\nearning.</string>
 
     <!-- Profile -->

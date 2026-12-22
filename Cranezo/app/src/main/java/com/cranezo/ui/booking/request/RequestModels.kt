@@ -47,6 +47,8 @@ data class RequestBooking(
     val advance_percent: Int? = null,
     val advance_amount: Double? = null,
     val balance_after_advance: Double? = null,
+    val fee_in_advance: Double? = null,
+    val fee_in_balance: Double? = null,
     val payment_due_at: String? = null,
     val payment_seconds_left: Long? = null,
     val advance_paid_at: String? = null,

@@ -81,8 +81,11 @@ class ProfileViewModel @Inject constructor(
 
     fun onIntent(intent: ProfileIntent) {
         when (intent) {
-            is ProfileIntent.FieldChanged -> _uiState.update {
-                it.copy(values = it.values + (intent.field to intent.value))
+            is ProfileIntent.FieldChanged -> {
+                _uiState.update { it.copy(values = it.values + (intent.field to intent.value)) }
+                if (intent.field == ProfileField.PINCODE && intent.value.length == 6 && intent.value.all { c -> c.isDigit() }) {
+                    fillCityStateFromPincode(intent.value)
+                }
             }
 
             is ProfileIntent.OptionSelected -> _uiState.update {
@@ -173,6 +176,31 @@ class ProfileViewModel @Inject constructor(
     // ---------------------------------------------------------------------------------------
     // Uploads: POST /api/upload, one file per request. The returned path is sent to updateProfile.
     // ---------------------------------------------------------------------------------------
+
+    /** After a 6 digit pincode: the city and state are filled in (the user can still change them) */
+    private fun fillCityStateFromPincode(pincode: String) {
+        viewModelScope.launch {
+            runCatching {
+                repo.placesPincodeApi(AppMethods.getToken(sm), JSONObject().put("pincode", pincode)).isRequestCallSuspendSuccess(
+                    success = { response ->
+                        val info = response?.data ?: return@isRequestCallSuspendSuccess
+                        // ignore a late answer if the pincode was edited meanwhile
+                        if (_uiState.value.values[ProfileField.PINCODE] != pincode) return@isRequestCallSuspendSuccess
+                        _uiState.update {
+                            var v = it.values
+                            if (!info.city.isNullOrBlank()) v = v + (ProfileField.CITY to info.city)
+                            var ids = it.selectedOptionIds
+                            val match = it.options[OptionSource.STATE].orEmpty().firstOrNull { o -> o.name.equals(info.state, ignoreCase = true) }
+                            if (match != null) { v = v + (ProfileField.STATE to match.name); ids = ids + (ProfileField.STATE to match.id) }
+                            else if (!info.state.isNullOrBlank()) v = v + (ProfileField.STATE to info.state)
+                            it.copy(values = v, selectedOptionIds = ids)
+                        }
+                    },
+                    failure = { _, _, message -> Log.e(TAG, "pincode lookup: $message") }
+                )
+            }
+        }
+    }
 
     private fun uploadPhoto(uri: String) {
         val previous = _uiState.value.photo
@@ -266,16 +294,12 @@ class ProfileViewModel @Inject constructor(
             UserRole.CRANE_OWNER -> {
                 val email = state.value(ProfileField.EMAIL)
                 val pincode = state.value(ProfileField.PINCODE)
-                val established = state.value(ProfileField.ESTABLISHED_ON)
                 when {
                     email.isNotBlank() && !ProfileValidation.isValidEmail(email) ->
                         string(R.string.msg_invalid_email)
 
                     pincode.isNotBlank() && !ProfileValidation.isValidPincode(pincode) ->
                         string(R.string.msg_invalid_pincode)
-
-                    established.isNotBlank() && !ProfileValidation.isNotInFuture(established) ->
-                        string(R.string.msg_establishment_future)
 
                     else -> null
                 }
@@ -329,7 +353,6 @@ class ProfileViewModel @Inject constructor(
                 put(AppStrings.InputData.number_of_business_partners, optionId(ProfileField.PARTNERS))
                 put(AppStrings.InputData.business_ownership_type, optionId(ProfileField.OWNERSHIP_TYPE))
                 put(AppStrings.InputData.business_category, text(ProfileField.BUSINESS_CATEGORY))
-                put(AppStrings.InputData.company_date_establishment, text(ProfileField.ESTABLISHED_ON))
                 put(AppStrings.InputData.business_address, text(ProfileField.COMPANY_ADDRESS))
                 put(AppStrings.InputData.city, text(ProfileField.CITY))
                 // For owners the state is plain text

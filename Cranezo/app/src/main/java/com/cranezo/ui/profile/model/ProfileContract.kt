@@ -158,7 +158,7 @@ object ProfileFormSchema {
     fun remoteSources(role: UserRole): List<OptionSource> = when (role) {
         UserRole.CRANE_OWNER -> listOf(
             OptionSource.OWNER_TYPE, OptionSource.EXPERIENCE,
-            OptionSource.PARTNERS, OptionSource.OWNERSHIP_TYPE
+            OptionSource.PARTNERS, OptionSource.OWNERSHIP_TYPE, OptionSource.STATE
         )
 
         // the customer type is still loaded: the id of "Individual User" is sent with the profile
@@ -211,14 +211,10 @@ object ProfileFormSchema {
             ProfileField.BUSINESS_CATEGORY, R.string.field_business_category, R.string.field_business_category_hint,
             Icons.Default.Category
         ),
+        // The state is picked from the list (the name is sent to the server)
         ProfileFormItem.Input(
-            ProfileField.ESTABLISHED_ON, R.string.field_established_on, R.string.field_established_on_hint,
-            Icons.Default.CalendarMonth, FieldKind.DATE, allowFutureDates = false
-        ),
-        // For owners the state is plain text (customers pick it from the state dropdown)
-        ProfileFormItem.Input(
-            ProfileField.STATE, R.string.field_state, R.string.field_state_text_hint,
-            Icons.Default.Map
+            ProfileField.STATE, R.string.field_state, R.string.field_state_select_hint,
+            Icons.Default.Map, FieldKind.SELECT, OptionSource.STATE
         ),
         ProfileFormItem.Input(
             ProfileField.CITY, R.string.field_city, R.string.field_city_hint,

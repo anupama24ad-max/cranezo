@@ -66,7 +66,7 @@
     <string name="rq_per_km_label">ಉಚಿತ ದೂರದ ನಂತರ ಪ್ರತಿ ಕಿ.ಮೀ ಶುಲ್ಕ (₹)</string>
     <string name="rq_advance_hint">ನೀವು ವಿನಂತಿ ಒಪ್ಪಿದಾಗ ಮುಂಗಡ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ Cranezo ಗೆ ಪಾವತಿಯಾಗಿ ನಿಮಗೆ ಬರುತ್ತದೆ. ಕಿ.ಮೀ ದರ Cranezo ಕನಿಷ್ಠಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬಾರದು.</string>
     <string name="rq_pay_online">%1$s ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ</string>
-    <string name="rq_pay_online_note">UPI, ಡೆಬಿಟ್ / ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಅಥವಾ ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್‌ನಿಂದ ಸುರಕ್ಷಿತವಾಗಿ ಪಾವತಿಸಿ (Razorpay).</string>
+    <string name="rq_pay_online_note">UPI, ಡೆಬಿಟ್ / ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಅಥವಾ ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್‌ನಿಂದ ಸುರಕ್ಷಿತವಾಗಿ ಪಾವತಿಸಿ.</string>
     <string name="rq_payment_not_done">ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಹಣ ಕಡಿತವಾಗಿದ್ದರೆ ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಇಲ್ಲಿ ಖಚಿತವಾಗುತ್ತದೆ.</string>
     <string name="rq_rating_comment">ಇನ್ನಷ್ಟು ತಿಳಿಸಿ (ಐಚ್ಛಿಕ)</string>
     <string name="rq_rating_comment_hint">ಯಾವುದು ಚೆನ್ನಾಗಿತ್ತು, ಯಾವುದು ಸುಧಾರಿಸಬಹುದು?</string>
@@ -124,7 +124,7 @@
     <string name="tx_reason">ಕಾರಣ</string>
     <string name="tx_section_ids">ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಗಳು</string>
     <string name="tx_id">ವಹಿವಾಟು ID</string>
-    <string name="tx_gateway_id">Razorpay ಪಾವತಿ ID</string>
+    <string name="tx_gateway_id">ಆನ್‌ಲೈನ್ ಪಾವತಿ ID</string>
     <string name="tx_order_id">ಆರ್ಡರ್ ID</string>
     <string name="tx_ids_note">ಈ ಪಾವತಿ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಈ ಸಂಖ್ಯೆಗಳನ್ನು ಬೆಂಬಲ ತಂಡ ಅಥವಾ ಬ್ಯಾಂಕ್‌ಗೆ ನೀಡಿ.</string>
     <string name="tx_view_booking">ಬುಕಿಂಗ್ ನೋಡಿ</string>
@@ -167,7 +167,8 @@
     <string name="rq_more_time_title">ಪಾವತಿಸಲು ಇನ್ನಷ್ಟು ಸಮಯ ಬೇಕೇ?</string>
     <string name="rq_more_time_sub">ಒಮ್ಮೆ ಮಾತ್ರ 5 ನಿಮಿಷ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳಬಹುದು.</string>
     <string name="rq_more_time_button">+5 ನಿಮಿಷ</string>
-    <string name="rq_gateway_note">ಆನ್‌ಲೈನ್ ಪಾವತಿಗೆ ಸಣ್ಣ Razorpay ಶುಲ್ಕವಿದೆ, ಬಿಲ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="rq_gateway_note">ಆನ್‌ಲೈನ್ ಪಾವತಿಗೆ ಸಣ್ಣ ಶುಲ್ಕವಿದೆ, ಬಿಲ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="rq_fee_included">ಆನ್‌ಲೈನ್ ಪಾವತಿ ಶುಲ್ಕ %1$s ಒಳಗೊಂಡಿದೆ</string>
     <string name="rq_cancel_why">ಏಕೆ ರದ್ದುಮಾಡುತ್ತಿದ್ದೀರಿ?</string>
     <string name="rq_cancel_keep">ವಿನಂತಿ ಇರಲಿ</string>
     <string name="op_not_verified_title">ಪರಿಶೀಲನೆಗೆ ಕಾಯುತ್ತಿದೆ</string>

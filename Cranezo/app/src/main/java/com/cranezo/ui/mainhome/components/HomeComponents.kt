@@ -239,6 +239,8 @@ fun HomeScreenColumn(
     @androidx.annotation.DrawableRes footerLight: Int = R.drawable.home_footer_light,
     // null = no artwork in dark mode
     @androidx.annotation.DrawableRes footerDark: Int? = R.drawable.home_footer_dark,
+    // full-width strip right under the header (edge to edge, like a food-delivery app home banner)
+    banner: @Composable () -> Unit = {},
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Column(
@@ -247,6 +249,7 @@ fun HomeScreenColumn(
             .verticalScroll(androidx.compose.foundation.rememberScrollState())
     ) {
         CurvedHero { hero() }
+        banner()
         Column(
             modifier = Modifier
                 .padding(horizontal = dimen_20)

@@ -70,7 +70,7 @@
     <string name="rq_advance_hint">अनुरोध स्वीकार करने पर एडवांस Cranezo को ऑनलाइन मिलता है और आपको दिया जाता है। प्रति किमी शुल्क Cranezo के न्यूनतम से कम नहीं हो सकता।</string>
 
     <string name="rq_pay_online">%1$s ऑनलाइन दें</string>
-    <string name="rq_pay_online_note">UPI, डेबिट / क्रेडिट कार्ड या नेट बैंकिंग से सुरक्षित भुगतान करें (Razorpay)।</string>
+    <string name="rq_pay_online_note">UPI, डेबिट / क्रेडिट कार्ड या नेट बैंकिंग से सुरक्षित भुगतान करें।</string>
     <string name="rq_payment_not_done">भुगतान पूरा नहीं हुआ। अगर पैसे कट गए हैं, तो एक मिनट में यहाँ पुष्टि हो जाएगी।</string>
     <string name="rq_rating_comment">और बताएं (ज़रूरी नहीं)</string>
     <string name="rq_rating_comment_hint">क्या अच्छा रहा, या क्या बेहतर हो सकता है?</string>
@@ -129,7 +129,7 @@
     <string name="tx_reason">कारण</string>
     <string name="tx_section_ids">संदर्भ नंबर</string>
     <string name="tx_id">लेन-देन ID</string>
-    <string name="tx_gateway_id">Razorpay भुगतान ID</string>
+    <string name="tx_gateway_id">ऑनलाइन भुगतान ID</string>
     <string name="tx_order_id">ऑर्डर ID</string>
     <string name="tx_ids_note">इस भुगतान के बारे में सवाल हो तो ये नंबर सपोर्ट या अपने बैंक को बताएं।</string>
     <string name="tx_view_booking">बुकिंग देखें</string>
@@ -172,7 +172,8 @@
     <string name="rq_more_time_title">भुगतान के लिए और समय चाहिए?</string>
     <string name="rq_more_time_sub">आप एक बार 5 मिनट और ले सकते हैं।</string>
     <string name="rq_more_time_button">+5 मिनट</string>
-    <string name="rq_gateway_note">ऑनलाइन भुगतान में Razorpay का छोटा शुल्क शामिल है, बिल में दिखाया गया है।</string>
+    <string name="rq_gateway_note">ऑनलाइन भुगतान में छोटा शुल्क शामिल है, बिल में दिखाया गया है।</string>
+    <string name="rq_fee_included">इसमें ऑनलाइन भुगतान शुल्क %1$s शामिल है</string>
     <string name="rq_cancel_why">आप क्यों रद्द कर रहे हैं?</string>
     <string name="rq_cancel_keep">अनुरोध रखें</string>
     <string name="op_not_verified_title">सत्यापन का इंतज़ार</string>

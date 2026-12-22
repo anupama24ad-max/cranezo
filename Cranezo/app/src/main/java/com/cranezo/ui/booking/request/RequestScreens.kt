@@ -433,6 +433,14 @@ private fun AcceptedBlock(vm: RequestViewModel, r: CraneRequestView, busy: Boole
     FinSection(stringResource(R.string.fin_bill_breakdown)) {
         BillLines(b.bill.orEmpty())
         MoneyRow(stringResource(R.string.rq_advance_now), b.advance_amount, color = AmberPrimary)
+        // the online payment fee inside this advance (already part of the total, from the server)
+        val feeInAdvance = b.fee_in_advance ?: 0.0
+        if (feeInAdvance > 0) {
+            Textview(
+                stringResource(R.string.rq_fee_included, amountText(feeInAdvance)),
+                size = font_11, color = appColors.textSecondary
+            )
+        }
         MoneyRow(stringResource(R.string.rq_balance_later), b.balance_after_advance)
     }
     if (b.test_payment == true) {
@@ -440,7 +448,7 @@ private fun AcceptedBlock(vm: RequestViewModel, r: CraneRequestView, busy: Boole
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(dimen_10)).background(appColors.subtleFill).padding(dimen_10)
         ) { Textview(stringResource(R.string.rq_test_payment_note), size = font_12, color = appColors.textSecondary) }
     }
-    // the bill includes the online payment fee (Razorpay)
+    // the bill includes the online payment fee
     if (b.bill.orEmpty().any { it.key == "gateway_fee" }) {
         Textview(stringResource(R.string.rq_gateway_note), size = font_11, color = appColors.textSecondary)
     }

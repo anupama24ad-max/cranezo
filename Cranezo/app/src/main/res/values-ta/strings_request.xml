@@ -66,7 +66,7 @@
     <string name="rq_per_km_label">இலவசத் தூரத்திற்குப் பிறகு கி.மீ கட்டணம் (₹)</string>
     <string name="rq_advance_hint">கோரிக்கையை ஏற்றதும் முன்பணம் ஆன்லைனில் Cranezo-க்குச் செலுத்தப்பட்டு உங்களுக்குத் தரப்படும். கி.மீ கட்டணம் Cranezo குறைந்தபட்சத்தை விடக் குறையக்கூடாது.</string>
     <string name="rq_pay_online">%1$s ஆன்லைனில் செலுத்து</string>
-    <string name="rq_pay_online_note">UPI, டெபிட் / கிரெடிட் கார்டு அல்லது நெட் பேங்கிங் மூலம் பாதுகாப்பாகச் செலுத்துங்கள் (Razorpay).</string>
+    <string name="rq_pay_online_note">UPI, டெபிட் / கிரெடிட் கார்டு அல்லது நெட் பேங்கிங் மூலம் பாதுகாப்பாகச் செலுத்துங்கள்.</string>
     <string name="rq_payment_not_done">கட்டணம் முடியவில்லை. பணம் எடுக்கப்பட்டிருந்தால் ஒரு நிமிடத்தில் இங்கே உறுதியாகும்.</string>
     <string name="rq_rating_comment">மேலும் சொல்லுங்கள் (விருப்பம்)</string>
     <string name="rq_rating_comment_hint">எது நன்றாக இருந்தது, எது மேம்படலாம்?</string>
@@ -124,7 +124,7 @@
     <string name="tx_reason">காரணம்</string>
     <string name="tx_section_ids">குறிப்பு எண்கள்</string>
     <string name="tx_id">பரிவர்த்தனை ID</string>
-    <string name="tx_gateway_id">Razorpay கட்டண ID</string>
+    <string name="tx_gateway_id">ஆன்லைன் கட்டண ID</string>
     <string name="tx_order_id">ஆர்டர் ID</string>
     <string name="tx_ids_note">இந்தக் கட்டணம் பற்றிக் கேள்வி இருந்தால் இந்த எண்களை ஆதரவுக் குழு அல்லது வங்கியிடம் பகிரவும்.</string>
     <string name="tx_view_booking">முன்பதிவைக் காண்க</string>
@@ -167,7 +167,8 @@
     <string name="rq_more_time_title">செலுத்த இன்னும் நேரம் தேவையா?</string>
     <string name="rq_more_time_sub">ஒருமுறை மட்டும் 5 நிமிடம் கூடுதலாக எடுக்கலாம்.</string>
     <string name="rq_more_time_button">+5 நிமிடம்</string>
-    <string name="rq_gateway_note">ஆன்லைன் கட்டணத்தில் சிறிய Razorpay கட்டணம் உண்டு, பில்லில் காட்டப்படும்.</string>
+    <string name="rq_gateway_note">ஆன்லைன் கட்டணத்தில் சிறிய கட்டணம் உண்டு, பில்லில் காட்டப்படும்.</string>
+    <string name="rq_fee_included">ஆன்லைன் பணம் செலுத்தும் கட்டணம் %1$s உட்பட</string>
     <string name="rq_cancel_why">ஏன் ரத்து செய்கிறீர்கள்?</string>
     <string name="rq_cancel_keep">கோரிக்கையை வைத்திரு</string>
     <string name="op_not_verified_title">சரிபார்ப்புக்குக் காத்திருக்கிறது</string>

@@ -66,7 +66,7 @@
     <string name="rq_per_km_label">സൗജന്യ ദൂരത്തിന് ശേഷം കിലോമീറ്റർ നിരക്ക് (₹)</string>
     <string name="rq_advance_hint">അഭ്യർത്ഥന സ്വീകരിക്കുമ്പോൾ അഡ്വാൻസ് ഓൺലൈനായി Cranezo-യ്ക്ക് ലഭിച്ച് നിങ്ങൾക്ക് കൈമാറും. കിലോമീറ്റർ നിരക്ക് Cranezo-യുടെ മിനിമത്തിൽ കുറയരുത്.</string>
     <string name="rq_pay_online">%1$s ഓൺലൈനായി അടയ്ക്കുക</string>
-    <string name="rq_pay_online_note">UPI, ഡെബിറ്റ് / ക്രെഡിറ്റ് കാർഡ്, നെറ്റ് ബാങ്കിംഗ് വഴി സുരക്ഷിതമായി അടയ്ക്കാം (Razorpay).</string>
+    <string name="rq_pay_online_note">UPI, ഡെബിറ്റ് / ക്രെഡിറ്റ് കാർഡ്, നെറ്റ് ബാങ്കിംഗ് വഴി സുരക്ഷിതമായി അടയ്ക്കാം.</string>
     <string name="rq_payment_not_done">പേയ്‌മെന്റ് പൂർത്തിയായില്ല. പണം പോയിട്ടുണ്ടെങ്കിൽ ഒരു മിനിറ്റിനകം ഇവിടെ സ്ഥിരീകരിക്കും.</string>
     <string name="rq_rating_comment">കൂടുതൽ പറയൂ (ഓപ്ഷണൽ)</string>
     <string name="rq_rating_comment_hint">എന്താണ് നന്നായത്, എന്ത് മെച്ചപ്പെടുത്താം?</string>
@@ -124,7 +124,7 @@
     <string name="tx_reason">കാരണം</string>
     <string name="tx_section_ids">റഫറൻസ് നമ്പറുകൾ</string>
     <string name="tx_id">ഇടപാട് ID</string>
-    <string name="tx_gateway_id">Razorpay പേയ്‌മെന്റ് ID</string>
+    <string name="tx_gateway_id">ഓൺലൈൻ പേയ്‌മെന്റ് ID</string>
     <string name="tx_order_id">ഓർഡർ ID</string>
     <string name="tx_ids_note">ഈ പേയ്‌മെന്റിനെക്കുറിച്ച് സംശയമുണ്ടെങ്കിൽ ഈ നമ്പറുകൾ സപ്പോർട്ടിനോ ബാങ്കിനോ നൽകുക.</string>
     <string name="tx_view_booking">ബുക്കിംഗ് കാണുക</string>
@@ -167,7 +167,8 @@
     <string name="rq_more_time_title">അടയ്ക്കാൻ കൂടുതൽ സമയം വേണോ?</string>
     <string name="rq_more_time_sub">ഒരു തവണ 5 മിനിറ്റ് കൂടി എടുക്കാം.</string>
     <string name="rq_more_time_button">+5 മിനിറ്റ്</string>
-    <string name="rq_gateway_note">ഓൺലൈൻ പേയ്‌മെന്റിൽ ചെറിയ Razorpay ഫീസ് ഉണ്ട്, ബില്ലിൽ കാണാം.</string>
+    <string name="rq_gateway_note">ഓൺലൈൻ പേയ്‌മെന്റിൽ ചെറിയ ഫീസ് ഉണ്ട്, ബില്ലിൽ കാണാം.</string>
+    <string name="rq_fee_included">ഓൺലൈൻ പേയ്‌മെന്റ് ഫീസ് %1$s ഉൾപ്പെടുന്നു</string>
     <string name="rq_cancel_why">എന്തുകൊണ്ടാണ് റദ്ദാക്കുന്നത്?</string>
     <string name="rq_cancel_keep">അഭ്യർത്ഥന നിലനിർത്തുക</string>
     <string name="op_not_verified_title">പരിശോധന കാത്തിരിക്കുന്നു</string>

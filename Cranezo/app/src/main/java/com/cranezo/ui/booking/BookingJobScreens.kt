@@ -593,7 +593,7 @@ private fun PaymentRows(payment: BookingPayment?) {
     if ((payment.extra_time_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_extra_time_min, payment.extra_minutes ?: 0), rupees(payment.extra_time_amount))
     // the owner's extra charges and GST, line by line
     payment.breakdown.orEmpty()
-        .filter { it.key?.startsWith("charge_") == true || it.key == "gst" }
+        .filter { it.key?.startsWith("charge_") == true || it.key == "gst" || it.key == "gateway_fee" }
         .forEach { PriceLine(it.label.orEmpty(), rupees(it.amount)) }
     Spacer(modifier = Modifier.height(dimen_4))
     PriceLine(stringResource(R.string.cj_final_total), rupees(payment.final_total), bold = true)
@@ -680,8 +680,10 @@ fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, on
     val booking = state.booking ?: return
     val payment = booking.payment
     val balance = rupees(payment?.balance_due)
+    // the online payment fee inside this balance, in proportion to the amount still to pay
+    val feeInBalance = payment?.fee_in_balance ?: 0.0
 
-    // Online only (Razorpay: UPI, card, net banking). Cash is not taken from customers.
+    // Online only (UPI, card, net banking). Cash is not taken from customers.
     BookingScaffold(
         onBack = onBack,
         title = stringResource(R.string.cj_final_payment_title),
@@ -706,6 +708,7 @@ fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, on
                 Column(modifier = Modifier.weight(1f)) {
                     Textview(stringResource(R.string.cj_balance_due).uppercase(), size = font_10, color = appColors.textSecondary)
                     Textview(stringResource(R.string.cj_to_be_settled), size = font_10, color = appColors.textHint)
+                    if (feeInBalance > 0) Textview(stringResource(R.string.rq_fee_included, rupees(feeInBalance)), size = font_10, color = appColors.textHint)
                 }
                 Textview(balance, size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold)
             }

@@ -587,6 +587,9 @@ fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit) {
             Textview(bal?.balance_label.orEmpty(), size = font_16, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
             Textview(amountText(kotlin.math.abs(bal?.balance ?: 0.0)), size = font_24, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
             Textview(stringResource(R.string.fin_platform_explain), size = font_12, color = appColors.textSecondary, modifier = Modifier.padding(top = dimen_6))
+            pending?.settlement_note?.takeIf { it.isNotBlank() }?.let {
+                Textview(it, size = font_12, color = AmberPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = dimen_6))
+            }
             if ((bal?.unpaid_jobs ?: 0) > 0) {
                 Textview(stringResource(R.string.fin_unpaid_jobs, bal?.unpaid_jobs ?: 0), size = font_12, color = FinRed, modifier = Modifier.padding(top = dimen_4))
             }
@@ -596,7 +599,13 @@ fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit) {
             val items = pending?.items.orEmpty()
             if ("platform" in state.loaded && items.isEmpty()) EmptyText(stringResource(R.string.fin_all_settled))
             items.forEach { j ->
-                Row(modifier = Modifier.fillMaxWidth().padding(vertical = dimen_6), verticalAlignment = Alignment.CenterVertically) {
+                // unsettled jobs are highlighted in yellow
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = dimen_4)
+                        .background(AmberPrimary.copy(alpha = 0.14f), androidx.compose.foundation.shape.RoundedCornerShape(dimen_8))
+                        .padding(horizontal = dimen_8, vertical = dimen_6),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Textview(j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.SemiBold)
                         Textview(

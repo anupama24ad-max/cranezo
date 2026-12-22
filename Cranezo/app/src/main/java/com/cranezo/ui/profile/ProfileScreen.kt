@@ -69,9 +69,10 @@ fun ProfileScreen(
 
     // Profile photo: camera / gallery, no runtime permission needed
     val photoPicker = rememberImagePickerController()
+    val photoContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(photoPicker.imageUrl) {
         val uri = photoPicker.imageUrl ?: return@LaunchedEffect
-        vm?.onIntent(ProfileIntent.PhotoSelected(uri))
+        vm?.onIntent(ProfileIntent.PhotoSelected(com.cranezo.utils.cropToSquare(photoContext, uri)))
         photoPicker.clear()
     }
     ImageSourceBottomSheet(photoPicker)

@@ -116,6 +116,7 @@ data class PendingJobs(
     val total_due: Double? = null,
     val net: Double? = null,
     val net_label: String? = null,
+    val settlement_note: String? = null,
     val can_settle_count: Int? = null,
     val unpaid_count: Int? = null
 )

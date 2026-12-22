@@ -17,7 +17,7 @@ data class BookingUiState(
     val time: String = "",
     // "hours", "full_day" or "days"
     val durationType: String = "hours",
-    val hours: Int = 8,
+    val hours: Int = 2,
     val days: Int = 1,
     val months: Int = 1,
     val paymentMethod: String = "COD",

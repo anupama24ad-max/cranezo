@@ -101,7 +101,7 @@ private val previewOptions = BookingOptions(
         StartTypeOption("scheduled", "Schedule for later", "Pick a date and time that works for you.")
     ),
     duration_types = listOf(
-        DurationTypeOption("hours", "Hours", "Select the number of hours (Minimum 4 hours)", min = 4, max = 12, default = 8),
+        DurationTypeOption("hours", "Hours", "Select the number of hours", min = 1, max = 12, default = 2),
         DurationTypeOption("full_day", "Full day", "Typically 8 hours per day", hours = 8),
         DurationTypeOption("days", "Multiple Days", "Select the number of days", min = 1, max = 30, default = 1),
         DurationTypeOption("months", "Monthly", "Select the number of months (30 days each)", min = 1, max = 6, default = 1)
@@ -677,7 +677,7 @@ private fun DurationChoices(state: BookingUiState, vm: BookingViewModel?) {
                     Textview(type.description.orEmpty(), size = font_11, color = appColors.textSecondary, maxLines = 2)
                 }
                 when (type.id) {
-                    "hours" -> Stepper(state.hours, type.min ?: 4, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
+                    "hours" -> Stepper(state.hours, type.min ?: 1, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
                     "days" -> Stepper(state.days, type.min ?: 1, type.max ?: 30) { vm?.onIntent(BookingIntent.DaysChanged(it)) }
                     "months" -> Stepper(state.months, type.min ?: 1, type.max ?: 6) { vm?.onIntent(BookingIntent.MonthsChanged(it)) }
                     else -> RadioDot(selected)
@@ -761,7 +761,7 @@ fun DurationStep(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onNext: 
                         Textview(type.description.orEmpty(), size = font_11, color = appColors.textSecondary)
                     }
                     when (type.id) {
-                        "hours" -> Stepper(state.hours, type.min ?: 4, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
+                        "hours" -> Stepper(state.hours, type.min ?: 1, type.max ?: 12) { vm?.onIntent(BookingIntent.HoursChanged(it)) }
                         "days" -> Stepper(state.days, type.min ?: 1, type.max ?: 30) { vm?.onIntent(BookingIntent.DaysChanged(it)) }
                     "months" -> Stepper(state.months, type.min ?: 1, type.max ?: 6) { vm?.onIntent(BookingIntent.MonthsChanged(it)) }
                         else -> RadioDot(selected)

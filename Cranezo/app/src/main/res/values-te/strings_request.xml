@@ -70,7 +70,7 @@
     <string name="rq_advance_hint">అభ్యర్థన అంగీకరించినప్పుడు అడ్వాన్స్ Cranezoకి ఆన్‌లైన్‌లో వస్తుంది, తర్వాత మీకు ఇస్తారు. కిమీ ఛార్జ్ Cranezo కనీసం కంటే తక్కువ ఉండకూడదు.</string>
 
     <string name="rq_pay_online">%1$s ఆన్‌లైన్‌లో చెల్లించండి</string>
-    <string name="rq_pay_online_note">UPI, డెబిట్ / క్రెడిట్ కార్డ్ లేదా నెట్ బ్యాంకింగ్‌తో సురక్షితంగా చెల్లించండి (Razorpay).</string>
+    <string name="rq_pay_online_note">UPI, డెబిట్ / క్రెడిట్ కార్డ్ లేదా నెట్ బ్యాంకింగ్‌తో సురక్షితంగా చెల్లించండి.</string>
     <string name="rq_payment_not_done">చెల్లింపు పూర్తి కాలేదు. డబ్బు కట్ అయితే, ఒక నిమిషంలో ఇక్కడ నిర్ధారణ అవుతుంది.</string>
     <string name="rq_rating_comment">ఇంకా చెప్పండి (అవసరం లేదు)</string>
     <string name="rq_rating_comment_hint">ఏది బాగుంది, లేదా ఏది మెరుగుపడాలి?</string>
@@ -129,7 +129,7 @@
     <string name="tx_reason">కారణం</string>
     <string name="tx_section_ids">రిఫరెన్స్ నంబర్లు</string>
     <string name="tx_id">లావాదేవీ ID</string>
-    <string name="tx_gateway_id">Razorpay చెల్లింపు ID</string>
+    <string name="tx_gateway_id">ఆన్‌లైన్ చెల్లింపు ID</string>
     <string name="tx_order_id">ఆర్డర్ ID</string>
     <string name="tx_ids_note">ఈ చెల్లింపు గురించి ప్రశ్న ఉంటే ఈ నంబర్లను సపోర్ట్‌కు లేదా మీ బ్యాంక్‌కు చెప్పండి.</string>
     <string name="tx_view_booking">బుకింగ్ చూడండి</string>
@@ -172,7 +172,8 @@
     <string name="rq_more_time_title">చెల్లించడానికి ఇంకా సమయం కావాలా?</string>
     <string name="rq_more_time_sub">మీరు ఒకసారి మరో 5 నిమిషాలు తీసుకోవచ్చు.</string>
     <string name="rq_more_time_button">+5 నిమిషాలు</string>
-    <string name="rq_gateway_note">ఆన్‌లైన్ చెల్లింపులో చిన్న Razorpay ఫీజు ఉంటుంది, బిల్‌లో చూపబడింది.</string>
+    <string name="rq_gateway_note">ఆన్‌లైన్ చెల్లింపులో చిన్న ఫీజు ఉంటుంది, బిల్‌లో చూపబడింది.</string>
+    <string name="rq_fee_included">ఆన్‌లైన్ చెల్లింపు ఫీజు %1$s కలిపి</string>
     <string name="rq_cancel_why">ఎందుకు రద్దు చేస్తున్నారు?</string>
     <string name="rq_cancel_keep">అభ్యర్థన ఉంచండి</string>
     <string name="op_not_verified_title">ధృవీకరణ కోసం వేచి ఉంది</string>

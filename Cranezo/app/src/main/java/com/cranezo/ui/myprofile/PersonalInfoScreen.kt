@@ -84,9 +84,10 @@ fun PersonalInfoScreen(
     LaunchedEffect(Unit) { onIntent(MyProfileIntent.LoadPersonalInfo) }
 
     val photoPicker = rememberImagePickerController()
+    val photoContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(photoPicker.imageUrl) {
         val uri = photoPicker.imageUrl ?: return@LaunchedEffect
-        onIntent(MyProfileIntent.PhotoSelected(uri))
+        onIntent(MyProfileIntent.PhotoSelected(com.cranezo.utils.cropToSquare(photoContext, uri)))
         photoPicker.clear()
     }
     ImageSourceBottomSheet(photoPicker)

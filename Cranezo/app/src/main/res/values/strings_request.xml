@@ -71,7 +71,7 @@
     <string name="rq_advance_hint">The advance is paid online to Cranezo when you accept a request, and settled to you. ₹ per km cannot be less than the Cranezo minimum.</string>
 
     <string name="rq_pay_online">Pay %1$s online</string>
-    <string name="rq_pay_online_note">Pay safely with UPI, debit / credit card or net banking (Razorpay).</string>
+    <string name="rq_pay_online_note">Pay safely with UPI, debit / credit card or net banking.</string>
     <string name="rq_payment_not_done">Payment not completed. If money was deducted, it will be confirmed here within a minute.</string>
     <string name="rq_rating_comment">Tell us more (optional)</string>
     <string name="rq_rating_comment_hint">What went well, or what can be better?</string>
@@ -130,7 +130,7 @@
     <string name="tx_reason">Reason</string>
     <string name="tx_section_ids">Reference numbers</string>
     <string name="tx_id">Transaction ID</string>
-    <string name="tx_gateway_id">Razorpay payment ID</string>
+    <string name="tx_gateway_id">Online payment ID</string>
     <string name="tx_order_id">Order ID</string>
     <string name="tx_ids_note">Share these numbers with support or your bank if you have a question about this payment.</string>
     <string name="tx_view_booking">View booking</string>
@@ -173,7 +173,8 @@
     <string name="rq_more_time_title">Need more time to pay?</string>
     <string name="rq_more_time_sub">You can take 5 more minutes, once.</string>
     <string name="rq_more_time_button">+5 minutes</string>
-    <string name="rq_gateway_note">Online payments include a small Razorpay fee, shown in the bill.</string>
+    <string name="rq_gateway_note">Online payments include a small payment fee, shown in the bill.</string>
+    <string name="rq_fee_included">Includes online payment fee %1$s</string>
     <string name="rq_cancel_why">Why are you cancelling?</string>
     <string name="rq_cancel_keep">Keep request</string>
     <string name="op_not_verified_title">Waiting for verification</string>

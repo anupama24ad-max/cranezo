@@ -156,6 +156,9 @@ fun CustomerHomeTab(
         spacing = dimen_12,
         footerLight = R.drawable.home_footer_customer_light,
         footerDark = null,
+        banner = {
+            BannerCarousel(home?.banners.orEmpty().sortedBy { it.sort_order ?: 0 }, fullWidth = true) { runBannerAction(context, it, onProfile) }
+        },
         hero = {
             val name = home?.greeting_name?.takeIf { it.isNotBlank() }
             HomeHeader(
@@ -178,8 +181,6 @@ fun CustomerHomeTab(
 
         // one tap on a crane starts the booking with that type already chosen
         CraneTypePicker(state.craneTypes) { id -> context.startActivity(BookingActivity.typeIntent(context, id)) }
-
-        BannerCarousel(home?.banners.orEmpty().sortedBy { it.sort_order ?: 0 }) { runBannerAction(context, it, onProfile) }
 
         // Quick Access: Track My Crane, My Jobs, Need Help? side by side
         val quick = home?.quick_access.orEmpty().take(3)
@@ -370,7 +371,7 @@ private fun CurrentOrderCard(order: com.cranezo.ui.customerhome.model.CurrentOrd
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-fun BannerCarousel(banners: List<HomeBanner>, onAction: (BannerAction?) -> Unit) {
+fun BannerCarousel(banners: List<HomeBanner>, fullWidth: Boolean = false, onAction: (BannerAction?) -> Unit) {
     // A banner whose picture fails to load is skipped, not shown broken
     var failed by remember { mutableStateOf(setOf<Int?>()) }
     val visible = banners.filter { it.id !in failed && !it.image.isNullOrBlank() }
@@ -392,14 +393,14 @@ fun BannerCarousel(banners: List<HomeBanner>, onAction: (BannerAction?) -> Unit)
         HorizontalPager(
             state = pager,
             // a gap between one banner and the next, and a small peek of the next one so it is clear that it swipes
-            pageSpacing = dimen_12,
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(end = if (visible.size > 1) dimen_24 else dimen_0),
+            pageSpacing = if (fullWidth) dimen_0 else dimen_12,
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(end = if (visible.size > 1 && !fullWidth) dimen_24 else dimen_0),
             modifier = Modifier.fillMaxWidth().height(200.dp)
                 .androidxPointerWatch { touching = it }
         ) { page ->
             val banner = visible[page]
             Box(
-                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(dimen_20)).clickable { onAction(banner.action) }
+                modifier = Modifier.fillMaxSize().clip(if (fullWidth) RoundedCornerShape(dimen_0) else RoundedCornerShape(dimen_20)).clickable { onAction(banner.action) }
             ) {
                 ShimmerImage(
                     model = fileUrl(banner.image), contentDescription = null, contentScale = ContentScale.Crop,

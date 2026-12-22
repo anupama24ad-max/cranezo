@@ -277,6 +277,9 @@ class Repository @Inject constructor(val api: RestApi) {
     suspend fun placesRouteApi(h: Map<String, String>, body: JSONObject) =
         safeApiCall(conflictAsError = true) { api.placesRouteApi("places/route", h, json(body)) }
 
+    suspend fun placesPincodeApi(h: Map<String, String>, body: JSONObject) =
+        safeApiCall(conflictAsError = true) { api.placesPincodeApi("places/pincode", h, json(body)) }
+
     suspend fun placesReverseApi(h: Map<String, String>, body: JSONObject) =
         safeApiCall(conflictAsError = true) { api.placesReverseApi("places/reverse", h, json(body)) }
 
