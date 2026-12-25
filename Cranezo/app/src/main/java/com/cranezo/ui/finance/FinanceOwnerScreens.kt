@@ -1,5 +1,6 @@
 package com.cranezo.ui.finance
 
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -784,19 +785,21 @@ private fun PayoutList(vm: FinanceViewModel, data: com.cranezo.ui.finance.model.
     LaunchedEffect(period, status) { vm.loadPayouts(period, status) }
 
     FinSection(stringResource(R.string.so_jobs)) {
-        ChoiceChips(
-            listOf(
-                IdName("today", stringResource(R.string.oe_today)), IdName("week", stringResource(R.string.oe_this_week)),
-                IdName("month", stringResource(R.string.oe_this_month)), IdName("all", stringResource(R.string.so_all))
-            ), period
-        ) { period = it }
-        Spacer(modifier = Modifier.height(dimen_8))
-        ChoiceChips(
-            listOf(
-                IdName("all", stringResource(R.string.so_all)), IdName("pending", stringResource(R.string.so_in_progress)),
-                IdName("paid", stringResource(R.string.so_paid)), IdName("unpaid", stringResource(R.string.so_not_paid))
-            ), status
-        ) { status = it }
+        // two dropdowns side by side: which dates, and which payment state
+        Row(horizontalArrangement = Arrangement.spacedBy(dimen_10)) {
+            FilterDropdown(
+                listOf(
+                    "today" to stringResource(R.string.oe_today), "week" to stringResource(R.string.oe_this_week),
+                    "month" to stringResource(R.string.oe_this_month), "all" to stringResource(R.string.op_period_all)
+                ), period, Modifier.weight(1f)
+            ) { period = it }
+            FilterDropdown(
+                listOf(
+                    "all" to stringResource(R.string.fin_filter_all_status), "pending" to stringResource(R.string.so_in_progress),
+                    "paid" to stringResource(R.string.so_paid), "unpaid" to stringResource(R.string.so_not_paid)
+                ), status, Modifier.weight(1f)
+            ) { status = it }
+        }
         data?.totals?.let { t ->
             Spacer(modifier = Modifier.height(dimen_8))
             listOf(R.string.so_paid to t.paid, R.string.so_in_progress to t.pending, R.string.so_not_paid to t.unpaid).forEach { (label, total) ->
@@ -813,13 +816,30 @@ private fun PayoutList(vm: FinanceViewModel, data: com.cranezo.ui.finance.model.
         }
         FinSection {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                com.cranezo.ui.cranes.components.CraneImage(path = j.primary_photo, modifier = Modifier.size(dimen_70))
+                Spacer(modifier = Modifier.width(dimen_12))
                 Column(modifier = Modifier.weight(1f)) {
-                    Textview(j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
-                    Textview(com.cranezo.utils.formatServerDate(j.completed_at), size = font_11, color = appColors.textSecondary)
+                    Textview(j.crane_title ?: j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Textview(listOfNotNull(j.crane_code, j.booking_code).joinToString(" • "), size = font_11, color = appColors.textSecondary, maxLines = 1)
+                    Textview(
+                        listOfNotNull(
+                            com.cranezo.utils.formatServerDate(j.completed_at),
+                            j.duration_seconds?.let { com.cranezo.utils.formatSeconds(it) }
+                        ).joinToString(" • "),
+                        size = font_11, color = appColors.textSecondary
+                    )
                 }
-                com.cranezo.ui.booking.components.BookingTag(stringResource(label), color)
             }
-            OperatorTag(j.operator_status)
+            j.location?.takeIf { it.isNotBlank() }?.let {
+                Spacer(modifier = Modifier.height(dimen_6))
+                Textview(it, size = font_12, color = appColors.textSecondary)
+            }
+            Spacer(modifier = Modifier.height(dimen_8))
+            Row(horizontalArrangement = Arrangement.spacedBy(dimen_8), verticalAlignment = Alignment.CenterVertically) {
+                com.cranezo.ui.booking.components.BookingTag(stringResource(label), color)
+                OperatorTag(j.operator_status)
+            }
+            Spacer(modifier = Modifier.height(dimen_8))
             MoneyRow(stringResource(R.string.so_customer_total), j.customer_total)
             MoneyRow(stringResource(R.string.so_platform_fee), -(j.platform_fee ?: 0.0))
             if ((j.gateway_fee ?: 0.0) > 0) MoneyRow(stringResource(R.string.so_online_fee), -(j.gateway_fee ?: 0.0))
@@ -868,6 +888,38 @@ private fun FilterChips(options: List<Pair<String, String>>, selected: String, o
                     .padding(horizontal = dimen_16, vertical = dimen_8)
             ) {
                 Textview(label, size = font_12, color = if (on) badgeText(AmberPrimary) else appColors.textSecondary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** A closed filter box that opens its choices as a list */
+@Composable
+private fun FilterDropdown(options: List<Pair<String, String>>, selected: String, modifier: Modifier = Modifier, onSelect: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box(modifier) {
+        Row(
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(dimen_12))
+                .background(appColors.subtleFill)
+                .clickable { open = true }
+                .padding(horizontal = dimen_12, vertical = dimen_10),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Textview(options.firstOrNull { it.first == selected }?.second.orEmpty(), size = font_13, color = appColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = appColors.textSecondary, modifier = Modifier.size(dimen_18))
+        }
+        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            options.forEach { (key, label) ->
+                androidx.compose.material3.DropdownMenuItem(
+                    text = {
+                        Textview(
+                            label, size = font_13,
+                            color = if (key == selected) appColors.primaryText else appColors.textPrimary,
+                            fontWeight = if (key == selected) FontWeight.Bold else FontWeight.Normal
+                        )
+                    },
+                    onClick = { open = false; onSelect(key) }
+                )
             }
         }
     }
