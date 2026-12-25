@@ -80,7 +80,6 @@ import com.cranezo.utils.formatServerDate
 import com.cranezo.utils.formatServerDateTime
 import com.cranezo.utils.rupees
 import java.util.Locale
-import kotlin.math.abs
 
 private val previewState = OwnerEarningsState(
     summary = OwnerEarningsSummary(
@@ -106,7 +105,6 @@ fun OwnerEarningsTab(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { onIntent(OwnerEarningsIntent.Load) }
     // a push about a job, request or payment: show the change right away
     com.cranezo.push.OnPush { onIntent(OwnerEarningsIntent.Load) }
-    var showAll by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
 
     val summary = state.summary
@@ -186,28 +184,6 @@ fun OwnerEarningsTab(
                         Textview(rupees(earnings?.net_earnings ?: 0.0), size = font_32, color = appColors.textPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         Textview(stringResource(R.string.oe_jobs_completed, summary?.jobs_completed ?: 0), size = font_12, color = appColors.textSecondary)
                     }
-                    // change against the previous period: hidden when there is nothing to compare with
-                    val compared = summary?.compared_to_previous
-                    val change = compared?.change_percent
-                    if (change != null) {
-                        val up = change >= 0
-                        Spacer(modifier = Modifier.height(dimen_10))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Row(
-                                modifier = Modifier.clip(RoundedCornerShape(dimen_6)).background((if (up) SuccessGreen else Red).copy(alpha = 0.16f))
-                                    .padding(horizontal = dimen_6, vertical = dimen_2),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(if (up) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward, contentDescription = null, tint = if (up) SuccessGreen else Red, modifier = Modifier.size(dimen_12))
-                                Textview(
-                                    (if (up) "+" else "-") + String.format(Locale.US, "%.0f", abs(change)) + "%",
-                                    size = font_11, color = if (up) SuccessGreen else Red, fontWeight = FontWeight.Bold
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(dimen_8))
-                            Textview(stringResource(R.string.oe_compared_to, compared.label.orEmpty()), size = font_11, color = appColors.textSecondary)
-                        }
-                    }
                 }
             }
         }
@@ -253,6 +229,7 @@ fun OwnerEarningsTab(
             Spacer(modifier = Modifier.height(dimen_12))
             BreakdownRow(stringResource(R.string.oe_gross), rupees(earnings?.gross_earnings))
             BreakdownRow(stringResource(R.string.oe_platform_fee, (earnings?.platform_fee_percent ?: 0.0).toInt()), "- ${rupees(earnings?.platform_fee)}")
+            if ((earnings?.gateway_fee ?: 0.0) > 0) BreakdownRow(stringResource(R.string.so_online_fee), "- ${rupees(earnings?.gateway_fee)}")
             BreakdownRow(stringResource(R.string.oe_other_deductions), "- ${rupees(earnings?.other_deductions ?: 0.0)}", info = true)
             Box(modifier = Modifier.fillMaxWidth().padding(vertical = dimen_8).height(dimen_1).background(appColors.textHint.copy(alpha = 0.25f)))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -261,33 +238,38 @@ fun OwnerEarningsTab(
             }
         }
 
-        // Settlement status (all time)
+        // Settlement status of the period chosen at the top
         SectionHeader(stringResource(R.string.oe_settlement_status)) {
-            context.startActivity(com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.PLATFORM))
+            context.startActivity(com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.PLATFORM, summary?.period?.key))
         }
         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(dimen_12)) {
             val settled = summary?.settlement?.settled
             val pending = summary?.settlement?.pending
             SettleCard(
-                amount = settled?.amount ?: 0.0, label = stringResource(R.string.op_settled), color = SuccessGreen, icon = Icons.Default.CheckCircle,
+                amount = settled?.amount ?: 0.0, label = stringResource(R.string.so_paid), color = SuccessGreen, icon = Icons.Default.CheckCircle,
                 note = settled?.last_settled_at?.let { stringResource(R.string.oe_last_settled, formatServerDate(it)) },
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
             SettleCard(
-                amount = pending?.amount ?: 0.0, label = stringResource(R.string.oe_pending), color = AmberPrimary, icon = Icons.Default.Schedule,
+                amount = pending?.amount ?: 0.0, label = stringResource(R.string.so_in_progress), color = AmberPrimary, icon = Icons.Default.Schedule,
                 note = if (pending?.expected_by == null) null
                 else if ((pending.expected_in_days ?: 0) <= 0) stringResource(R.string.oe_settlement_due)
                 else stringResource(R.string.oe_settled_on, formatServerDate(pending.expected_by)),
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
         }
+        summary?.settlement?.pending?.unpaid_jobs?.takeIf { it > 0 }?.let {
+            Textview(stringResource(R.string.fin_unpaid_jobs, it), size = font_12, color = Red)
+        }
         Textview(stringResource(R.string.oe_pay_within_24h), size = font_12, color = appColors.textSecondary)
 
-        TrendCard(state, onIntent)
+        // Earnings Trend chart hidden for now; to bring it back: TrendCard(state, onIntent)
 
         // Recent completed jobs: the first 3, View All shows the whole list
-        SectionHeader(stringResource(R.string.oe_recent_jobs), actionText = if (showAll) stringResource(R.string.oe_show_less) else null) { showAll = !showAll }
-        (if (showAll) state.jobs else state.jobs.take(3)).forEach { job ->
+        SectionHeader(stringResource(R.string.oe_recent_jobs), ) {
+            context.startActivity(com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.COMPLETED_JOBS))
+        }
+        state.jobs.take(3).forEach { job ->
             GlassCard(contentPadding = dimen_12, minHeight = dimen_80, onClick = { job.booking_id?.let(onOpenJob) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CraneImage(path = job.crane?.primary_photo, modifier = Modifier.size(dimen_56))
@@ -303,27 +285,24 @@ fun OwnerEarningsTab(
                     Column(horizontalAlignment = Alignment.End) {
                         Textview(rupees(job.amount), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(dimen_4))
-                        val paid = job.settlement_status == "settled"
-                        Row(
-                            modifier = Modifier.clip(RoundedCornerShape(dimen_6)).background((if (paid) SuccessGreen else AmberPrimary).copy(alpha = 0.16f))
-                                .padding(horizontal = dimen_6, vertical = dimen_2),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(modifier = Modifier.size(dimen_5).clip(androidx.compose.foundation.shape.CircleShape).background(if (paid) SuccessGreen else AmberPrimary))
-                            Spacer(modifier = Modifier.width(dimen_4))
-                            Textview(if (paid) stringResource(R.string.ow_paid) else job.settlement_label.orEmpty(), size = font_10, color = if (paid) SuccessGreen else AmberPrimary, fontWeight = FontWeight.SemiBold)
-                        }
                     }
                     Spacer(modifier = Modifier.width(dimen_4))
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = appColors.textSecondary)
+                }
+                Spacer(modifier = Modifier.height(dimen_6))
+                Row(horizontalArrangement = Arrangement.spacedBy(dimen_6)) {
+                    val cleared = job.settlement_status == "settled"
+                    val unpaid = !cleared && job.payment_status != null && job.payment_status != "paid"
+                    BookingTag(
+                        stringResource(if (cleared) R.string.so_cleared_long else if (unpaid) R.string.so_not_paid else R.string.so_not_cleared_long),
+                        if (cleared) SuccessGreen else if (unpaid) Red else AmberPrimary
+                    )
+                    com.cranezo.ui.finance.OperatorTag(job.operator_status)
                 }
             }
         }
         if (state.loaded && state.jobs.isEmpty()) {
             Textview(stringResource(R.string.oe_no_jobs), size = font_12, color = appColors.textSecondary)
-        }
-        if (showAll && state.jobsHasMore) {
-            LaunchedEffect(state.jobs.size) { onIntent(OwnerEarningsIntent.LoadMoreJobs) }
         }
         Spacer(modifier = Modifier.height(dimen_8))
     }

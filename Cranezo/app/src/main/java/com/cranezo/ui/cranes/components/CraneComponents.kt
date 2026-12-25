@@ -109,14 +109,16 @@ fun CraneImage(
     /** Crop fills the box; Fit shows the whole picture */
     contentScale: ContentScale = ContentScale.Crop,
     /** Room around the picture inside the box (e.g. to keep it clear of a label strip) */
-    imagePadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues()
+    imagePadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(),
+    /** false for cut-out (transparent PNG) pictures, which sit straight on the card */
+    boxed: Boolean = true
 ) {
     val url = fileUrl(path)
     var failed by remember(url) { mutableStateOf(false) }
     Box(
         modifier = modifier
             .clip(shape)
-            .background(appColors.subtleFill),
+            .background(if (boxed) appColors.subtleFill else androidx.compose.ui.graphics.Color.Transparent),
         contentAlignment = Alignment.Center
     ) {
         // the icon is only for "no picture" or "picture failed"; it must not show through a loaded image

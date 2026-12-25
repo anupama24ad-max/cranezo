@@ -140,6 +140,7 @@ class CranesViewModel @Inject constructor(
             CranesIntent.SaveEdit -> saveEdit()
 
             is CranesIntent.LoadDetail -> loadDetail(intent.craneId)
+            is CranesIntent.SetActive -> setActive(intent.craneId, intent.active)
 
             CranesIntent.StartDocEdit -> _uiState.update { it.copy(docEdits = emptyMap()) }
             is CranesIntent.DocEditPicked -> {
@@ -313,7 +314,8 @@ class CranesViewModel @Inject constructor(
 
             f.location.isBlank() -> string(R.string.crane_msg_enter_location)
             rate == null || rate <= 0 -> string(R.string.crane_msg_rate_invalid)
-            minHours.isNotEmpty() && (minHours.toIntOrNull() ?: 0) !in 1..12 -> string(R.string.crane_msg_min_hours_invalid)
+            minHours.isEmpty() -> string(R.string.crane_msg_min_hours_required)
+            (minHours.toIntOrNull() ?: 0) !in 1..12 -> string(R.string.crane_msg_min_hours_invalid)
             else -> null
         }
     }
@@ -631,6 +633,24 @@ class CranesViewModel @Inject constructor(
     // ---------------------------------------------------------------------------------------
     // Crane details: POST /owner/getCranes { crane_id }
     // ---------------------------------------------------------------------------------------
+
+    /** Only availability_status is sent (0 active, 1 inactive), so the crane does not go back for approval */
+    private fun setActive(craneId: String, active: Boolean) {
+        if (_uiState.value.togglingActive) return
+        _uiState.update { it.copy(togglingActive = true) }
+        runWhenOnline {
+            val body = JSONObject().put("availability_status", if (active) 0 else 1)
+            repo.editCraneApi(AppMethods.getToken(sm), craneId, body).isRequestCallSuspendSuccess(
+                success = { response ->
+                    _uiState.update { it.copy(togglingActive = false, detail = response?.data ?: it.detail) }
+                    showSuccess(response?.message)
+                },
+                failure = { _, _, message ->
+                    _uiState.update { it.copy(togglingActive = false) }
+                    showError(errorText(message))
+                })
+        }
+    }
 
     private fun loadDetail(craneId: String) {
         _uiState.update {

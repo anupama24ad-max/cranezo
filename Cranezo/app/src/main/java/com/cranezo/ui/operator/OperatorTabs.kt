@@ -255,8 +255,8 @@ fun OperatorHomeTab(
             }
         }
 
-        // Today's jobs: side-scrolling cards like the owner's requests (one card per job)
-        Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
+        // Today's jobs: side-scrolling cards like the owner's requests (one card per job). Nothing to show, no section.
+        if (home?.today_jobs?.items.orEmpty().isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
                     Textview(stringResource(R.string.op_todays_jobs), size = font_16, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
@@ -268,22 +268,16 @@ fun OperatorHomeTab(
                 )
             }
             val items = home?.today_jobs?.items.orEmpty()
-            if (items.isEmpty()) {
-                GlassCard(contentPadding = dimen_14, onClick = onOpenJobs) {
-                    Textview(stringResource(R.string.op_no_jobs_today), size = font_13, color = appColors.textSecondary)
-                }
-            } else {
-                Row(
-                    modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(dimen_12)
-                ) {
-                    items.forEach { job -> TodayJobCard(job, onOpenJob) }
-                }
+            Row(
+                modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(dimen_12)
+            ) {
+                items.forEach { job -> TodayJobCard(job, onOpenJob) }
             }
         }
 
-        // Assigned crane
-        GlassCard(contentPadding = dimen_14) {
+        // Assigned crane: only when one is assigned
+        if (home?.assigned_crane != null) GlassCard(contentPadding = dimen_14) {
             SectionTitle(
                 text = stringResource(R.string.mp_assigned_crane),
                 actionText = if (home?.assigned_crane?.id != null) stringResource(R.string.mp_view_details) else null,
@@ -291,9 +285,7 @@ fun OperatorHomeTab(
             )
             Spacer(modifier = Modifier.height(dimen_10))
             val crane = home?.assigned_crane
-            if (crane == null) {
-                Textview(stringResource(R.string.mp_no_crane_assigned), size = font_13, color = appColors.textSecondary)
-            } else {
+            if (crane != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CraneImage(path = crane.primary_photo, modifier = Modifier.size(dimen_70))
                     Spacer(modifier = Modifier.width(dimen_12))
@@ -326,8 +318,8 @@ fun OperatorHomeTab(
             }
         }
 
-        // Today's earnings
-        GlassCard(contentPadding = dimen_14, onClick = onOpenEarnings) {
+        // Overall earnings: only once there is something earned
+        if (((home?.overall_earnings ?: 0.0) + (home?.total_tips ?: 0.0) + (home?.salary_received ?: 0.0)) > 0.0) GlassCard(contentPadding = dimen_14, onClick = onOpenEarnings) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconBadge(icon = Icons.Default.Payments, accent = AmberPrimary, size = dimen_32)
                 Spacer(modifier = Modifier.width(dimen_10))
@@ -564,7 +556,7 @@ fun OperatorEarningsTab(
                     Textview(stringResource(R.string.op_period_earnings), size = font_12, color = appColors.textSecondary)
                     Textview(stringResource(R.string.op_n_jobs, summary?.period_jobs ?: 0), size = font_11, color = appColors.textSecondary)
                 }
-                Textview(rupees(summary?.period_earnings ?: 0.0), size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold)
+                Textview(if ((state.home?.monthly_salary ?: 0.0) > 0 && (summary?.period_earnings ?: 0.0) == 0.0) stringResource(R.string.op_salaried) else rupees(summary?.period_earnings ?: 0.0), size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold)
             }
         }
         if ((summary?.total_tips ?: 0.0) > 0) {
@@ -577,7 +569,7 @@ fun OperatorEarningsTab(
         }
         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(dimen_12)) {
             EarningTile(Icons.Default.Work, stringResource(R.string.op_todays_jobs), (summary?.today_jobs ?: 0).toString(), Modifier.weight(1f))
-            EarningTile(Icons.Default.AccountBalanceWallet, stringResource(R.string.op_todays_earnings), rupees(summary?.today_earnings ?: 0.0), Modifier.weight(1f))
+            EarningTile(Icons.Default.AccountBalanceWallet, stringResource(R.string.op_todays_earnings), if ((state.home?.monthly_salary ?: 0.0) > 0 && (summary?.today_earnings ?: 0.0) == 0.0) stringResource(R.string.op_salaried) else rupees(summary?.today_earnings ?: 0.0), Modifier.weight(1f))
         }
         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(dimen_12)) {
             EarningTile(Icons.Default.Schedule, stringResource(R.string.op_pending_settlement), rupees(summary?.pending_settlement ?: 0.0), Modifier.weight(1f))
@@ -603,7 +595,7 @@ fun OperatorEarningsTab(
                         Textview(item.location.orEmpty(), size = font_11, color = appColors.textSecondary, maxLines = 1)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Textview(rupees(item.amount), size = font_16, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+                        Textview(earningText(item.amount), size = font_16, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(dimen_4))
                         BookingTag(
                             stringResource(if (settled) R.string.op_settled else R.string.op_pending_settlement_tag),

@@ -34,6 +34,10 @@ data class RequestUiState(
     val finalPaidBookingId: String? = null,
     // a tip for the operator was paid: the paid screen reloads and says thank you
     val tipPaidBookingId: String? = null,
+    // "paid" / "checking" while the server confirms a Checkout result
+    val confirming: String? = null,
+    // an advance or balance was paid on this screen stack: Back now goes Home
+    val paidNow: Boolean = false,
     // owner side
     val ownerList: OwnerRequestList? = null,
     val ownerLoaded: Boolean = false,
@@ -146,6 +150,7 @@ class RequestViewModel @Inject constructor(
 
     /** A verified payment: advance -> the request shows the confirmed booking; final -> the paid screen */
     private fun applyPaid(bookingId: String, result: PayResult?) {
+        if (result?.kind != "tip") _ui.update { it.copy(paidNow = true) }
         if (result?.kind == "final") {
             _ui.update { it.copy(finalPaidBookingId = bookingId, payingBookingId = null) }
         } else if (result?.kind == "tip") {
@@ -216,19 +221,25 @@ class RequestViewModel @Inject constructor(
             .put("razorpay_order_id", orderId.orEmpty())
             .put("razorpay_payment_id", paymentId.orEmpty())
             .put("razorpay_signature", signature.orEmpty())
-        post("customer/payments/verify", body, success = true) { d -> applyPaid(bookingId, parse(d, PayResult::class.java)) }
+        _ui.update { it.copy(confirming = "paid") }
+        post("customer/payments/verify", body, success = true, onFail = { _ui.update { it.copy(confirming = null) } }) { d ->
+            _ui.update { it.copy(confirming = null) }
+            applyPaid(bookingId, parse(d, PayResult::class.java))
+        }
     }
 
     /** Cancelled or failed in Checkout: logged on the server, nothing changes for the booking */
     fun onPaymentError(orderId: String?, message: String?) {
         val bookingId = _ui.value.payingBookingId ?: return
         // Checkout can report an error although the money went through (UPI): the server asks Razorpay first
+        _ui.update { it.copy(confirming = "checking") }
         post(
             "customer/payments/failed",
             JSONObject().put("booking_id", bookingId).put("razorpay_order_id", orderId.orEmpty()).put("reason", message.orEmpty().take(300)),
             busy = true, quiet = true,
-            onFail = { fail(string(R.string.rq_payment_not_done)) }
+            onFail = { _ui.update { it.copy(confirming = null) }; fail(string(R.string.rq_payment_not_done)) }
         ) { d ->
+            _ui.update { it.copy(confirming = null) }
             val r = parse(d, PayResult::class.java)
             if (r?.paid == true) applyPaid(bookingId, r) else fail(string(R.string.rq_payment_not_done))
         }

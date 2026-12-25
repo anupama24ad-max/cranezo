@@ -4,8 +4,12 @@
     <string name="rq_review_title">Your price</string>
     <string name="rq_try_again">Try again</string>
     <string name="rq_done">Done</string>
-    <string name="rq_none_title">No crane free near you</string>
-    <string name="rq_none_body">No crane of this type is free within %1$s km for this time. Send your request to our team and we will find one and call you.</string>
+    <string name="rq_team_requests">My crane requests</string>
+    <string name="rq_team_requests_sub">Status of the requests you sent to our team</string>
+    <string name="rq_team_requests_none">You have not sent any request yet.</string>
+    <string name="rq_team_updated">Updated %1$s</string>
+    <string name="rq_none_title">Request this crane</string>
+    <string name="rq_none_body">Send your request to our team. We will call you to confirm the crane and the price.</string>
     <string name="rq_note_label">Anything we should know?</string>
     <string name="rq_note_hint">For example: urgent, call after 10 am</string>
     <string name="rq_send_team">Send to Cranezo team</string>

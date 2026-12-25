@@ -189,87 +189,6 @@ fun OwnerHomeScreen(
         // and paid jobs still waiting for an operator
         OwnerActionSection(state, onNavigate)
 
-        // Fleet Overview: a plain heading with the 6 tiles under it, like Quick Actions
-        Column {
-            Textview(
-                stringResource(R.string.home_fleet_overview),
-                size = font_16,
-                color = appColors.textPrimary,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(dimen_2))
-            Textview(
-                stringResource(R.string.home_fleet_overview_subtitle),
-                size = font_11,
-                color = appColors.textSecondary
-            )
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
-            TwoColumnRow(
-                left = {
-                    StatTile(
-                        twoDigits(fleet.totalCranes),
-                        stringResource(R.string.home_total_cranes),
-                        R.drawable.crane_ic,
-                        InfoBlue,
-                        it
-                    )
-                },
-                right = {
-                    StatTile(
-                        twoDigits(fleet.availableCranes),
-                        stringResource(R.string.home_available_cranes),
-                        R.drawable.crane_ic,
-                        SuccessGreen,
-                        it
-                    )
-                }
-            )
-            TwoColumnRow(
-                left = {
-                    StatTile(
-                        twoDigits(fleet.busyCranes),
-                        stringResource(R.string.home_busy_cranes),
-                        R.drawable.crane_ic,
-                        AmberPrimary,
-                        it
-                    )
-                },
-                right = {
-                    StatTile(
-                        twoDigits(fleet.pendingVerification),
-                        stringResource(R.string.home_pending_verification),
-                        R.drawable.doc_ic,
-                        InfoBlue,
-                        it
-                    )
-                }
-            )
-            // today's jobs and earnings: the same tile as the fleet numbers, so they belong to one grid
-            TwoColumnRow(
-                left = {
-                    StatTile(
-                        twoDigits(state.owner.todaysJobs),
-                        stringResource(R.string.home_todays_jobs),
-                        R.drawable.my_jobs_ic,
-                        AmberPrimary,
-                        it,
-                        onClick = { onNavigate(Dest.Jobs.route) }
-                    )
-                },
-                right = {
-                    StatTile(
-                        state.owner.todaysEarnings,
-                        stringResource(R.string.home_todays_earnings_caption),
-                        R.drawable.earnings_ic,
-                        SuccessGreen,
-                        it,
-                        onClick = { onNavigate(Dest.Earnings.route) }
-                    )
-                }
-            )
-        }
-
         // Quick Actions: Add Crane (highlighted), My Cranes, Jobs, Earnings
         Column {
             Textview(
@@ -332,6 +251,72 @@ fun OwnerHomeScreen(
                 }
             )
         }
+
+        // Fleet Overview: a plain heading with the 6 tiles under it, like Quick Actions
+        Column {
+            Textview(
+                stringResource(R.string.home_fleet_overview),
+                size = font_16,
+                color = appColors.textPrimary,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(dimen_2))
+            Textview(
+                stringResource(R.string.home_fleet_overview_subtitle),
+                size = font_11,
+                color = appColors.textSecondary
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
+            TwoColumnRow(
+                left = {
+                    StatTile(
+                        twoDigits(fleet.totalCranes),
+                        stringResource(R.string.home_total_cranes),
+                        R.drawable.crane_ic,
+                        InfoBlue,
+                        it
+                    )
+                },
+                right = {
+                    StatTile(
+                        twoDigits(fleet.availableCranes),
+                        stringResource(R.string.home_available_cranes),
+                        R.drawable.crane_ic,
+                        SuccessGreen,
+                        it
+                    )
+                }
+            )
+            TwoColumnRow(
+                left = {
+                    StatTile(
+                        twoDigits(fleet.busyCranes),
+                        stringResource(R.string.home_busy_cranes),
+                        R.drawable.crane_ic,
+                        AmberPrimary,
+                        it
+                    )
+                },
+                right = {
+                    StatTile(
+                        twoDigits(fleet.pendingVerification),
+                        stringResource(R.string.home_pending_verification),
+                        R.drawable.doc_ic,
+                        InfoBlue,
+                        it
+                    )
+                }
+            )
+            StatTile(
+                twoDigits(state.owner.todaysJobs),
+                stringResource(R.string.home_todays_jobs),
+                R.drawable.my_jobs_ic,
+                AmberPrimary,
+                Modifier.fillMaxWidth(),
+                onClick = { onNavigate(Dest.Jobs.route) }
+            )
+        }
     }
     }
 }
@@ -341,41 +326,7 @@ fun OwnerHomeScreen(
 private fun OwnerActionSection(state: MainHomeUiState, onNavigate: (String) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val bold = androidx.compose.ui.text.font.FontWeight.Bold
-    val openRequests = {
-        context.startActivity(
-            com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.CRANE_REQUESTS)
-        )
-    }
-    val requests = state.owner.requests
     Column(verticalArrangement = Arrangement.spacedBy(dimen_10)) {
-      if (requests.isNotEmpty() || state.owner.craneRequests > 0) {
-        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
-                Textview(stringResource(R.string.rq_owner_title), size = font_16, color = appColors.textPrimary, fontWeight = bold)
-                Textview(stringResource(R.string.rq_owner_card_sub), size = font_12, color = appColors.textSecondary)
-            }
-            if (state.owner.craneRequests > 0) {
-                com.cranezo.ui.booking.components.BookingTag(state.owner.craneRequests.toString(), AmberPrimary)
-                Spacer(modifier = Modifier.width(dimen_8))
-            }
-            Textview(
-                stringResource(R.string.rq_see_all), size = font_13, color = appColors.primaryText, fontWeight = bold,
-                modifier = Modifier.clickable { openRequests() }.padding(vertical = dimen_4)
-            )
-        }
-        if (requests.isNotEmpty()) {
-            // One request: the card is as wide as the screen. Several: each card is nearly as wide, so the next one peeks in and the row scrolls sideways.
-            androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                val cardWidth = if (requests.size == 1) maxWidth else maxWidth - dimen_32
-                androidx.compose.foundation.layout.Row(
-                    modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(dimen_12)
-                ) {
-                    requests.forEach { OwnerRequestMiniCard(it, openRequests, cardWidth) }
-                }
-            }
-        }
-      }
         if (state.owner.jobsNeedingOperator > 0) {
             val red = androidx.compose.ui.graphics.Color(0xFFEF4444)
             GlassCard(contentPadding = dimen_14, borderColor = red, onClick = { onNavigate(Dest.Jobs.route) }) {
@@ -392,44 +343,6 @@ private fun OwnerActionSection(state: MainHomeUiState, onNavigate: (String) -> U
     }
 }
 
-/** One request as a card: code and time left, the crane asked for, where and when, the offer, and the button */
-@Composable
-private fun OwnerRequestMiniCard(item: com.cranezo.ui.booking.request.OwnerRequestItem, onOpen: () -> Unit, width: androidx.compose.ui.unit.Dp) {
-    val bold = androidx.compose.ui.text.font.FontWeight.Bold
-    GlassCard(contentPadding = dimen_14, borderColor = AmberPrimary, onClick = onOpen, modifier = Modifier.width(width)) {
-        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            com.cranezo.ui.booking.components.BookingTag(item.request_code.orEmpty(), InfoBlue)
-            Spacer(modifier = Modifier.weight(1f))
-            item.seconds_left?.let { Textview(stringResource(R.string.rq_min_left, ((it + 59) / 60).toInt()), size = font_11, color = appColors.textSecondary, maxLines = 1) }
-        }
-        Spacer(modifier = Modifier.height(dimen_8))
-        Textview(item.crane_title.orEmpty(), size = font_15, color = appColors.textPrimary, fontWeight = bold, maxLines = 1)
-        Spacer(modifier = Modifier.height(dimen_4))
-        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.LocationOn, contentDescription = null, tint = appColors.textSecondary, modifier = Modifier.size(dimen_14))
-            Spacer(modifier = Modifier.width(dimen_4))
-            Textview(item.site?.name ?: item.site?.address.orEmpty(), size = font_12, color = appColors.textSecondary, maxLines = 1)
-        }
-        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.AccessTime, contentDescription = null, tint = appColors.textSecondary, modifier = Modifier.size(dimen_14))
-            Spacer(modifier = Modifier.width(dimen_4))
-            Textview(
-                listOfNotNull(item.duration_label, item.schedule?.start_at?.let { com.cranezo.utils.formatServerDateTime(it) }).joinToString(" · "),
-                size = font_12, color = appColors.textSecondary, maxLines = 1
-            )
-        }
-        Spacer(modifier = Modifier.height(dimen_10))
-        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Textview(com.cranezo.utils.formatAmount(item.offer_amount ?: 0.0), size = font_20, color = appColors.primaryText, fontWeight = bold)
-            if (item.raised == true) {
-                Spacer(modifier = Modifier.width(dimen_8))
-                com.cranezo.ui.booking.components.BookingTag(stringResource(R.string.rq_price_raised), SuccessGreen)
-            }
-        }
-        Spacer(modifier = Modifier.height(dimen_10))
-        CommonGradientButton(text = stringResource(R.string.rq_view_accept), onClick = onOpen, height = dimen_40, textSize = font_13)
-    }
-}
 
 @Preview(name = "Owner Home - Dark", showBackground = true, heightDp = 900)
 @Composable

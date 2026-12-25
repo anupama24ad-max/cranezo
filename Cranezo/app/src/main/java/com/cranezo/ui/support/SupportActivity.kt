@@ -59,6 +59,9 @@ class SupportActivity :
         var createCategory by rememberSaveable { mutableStateOf("issue") }
         val role = SessionManager(this).getUserRole()
 
+        // opened straight on the chat (from another screen)
+        LaunchedEffect(Unit) { if (start == SupportRoutes.CHAT) vm.onIntent(SupportIntent.OpenChat) }
+
         // opened from a push about a support reply: straight into that request
         LaunchedEffect(Unit) {
             intent.getStringExtra(EXTRA_TICKET)?.let {

@@ -66,9 +66,12 @@ fun OwnerReportScreen(vm: FinanceViewModel, onBack: () -> Unit) {
             MoneyRow(stringResource(R.string.rep_platform_fee, trimNumber(r?.platform_fee_percent ?: 0.0)), -(r?.platform_fee ?: 0.0))
             if ((r?.other_deductions ?: 0.0) > 0) MoneyRow(stringResource(R.string.rep_other_deductions), -(r?.other_deductions ?: 0.0))
             if ((r?.gst ?: 0.0) > 0) MoneyRow(stringResource(R.string.rep_gst), -(r?.gst ?: 0.0))
+            if ((r?.gateway_fee ?: 0.0) > 0) MoneyRow(stringResource(R.string.rep_online_fee), -(r?.gateway_fee ?: 0.0))
             MoneyRow(stringResource(R.string.rep_operators_total), -(r?.operator_commission?.total ?: 0.0))
             Box(modifier = Modifier.fillMaxWidth().padding(vertical = dimen_6).height(dimen_1).background(appColors.subtleBorder))
-            MoneyRow(stringResource(R.string.rep_your_share), r?.your_share, bold = true, color = FinGreen)
+            MoneyRow(stringResource(R.string.rep_your_share), r?.your_share, bold = true)
+            MoneyRow(stringResource(R.string.so_cleared_long), r?.your_share_cleared, color = FinGreen)
+            MoneyRow(stringResource(R.string.so_not_cleared_long), r?.your_share_pending, color = AmberPrimary)
         }
 
         // operator payments: paid, and still to pay (yellow)
@@ -113,8 +116,17 @@ fun OwnerReportScreen(vm: FinanceViewModel, onBack: () -> Unit) {
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Textview(amountText(j.customer_paid), size = font_13, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
-                        Textview(stringResource(R.string.rep_your_share_x, amountText(j.your_share)), size = font_11, color = FinGreen)
+                        Textview(stringResource(R.string.rep_your_share_x, amountText(j.your_share)), size = font_11, color = if (j.settled == true) FinGreen else AmberPrimary)
                     }
+                }
+                // has Cranezo settled this job, and has the operator been paid
+                Spacer(modifier = Modifier.height(dimen_6))
+                Row(horizontalArrangement = Arrangement.spacedBy(dimen_8), verticalAlignment = Alignment.CenterVertically) {
+                    com.cranezo.ui.booking.components.BookingTag(
+                        stringResource(if (j.settled == true) R.string.so_cleared_long else R.string.so_not_cleared_long),
+                        if (j.settled == true) FinGreen else AmberPrimary
+                    )
+                    OperatorTag(j.operator_status)
                 }
             }
         }

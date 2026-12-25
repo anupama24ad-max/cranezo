@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -285,7 +286,8 @@ private fun CraneTypePicker(types: List<BookingChoice>, onPick: (Int) -> Unit) {
                 CraneImage(
                     path = type.image,
                     modifier = Modifier.fillMaxWidth().height(dimen_104),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
+                    boxed = false
                 )
                 Spacer(modifier = Modifier.height(dimen_8))
                 Textview(
@@ -377,6 +379,10 @@ fun BannerCarousel(banners: List<HomeBanner>, fullWidth: Boolean = false, onActi
     val visible = banners.filter { it.id !in failed && !it.image.isNullOrBlank() }
     if (visible.isEmpty()) return
 
+    // Full width: the strip is as tall as the picture needs, so none of it is cut off. The tallest banner sets the height.
+    var ratios by remember { mutableStateOf(mapOf<Int?, Float>()) }
+    val stripRatio = (visible.mapNotNull { ratios[it.id] }.minOrNull() ?: 2f).coerceIn(1.3f, 2.6f)
+
     val pager = rememberPagerState(pageCount = { visible.size })
     val dragged by pager.interactionSource.collectIsDraggedAsState()
     var touching by remember { mutableStateOf(false) }
@@ -389,23 +395,27 @@ fun BannerCarousel(banners: List<HomeBanner>, fullWidth: Boolean = false, onActi
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(dimen_8), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        modifier = if (fullWidth) Modifier.padding(start = dimen_20, end = dimen_20, top = dimen_12) else Modifier,
+        verticalArrangement = Arrangement.spacedBy(dimen_8), horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         HorizontalPager(
             state = pager,
             // a gap between one banner and the next, and a small peek of the next one so it is clear that it swipes
             pageSpacing = if (fullWidth) dimen_0 else dimen_12,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(end = if (visible.size > 1 && !fullWidth) dimen_24 else dimen_0),
-            modifier = Modifier.fillMaxWidth().height(200.dp)
+            modifier = (if (fullWidth) Modifier.fillMaxWidth().aspectRatio(stripRatio) else Modifier.fillMaxWidth().height(200.dp))
                 .androidxPointerWatch { touching = it }
         ) { page ->
             val banner = visible[page]
             Box(
-                modifier = Modifier.fillMaxSize().clip(if (fullWidth) RoundedCornerShape(dimen_0) else RoundedCornerShape(dimen_20)).clickable { onAction(banner.action) }
+                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(dimen_20)).clickable { onAction(banner.action) }
             ) {
                 ShimmerImage(
                     model = fileUrl(banner.image), contentDescription = null, contentScale = ContentScale.Crop,
                     modifier = Modifier.matchParentSize(),
-                    onError = { failed = failed + banner.id }
+                    onError = { failed = failed + banner.id },
+                    onRatio = { r -> if (ratios[banner.id] != r) ratios = ratios + (banner.id to r) }
                 )
                 // With a title the picture is the artwork behind the text; without one it already has all the text
                 if (!banner.title.isNullOrBlank()) {

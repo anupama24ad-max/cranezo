@@ -435,6 +435,7 @@ fun CraneFormScreen(
                             value = form.minimumHours,
                             onValueChange = { onIntent(CranesIntent.MinimumHoursChanged(it.filter { c -> c.isDigit() }.take(3))) },
                             placeholder = stringResource(R.string.crane_field_min_hours_hint),
+                            isRequired = true,
                             keyboardType = KeyboardType.Number,
                             modifier = Modifier.weight(1f)
                         )

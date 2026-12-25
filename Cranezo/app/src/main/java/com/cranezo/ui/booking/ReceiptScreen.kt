@@ -53,25 +53,27 @@ fun ReceiptScreen(vm: BookingViewModel, onBack: () -> Unit) {
                 val text = receiptText(r, context)
                 val scope = rememberCoroutineScope()
                 val canDownload = state.booking?.actions?.can_download_invoice == true
-                if (canDownload) {
-                    CommonGradientButton(
-                        text = stringResource(R.string.oj_download_invoice), leftIcon = Icons.Default.Download,
-                        onClick = { scope.launch { downloadInvoice(context, r) } }
-                    )
-                    Spacer(modifier = Modifier.height(dimen_8))
-                }
-                CommonGradientButton(
-                    text = stringResource(R.string.rc_share), leftIcon = Icons.Default.Share,
-                    // the second button is the quiet one
-                    gradientColors = if (canDownload) listOf(appColors.subtleFill, appColors.subtleFill) else listOf(AmberPrimary, AmberSecondary),
-                    textColor = if (canDownload) appColors.textPrimary else androidx.compose.ui.graphics.Color.Black,
-                    onClick = {
-                        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_SUBJECT, r.receipt_no.orEmpty())
-                            .putExtra(Intent.EXTRA_TEXT, text)
-                        runCatching { context.startActivity(Intent.createChooser(send, null)) }
+                // one under the other: side by side in one box they drew on top of each other
+                Column(verticalArrangement = Arrangement.spacedBy(dimen_8)) {
+                    if (canDownload) {
+                        CommonGradientButton(
+                            text = stringResource(R.string.oj_download_invoice), leftIcon = Icons.Default.Download,
+                            onClick = { scope.launch { downloadInvoice(context, r) } }
+                        )
                     }
-                )
+                    CommonGradientButton(
+                        text = stringResource(R.string.rc_share), leftIcon = Icons.Default.Share,
+                        // the second button is the quiet one
+                        gradientColors = if (canDownload) listOf(appColors.subtleFill, appColors.subtleFill) else listOf(AmberPrimary, AmberSecondary),
+                        textColor = if (canDownload) appColors.textPrimary else androidx.compose.ui.graphics.Color.Black,
+                        onClick = {
+                            val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                                .putExtra(Intent.EXTRA_SUBJECT, r.receipt_no.orEmpty())
+                                .putExtra(Intent.EXTRA_TEXT, text)
+                            runCatching { context.startActivity(Intent.createChooser(send, null)) }
+                        }
+                    )
+                }
             }
         }
     ) {

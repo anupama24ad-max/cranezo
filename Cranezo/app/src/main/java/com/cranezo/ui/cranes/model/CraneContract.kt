@@ -67,6 +67,8 @@ data class CranesUiState(
     // Crane Details
     val detail: Crane? = null,
     val detailLoading: Boolean = false,
+    // the Active switch is being saved
+    val togglingActive: Boolean = false,
     val detailError: String? = null,
 
     // Crane Submitted
@@ -141,6 +143,8 @@ sealed interface CranesIntent {
 
     // Details
     data class LoadDetail(val craneId: String) : CranesIntent
+    /** The Active / Inactive switch on Crane Details */
+    data class SetActive(val craneId: String, val active: Boolean) : CranesIntent
 
     // Upload Document
     data object StartDocEdit : CranesIntent

@@ -585,20 +585,31 @@ fun ShareCodeScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}) {
 // Job Completed, Complete Final Payment, Payment Successful, Rating
 // ---------------------------------------------------------------------------------------------
 
+/** The whole bill as the server worked it out, then what has been paid and what is left */
 @Composable
-private fun PaymentRows(payment: BookingPayment?) {
+internal fun PaymentRows(payment: BookingPayment?) {
     payment ?: return
-    PriceLine(stringResource(R.string.cj_booking_amount, (payment.booking_hours ?: 0.0).toInt()), rupees(payment.booking_amount))
-    // Hidden at 0
-    if ((payment.extra_time_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_extra_time_min, payment.extra_minutes ?: 0), rupees(payment.extra_time_amount))
-    // the owner's extra charges and GST, line by line
-    payment.breakdown.orEmpty()
-        .filter { it.key?.startsWith("charge_") == true || it.key == "gst" || it.key == "gateway_fee" }
-        .forEach { PriceLine(it.label.orEmpty(), rupees(it.amount)) }
+    val lines = payment.breakdown.orEmpty()
+    if (lines.isEmpty()) {
+        PriceLine(stringResource(R.string.cj_booking_amount, (payment.booking_hours ?: 0.0).toInt()), rupees(payment.booking_amount))
+        PriceLine(stringResource(R.string.cj_final_total), rupees(payment.final_total), bold = true)
+    } else {
+        BillRows(lines)
+    }
     Spacer(modifier = Modifier.height(dimen_4))
-    PriceLine(stringResource(R.string.cj_final_total), rupees(payment.final_total), bold = true)
-    // With Cash on Delivery nothing is collected in advance, so this row is usually hidden
-    if ((payment.paid_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_paid_advance, payment.advance_percent ?: 0), "- ${rupees(payment.paid_amount)}")
+    val advance = payment.advance_paid ?: 0.0
+    val paid = payment.paid_amount ?: 0.0
+    if (advance > 0) PriceLine(stringResource(R.string.cj_paid_advance, payment.advance_percent ?: 0), rupees(advance))
+    if (paid - advance > 0.005) PriceLine(stringResource(R.string.cj_final_payment), rupees(paid - advance))
+    if (paid > 0) PriceLine(stringResource(R.string.cj_total_paid), rupees(paid), bold = true)
+    if ((payment.tip_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.tip_line), rupees(payment.tip_amount))
+}
+
+/** Crane hire, extra time, distance, owner charges, GST, fee and total; the owner's side is never shown to the customer */
+@Composable
+internal fun BillRows(lines: List<com.cranezo.ui.finance.model.BillLine>) {
+    val ownerSide = listOf("gateway_fee_out", "platform_fee", "owner_receives", "operator_commission", "gst_payable", "owner_share")
+    lines.filter { it.key !in ownerSide }.forEach { PriceLine(it.label.orEmpty(), rupees(it.amount), bold = it.total == true) }
 }
 
 @Preview(showBackground = true, heightDp = 1000)
@@ -669,19 +680,24 @@ fun JobCompletedScreen(
             PaymentRows(booking.payment)
             PriceLine(stringResource(R.string.cj_balance_due), rupees(booking.payment?.balance_due), bold = true)
         }
+        com.cranezo.ui.ownerjobs.TransactionHistory(booking.transactions?.takeIf { it.isNotEmpty() })
         Spacer(modifier = Modifier.height(dimen_8))
     }
 }
 
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
-fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onPayOnline: () -> Unit = {}) {
+fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onPayOnline: (Double?) -> Unit = {}, onReceipt: () -> Unit = {}) {
     val state = rememberBooking(vm)
     val booking = state.booking ?: return
     val payment = booking.payment
-    val balance = rupees(payment?.balance_due)
-    // the online payment fee inside this balance, in proportion to the amount still to pay
-    val feeInBalance = payment?.fee_in_balance ?: 0.0
+    // one tip per job, added to this payment so there is no second checkout; 0 = skip
+    var tip by rememberSaveable { mutableStateOf(0.0) }
+    val canTip = booking.operator != null && (payment?.tip_amount ?: 0.0) <= 0.0
+    val alreadyPaid = payment?.status == "paid"
+    val balance = rupees((payment?.balance_due ?: 0.0) + if (canTip) tip else 0.0)
+    // coming back from Checkout or from another app shows the latest payment state
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { vm?.reloadBooking() }
 
     // Online only (UPI, card, net banking). Cash is not taken from customers.
     BookingScaffold(
@@ -690,8 +706,12 @@ fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, on
         subtitle = stringResource(R.string.cj_final_payment_sub),
         bottom = {
             Column {
-                Textview(stringResource(R.string.rq_pay_online_note), size = font_12, color = appColors.textSecondary, modifier = Modifier.padding(bottom = dimen_8))
-                CommonGradientButton(text = stringResource(R.string.rq_pay_online, balance), onClick = onPayOnline)
+                if (alreadyPaid) {
+                    CommonGradientButton(text = stringResource(R.string.cj_view_receipt), onClick = onReceipt)
+                } else {
+                    Textview(stringResource(R.string.rq_pay_online_note), size = font_12, color = appColors.textSecondary, modifier = Modifier.padding(bottom = dimen_8))
+                    CommonGradientButton(text = stringResource(R.string.rq_pay_online, balance), onClick = { onPayOnline(tip.takeIf { canTip && it > 0 }) })
+                }
             }
         }
     ) {
@@ -708,11 +728,13 @@ fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, on
                 Column(modifier = Modifier.weight(1f)) {
                     Textview(stringResource(R.string.cj_balance_due).uppercase(), size = font_10, color = appColors.textSecondary)
                     Textview(stringResource(R.string.cj_to_be_settled), size = font_10, color = appColors.textHint)
-                    if (feeInBalance > 0) Textview(stringResource(R.string.rq_fee_included, rupees(feeInBalance)), size = font_10, color = appColors.textHint)
+                    if (canTip && tip > 0) Textview(stringResource(R.string.tip_line) + " " + rupees(tip), size = font_10, color = appColors.textHint)
                 }
                 Textview(balance, size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold)
             }
         }
+        if (canTip && !alreadyPaid) TipChoice(tip) { tip = it }
+        com.cranezo.ui.ownerjobs.TransactionHistory(booking.transactions?.takeIf { it.isNotEmpty() })
         // only the ways that work today (no "coming soon" rows)
         payment?.payment_methods.orEmpty().filter { it.enabled == true }.forEach { method ->
             GlassCard(contentPadding = dimen_12, borderColor = AmberPrimary) {
@@ -730,7 +752,7 @@ fun FinalPaymentScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, on
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RatingSheet(visible: Boolean, onDismiss: () -> Unit, onSubmit: (Int, String) -> Unit) {
+internal fun RatingSheet(visible: Boolean, onDismiss: () -> Unit, onSubmit: (Int, String) -> Unit) {
     if (!visible) return
     var stars by remember { mutableIntStateOf(0) }
     var comment by remember { mutableStateOf("") }
@@ -769,7 +791,7 @@ private fun RatingSheet(visible: Boolean, onDismiss: () -> Unit, onSubmit: (Int,
 
 @Preview(showBackground = true, heightDp = 1000)
 @Composable
-fun PaymentSuccessfulScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onTip: (Double) -> Unit = {}) {
+fun PaymentSuccessfulScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onViewDetails: () -> Unit = onBack) {
     val state = rememberBooking(vm)
     val booking = state.booking ?: return
     val receipt = booking.receipt
@@ -787,7 +809,7 @@ fun PaymentSuccessfulScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(dimen_8)) {
                 if (booking.actions?.can_rate == true) CommonGradientButton(text = stringResource(R.string.cj_rate_experience), onClick = { rateOpen = true })
                 CommonGradientButton(
-                    text = stringResource(R.string.cj_view_details), onClick = onBack,
+                    text = stringResource(R.string.cj_view_details), onClick = onViewDetails,
                     gradientColors = listOf(appColors.subtleFill, appColors.subtleFill), textColor = appColors.textPrimary
                 )
             }
@@ -800,55 +822,52 @@ fun PaymentSuccessfulScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {
             Textview(stringResource(R.string.cj_payment_successful_sub), size = font_12, color = appColors.textSecondary, textAlign = TextAlign.Center)
         }
         CraneOperatorCard(booking)
-        // a tip for the operator: one tip per job, paid online, all of it goes to the operator
-        if (booking.operator != null) TipCard(tipped = booking.payment?.tip_amount ?: 0.0, onTip = onTip)
+        (booking.payment?.tip_amount ?: 0.0).takeIf { it > 0 }?.let { tipped ->
+            GlassCard(contentPadding = dimen_14, borderColor = SuccessGreen) {
+                Textview(stringResource(R.string.tip_thanks, rupees(tipped)), size = font_14, color = SuccessGreen, fontWeight = FontWeight.Bold)
+            }
+        }
         if (receipt != null) {
             GlassCard(contentPadding = dimen_14) {
                 Textview(stringResource(R.string.bk_payment_summary), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(dimen_6))
-                PriceLine(stringResource(R.string.cj_total_booking_amount), rupees(receipt.booking_amount))
-                if ((receipt.extra_time_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.op_extra_time), rupees(receipt.extra_time_amount))
-                PriceLine(stringResource(R.string.bk_total_amount), rupees(receipt.total_amount))
+                val lines = receipt.lines.orEmpty()
+                if (lines.isEmpty()) PriceLine(stringResource(R.string.bk_total_amount), rupees(receipt.total_amount), bold = true)
+                else BillRows(lines)
+                Spacer(modifier = Modifier.height(dimen_6))
                 if ((receipt.advance_paid ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_advance_paid), rupees(receipt.advance_paid))
                 PriceLine(stringResource(R.string.cj_final_payment), rupees(receipt.final_payment))
-                Spacer(modifier = Modifier.height(dimen_6))
                 PriceLine(stringResource(R.string.cj_total_paid), rupees(receipt.total_paid), bold = true)
                 Spacer(modifier = Modifier.height(dimen_6))
                 Textview(stringResource(R.string.cj_payment_id, receipt.payment_id.orEmpty()), size = font_10, color = appColors.textSecondary)
                 Textview(stringResource(R.string.cj_payment_completed, formatServerDateTime(receipt.paid_at)), size = font_10, color = SuccessGreen)
             }
         }
+        com.cranezo.ui.ownerjobs.TransactionHistory(booking.transactions?.takeIf { it.isNotEmpty() })
         Spacer(modifier = Modifier.height(dimen_8))
     }
 }
 
-/** "Tip your operator": quick amounts, then Razorpay. After a tip it only says thank you. */
+/** Optional tip, added to the final payment: skip it or pick an amount */
 @Composable
-private fun TipCard(tipped: Double, onTip: (Double) -> Unit) {
-    var amount by remember { mutableStateOf(50.0) }
-    GlassCard(contentPadding = dimen_14, borderColor = if (tipped > 0) SuccessGreen else AmberPrimary) {
-        if (tipped > 0) {
-            Textview(stringResource(R.string.tip_thanks, rupees(tipped)), size = font_14, color = SuccessGreen, fontWeight = FontWeight.Bold)
-        } else {
-            Textview(stringResource(R.string.tip_title), size = font_15, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
-            Textview(stringResource(R.string.tip_sub), size = font_12, color = appColors.textSecondary)
-            Spacer(modifier = Modifier.height(dimen_10))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(dimen_8)) {
-                listOf(20.0, 50.0, 100.0, 200.0).forEach { v ->
-                    val selected = amount == v
-                    Box(
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
-                            .background(if (selected) com.cranezo.ui.theme.badgeFill(AmberPrimary) else appColors.subtleFill)
-                            .clickable { amount = v }
-                            .padding(vertical = dimen_8),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Textview("₹" + v.toInt(), size = font_13, color = if (selected) com.cranezo.ui.theme.badgeText(AmberPrimary) else appColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                    }
+private fun TipChoice(amount: Double, onPick: (Double) -> Unit) {
+    GlassCard(contentPadding = dimen_14, borderColor = AmberPrimary) {
+        Textview(stringResource(R.string.tip_add), size = font_15, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+        Textview(stringResource(R.string.tip_add_sub), size = font_12, color = appColors.textSecondary)
+        Spacer(modifier = Modifier.height(dimen_10))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(dimen_6)) {
+            listOf(0.0, 20.0, 50.0, 100.0, 200.0).forEach { v ->
+                val selected = amount == v
+                Box(
+                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
+                        .background(if (selected) com.cranezo.ui.theme.badgeFill(AmberPrimary) else appColors.subtleFill)
+                        .clickable { onPick(v) }
+                        .padding(vertical = dimen_8),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Textview(if (v == 0.0) stringResource(R.string.tip_none) else "₹" + v.toInt(), size = font_12, color = if (selected) com.cranezo.ui.theme.badgeText(AmberPrimary) else appColors.textPrimary, fontWeight = FontWeight.SemiBold)
                 }
             }
-            Spacer(modifier = Modifier.height(dimen_10))
-            CommonGradientButton(text = stringResource(R.string.tip_pay, amount.toInt()), onClick = { onTip(amount) }, height = dimen_44, textSize = font_14)
         }
     }
 }

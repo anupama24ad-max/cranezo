@@ -1,5 +1,6 @@
 package com.cranezo.ui.finance
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -72,8 +73,8 @@ val FinBlue = Color(0xFF3B82F6)
 fun amountText(v: Double?): String = rupees(v)
 
 @Composable
-fun FinPage(title: String, onBack: () -> Unit, subtitle: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    BookingScaffold(onBack = onBack, title = title, subtitle = subtitle, content = content)
+fun FinPage(title: String, onBack: () -> Unit, subtitle: String? = null, bottom: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    BookingScaffold(onBack = onBack, title = title, subtitle = subtitle, bottom = bottom, content = content)
 }
 
 @Composable
@@ -573,7 +574,7 @@ fun PayOperatorScreen(vm: FinanceViewModel, operatorId: String, operatorName: St
 // =============================================================================================
 
 @Composable
-fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit) {
+fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit, startPeriod: String = "all") {
     val state by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadPlatform() }
     val bal = state.platformBalance
@@ -595,33 +596,7 @@ fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit) {
             }
         }
 
-        FinSection(stringResource(R.string.fin_jobs_not_settled)) {
-            val items = pending?.items.orEmpty()
-            if ("platform" in state.loaded && items.isEmpty()) EmptyText(stringResource(R.string.fin_all_settled))
-            items.forEach { j ->
-                // unsettled jobs are highlighted in yellow
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = dimen_4)
-                        .background(AmberPrimary.copy(alpha = 0.14f), androidx.compose.foundation.shape.RoundedCornerShape(dimen_8))
-                        .padding(horizontal = dimen_8, vertical = dimen_6),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Textview(j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                        Textview(
-                            if (j.payment_status != "paid") stringResource(R.string.fin_customer_not_paid)
-                            else if (j.collected_by == "platform") stringResource(R.string.fin_paid_online) else stringResource(R.string.fin_paid_cash),
-                            size = font_12, color = if (j.payment_status != "paid") FinRed else appColors.textSecondary
-                        )
-                    }
-                    val bal2 = j.platform_balance ?: 0.0
-                    Textview(
-                        if (bal2 < 0) stringResource(R.string.fin_you_pay_x, amountText(-bal2)) else if (bal2 > 0) stringResource(R.string.fin_you_get_x, amountText(bal2)) else "-",
-                        size = font_13, color = if (bal2 < 0) AmberPrimary else FinBlue, fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-        }
+        PayoutList(vm, state.payouts, startPeriod)
 
         FinSection(stringResource(R.string.fin_history)) {
             if ("settlements" in state.loaded && state.settlements.isEmpty()) EmptyText(stringResource(R.string.fin_no_history))
@@ -635,10 +610,35 @@ fun OwnerPlatformScreen(vm: FinanceViewModel, onBack: () -> Unit) {
 fun TransactionsScreen(vm: FinanceViewModel, onBack: () -> Unit, onOpen: (TransactionItem) -> Unit = {}) {
     val state by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadTransactions() }
+    // filters: when the payment was made, and how it ended
+    var period by rememberSaveable { mutableStateOf("all") }
+    var status by rememberSaveable { mutableStateOf("all") }
+    val since = remember(period) {
+        java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+            when (period) {
+                "week" -> add(java.util.Calendar.DAY_OF_MONTH, -6)
+                "month" -> set(java.util.Calendar.DAY_OF_MONTH, 1)
+            }
+        }.time
+    }
+    val statuses = state.transactions.mapNotNull { t -> t.status?.let { it to (t.status_label ?: it) } }.distinctBy { it.first }
+    val shown = state.transactions.filter { t ->
+        (status == "all" || t.status == status) &&
+            (period == "all" || com.cranezo.utils.parseServerTime(t.created_at)?.before(since) == false)
+    }
     FinPage(stringResource(R.string.fin_payments_title), onBack, subtitle = stringResource(R.string.fin_payments_sub)) {
-        if ("transactions" in state.loaded && state.transactions.isEmpty()) EmptyText(stringResource(R.string.fin_no_payments))
+        FilterChips(
+            listOf("all" to stringResource(R.string.op_period_all), "today" to stringResource(R.string.op_period_today), "week" to stringResource(R.string.fin_filter_week), "month" to stringResource(R.string.fin_filter_month)),
+            period
+        ) { period = it }
+        if (statuses.size > 1) {
+            FilterChips(listOf("all" to stringResource(R.string.fin_filter_all_status)) + statuses, status) { status = it }
+        }
+        if ("transactions" in state.loaded && shown.isEmpty()) EmptyText(stringResource(R.string.fin_no_payments))
         // tap a payment for all its details
-        state.transactions.forEach { TransactionRow(it, onOpen) }
+        shown.forEach { TransactionRow(it, onOpen) }
         Spacer(modifier = Modifier.height(dimen_16))
     }
 }
@@ -773,5 +773,102 @@ fun TransactionDetailScreen(t: TransactionItem?, isOwner: Boolean, onBack: () ->
             )
         }
         Spacer(modifier = Modifier.height(dimen_16))
+    }
+}
+
+/** Every completed job with its breakdown, filtered by date and by whether Cranezo has paid it */
+@Composable
+private fun PayoutList(vm: FinanceViewModel, data: com.cranezo.ui.finance.model.PayoutJobs?, startPeriod: String) {
+    var period by rememberSaveable { mutableStateOf(startPeriod) }
+    var status by rememberSaveable { mutableStateOf("all") }
+    LaunchedEffect(period, status) { vm.loadPayouts(period, status) }
+
+    FinSection(stringResource(R.string.so_jobs)) {
+        ChoiceChips(
+            listOf(
+                IdName("today", stringResource(R.string.oe_today)), IdName("week", stringResource(R.string.oe_this_week)),
+                IdName("month", stringResource(R.string.oe_this_month)), IdName("all", stringResource(R.string.so_all))
+            ), period
+        ) { period = it }
+        Spacer(modifier = Modifier.height(dimen_8))
+        ChoiceChips(
+            listOf(
+                IdName("all", stringResource(R.string.so_all)), IdName("pending", stringResource(R.string.so_in_progress)),
+                IdName("paid", stringResource(R.string.so_paid)), IdName("unpaid", stringResource(R.string.so_not_paid))
+            ), status
+        ) { status = it }
+        data?.totals?.let { t ->
+            Spacer(modifier = Modifier.height(dimen_8))
+            listOf(R.string.so_paid to t.paid, R.string.so_in_progress to t.pending, R.string.so_not_paid to t.unpaid).forEach { (label, total) ->
+                TextRow(stringResource(label), stringResource(R.string.so_job_count, total?.jobs ?: 0, amountText(total?.amount)))
+            }
+        }
+    }
+    if (data != null && data.items.orEmpty().isEmpty()) EmptyText(stringResource(R.string.so_none))
+    data?.items.orEmpty().forEach { j ->
+        val (label, color) = when (j.status) {
+            "paid" -> R.string.so_cleared_long to FinGreen
+            "unpaid" -> R.string.so_not_paid to FinRed
+            else -> R.string.so_not_cleared_long to AmberPrimary
+        }
+        FinSection {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Textview(j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+                    Textview(com.cranezo.utils.formatServerDate(j.completed_at), size = font_11, color = appColors.textSecondary)
+                }
+                com.cranezo.ui.booking.components.BookingTag(stringResource(label), color)
+            }
+            OperatorTag(j.operator_status)
+            MoneyRow(stringResource(R.string.so_customer_total), j.customer_total)
+            MoneyRow(stringResource(R.string.so_platform_fee), -(j.platform_fee ?: 0.0))
+            if ((j.gateway_fee ?: 0.0) > 0) MoneyRow(stringResource(R.string.so_online_fee), -(j.gateway_fee ?: 0.0))
+            MoneyRow(stringResource(R.string.so_you_get), j.owner_receives, bold = true)
+            j.settled_at?.let { Textview(stringResource(R.string.so_paid_on, com.cranezo.utils.formatServerDate(it)), size = font_11, color = FinGreen) }
+        }
+    }
+}
+
+/** Whether the owner has paid this job's operator; nothing when the job had none */
+@Composable
+internal fun OperatorTag(status: String?) {
+    val (label, color) = when (status) {
+        "paid" -> R.string.so_op_paid to FinGreen
+        "pending" -> R.string.so_op_pending to AmberPrimary
+        "salaried" -> R.string.so_op_salaried to FinBlue
+        "not_set" -> R.string.so_op_not_set to FinRed
+        else -> return
+    }
+    com.cranezo.ui.booking.components.BookingTag(stringResource(label), color)
+}
+
+/** "View All" of Recent Completed Jobs: every job with its breakdown and both payment statuses */
+@Composable
+fun OwnerCompletedJobsScreen(vm: FinanceViewModel, onBack: () -> Unit) {
+    val state by vm.ui.collectAsStateWithLifecycle()
+    FinPage(stringResource(R.string.so_all_jobs), onBack) {
+        PayoutList(vm, state.payouts, "all")
+        Spacer(modifier = Modifier.height(dimen_16))
+    }
+}
+
+/** One row of pill filters; scrolls sideways when the labels do not fit */
+@Composable
+private fun FilterChips(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(dimen_8)
+    ) {
+        options.forEach { (key, label) ->
+            val on = key == selected
+            Box(
+                modifier = Modifier.clip(RoundedCornerShape(50))
+                    .background(if (on) badgeFill(AmberPrimary) else appColors.subtleFill)
+                    .clickable { onSelect(key) }
+                    .padding(horizontal = dimen_16, vertical = dimen_8)
+            ) {
+                Textview(label, size = font_12, color = if (on) badgeText(AmberPrimary) else appColors.textSecondary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+        }
     }
 }

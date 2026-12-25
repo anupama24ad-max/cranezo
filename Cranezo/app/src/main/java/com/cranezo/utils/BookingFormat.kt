@@ -8,7 +8,7 @@ import java.util.TimeZone
 /** 32000.0 -> "₹32,000". null -> "-". */
 fun rupees(value: Double?): String = if (value == null) "-" else "₹${formatAmount(value)}"
 
-private fun parseServerTime(iso: String?): Date? {
+internal fun parseServerTime(iso: String?): Date? {
     if (iso.isNullOrBlank()) return null
     val patterns = listOf("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'")
     for (pattern in patterns) {

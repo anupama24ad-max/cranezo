@@ -163,6 +163,7 @@ data class BookingPayment(
     val advance_percent: Int? = null,
     val advance_amount: Double? = null,
     val remaining_amount: Double? = null,
+    val advance_paid: Double? = null,
     val paid_amount: Double? = null,
     // the tip this booking already gave the operator
     val tip_amount: Double? = null,

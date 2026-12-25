@@ -379,7 +379,7 @@ private fun JobRequestScreen(job: OperatorJob, onIntent: (OperatorJobIntent) -> 
         GlassCard(contentPadding = dimen_14, borderColor = AmberPrimary) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Textview(stringResource(R.string.op_you_earn), size = font_14, color = appColors.textSecondary, modifier = Modifier.weight(1f))
-                Textview(rupees(job.estimated_earnings), size = font_24, color = appColors.primaryText, fontWeight = FontWeight.Bold)
+                Textview(earningText(job.estimated_earnings), size = font_24, color = appColors.primaryText, fontWeight = FontWeight.Bold)
             }
         }
         if (!job.special_requirements.isNullOrBlank()) {
@@ -815,7 +815,7 @@ private fun SummaryRows(summary: JobSummary?) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Textview(stringResource(R.string.op_you_earn), size = font_14, color = appColors.textSecondary, modifier = Modifier.weight(1f))
             Textview(
-                summary.earnings_amount?.let { rupees(it) } ?: stringResource(R.string.op_commission_pending),
+                summary.earnings_amount?.let { earningText(it) } ?: stringResource(R.string.op_commission_pending),
                 size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold
             )
         }
@@ -851,7 +851,7 @@ private fun OtpScreen(job: OperatorJob, onIntent: (OperatorJobIntent) -> Unit, o
         // What was done, in two numbers
         GlassCard(contentPadding = dimen_14) {
             PriceLine(stringResource(R.string.fh_booked_hours), job.duration?.label ?: "-")
-            PriceLine(stringResource(R.string.op_you_earn), (job.summary?.earnings_amount ?: job.settlement?.final_amount)?.let { rupees(it) } ?: stringResource(R.string.op_commission_pending), bold = true)
+            PriceLine(stringResource(R.string.op_you_earn), (job.summary?.earnings_amount ?: job.settlement?.final_amount)?.let { earningText(it) } ?: stringResource(R.string.op_commission_pending), bold = true)
         }
         GlassCard(contentPadding = dimen_16, borderColor = AmberPrimary) {
             Textview(stringResource(R.string.op_code_sent), size = font_13, color = appColors.textSecondary)
@@ -953,3 +953,8 @@ private fun ExtraTimeAnswerScreen(
         }
     }
 }
+
+/** A job covered by the monthly salary earns nothing extra: say so instead of showing ₹0 */
+@Composable
+internal fun earningText(amount: Double?): String =
+    if (amount == 0.0) stringResource(R.string.op_salaried) else rupees(amount)

@@ -164,7 +164,8 @@ data class EarningsBlock(
     val platform_fee_percent: Double? = null,
     val platform_fee: Double? = null,
     val other_deductions: Double? = null,
-    val net_earnings: Double? = null
+    val net_earnings: Double? = null,
+    val gateway_fee: Double? = null
 )
 
 data class ComparedToPrevious(val label: String? = null, val previous_net: Double? = null, val change_percent: Double? = null)
@@ -176,7 +177,8 @@ data class SettleInfo(
     val jobs: Int? = null,
     val last_settled_at: String? = null,
     val expected_by: String? = null,
-    val expected_in_days: Int? = null
+    val expected_in_days: Int? = null,
+    val unpaid_jobs: Int? = null
 )
 
 data class SettlementBlock(val settled: SettleInfo? = null, val pending: SettleInfo? = null)
@@ -218,7 +220,10 @@ data class OwnerEarningJob(
     val amount: Double? = null,
     val net_amount: Double? = null,
     val settlement_status: String? = null,
-    val settlement_label: String? = null
+    val settlement_label: String? = null,
+    val payment_status: String? = null,
+    // not_set | salaried | paid | pending; null when the job had no operator
+    val operator_status: String? = null
 )
 
 /** The crane's usual operator, offered first when assigning a job */

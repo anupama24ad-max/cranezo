@@ -111,6 +111,41 @@ data class JobLine(
     val operator_settlement_status: String? = null
 )
 
+data class PayoutJob(
+    val booking_id: String? = null,
+    val booking_code: String? = null,
+    val completed_at: String? = null,
+    val customer_total: Double? = null,
+    val platform_fee: Double? = null,
+    val gateway_fee: Double? = null,
+    val owner_receives: Double? = null,
+    // paid | pending | unpaid
+    val status: String? = null,
+    val settled_at: String? = null,
+    val operator_status: String? = null,
+    val operator_amount: Double? = null
+)
+
+data class PayoutTotal(val jobs: Int? = null, val amount: Double? = null)
+
+data class PayoutTotals(val paid: PayoutTotal? = null, val pending: PayoutTotal? = null, val unpaid: PayoutTotal? = null)
+
+data class PayoutJobs(val totals: PayoutTotals? = null, val items: List<PayoutJob>? = null)
+
+data class TeamRequest(
+    val request_code: String? = null,
+    val crane_title: String? = null,
+    val location: String? = null,
+    val start_at: String? = null,
+    val status_label: String? = null,
+    // new | contacted | forwarded | no_service | closed
+    val lead_status: String? = null,
+    val lead_status_label: String? = null,
+    val lead_message: String? = null,
+    val note: String? = null,
+    val updated_at: String? = null
+)
+
 data class PendingJobs(
     val items: List<JobLine>? = null,
     val total_due: Double? = null,
@@ -317,7 +352,11 @@ data class ReportJob(
     val operator_commission: Double? = null,
     val operator_name: String? = null,
     val operator_paid: Boolean? = null,
-    val your_share: Double? = null
+    val your_share: Double? = null,
+    val settled: Boolean? = null,
+    val settled_at: String? = null,
+    // paid | pending | salaried | not_set
+    val operator_status: String? = null
 )
 
 data class OwnerReport(
@@ -329,7 +368,10 @@ data class OwnerReport(
     val other_deductions: Double? = null,
     val gst: Double? = null,
     val operator_commission: ReportCommission? = null,
+    val gateway_fee: Double? = null,
     val your_share: Double? = null,
+    val your_share_cleared: Double? = null,
+    val your_share_pending: Double? = null,
     val operators: List<ReportOperator>? = null,
     val jobs_list: List<ReportJob>? = null
 )

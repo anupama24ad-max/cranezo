@@ -23,7 +23,9 @@ fun ShimmerImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
-    onError: ((AsyncImagePainter.State.Error) -> Unit)? = null
+    onError: ((AsyncImagePainter.State.Error) -> Unit)? = null,
+    /** Called once the picture has loaded with its width / height, so a caller can size itself to the picture. */
+    onRatio: ((Float) -> Unit)? = null
 ) {
     var loading by remember(model) { mutableStateOf(model != null) }
     Box(modifier = modifier) {
@@ -33,7 +35,11 @@ fun ShimmerImage(
             contentScale = contentScale,
             modifier = Modifier.matchParentSize(),
             onLoading = { loading = true },
-            onSuccess = { loading = false },
+            onSuccess = { state ->
+                loading = false
+                val size = state.painter.intrinsicSize
+                if (size.width > 0f && size.height > 0f) onRatio?.invoke(size.width / size.height)
+            },
             onError = { e ->
                 loading = false
                 onError?.invoke(e)

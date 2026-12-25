@@ -52,7 +52,6 @@ import com.cranezo.utils.formatServerDateTime
 fun FinanceHubScreen(role: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     when (role) {
         "CRANE_OWNER" -> FinPage(stringResource(R.string.fin_hub_owner), onBack) {
-            FinMenuRow(Icons.Filled.Search, stringResource(R.string.rq_owner_title), stringResource(R.string.rq_owner_card_sub)) { onOpen(FinanceRoutes.CRANE_REQUESTS) }
             FinMenuRow(Icons.Filled.Assessment, stringResource(R.string.rep_title), stringResource(R.string.rep_sub)) { onOpen(FinanceRoutes.REPORT) }
             FinMenuRow(Icons.Filled.Groups, stringResource(R.string.fin_pay_operators), stringResource(R.string.fin_pay_operators_sub)) { onOpen(FinanceRoutes.OPERATOR_DUES) }
             FinMenuRow(Icons.Filled.AccountBalance, stringResource(R.string.fin_platform_title), stringResource(R.string.fin_platform_sub)) { onOpen(FinanceRoutes.PLATFORM) }
@@ -206,17 +205,20 @@ fun MyPaymentsScreen(vm: FinanceViewModel, onBack: () -> Unit) {
 fun ComplaintsScreen(vm: FinanceViewModel, onBack: () -> Unit, onOpen: (String) -> Unit, onNew: (() -> Unit)?) {
     val state by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadComplaints() }
+    val empty = "complaints" in state.loaded && state.complaints.isEmpty()
     FinPage(
         stringResource(R.string.fin_complaints_title), onBack,
-        subtitle = stringResource(if (onNew != null) R.string.fin_complaints_customer_sub else R.string.fin_complaints_owner_sub)
+        subtitle = stringResource(if (onNew != null) R.string.fin_complaints_customer_sub else R.string.fin_complaints_owner_sub),
+        bottom = if (onNew != null && !empty) {
+            { CommonGradientButton(text = stringResource(R.string.fin_new_complaint), onClick = onNew) }
+        } else null
     ) {
-        val empty = "complaints" in state.loaded && state.complaints.isEmpty()
-        if (onNew != null && !empty) CommonGradientButton(text = stringResource(R.string.fin_new_complaint), onClick = onNew)
         if (empty) {
             // nothing yet: a centered, friendly page with the one button that matters
             com.cranezo.ui.components.EmptyState(
                 icon = androidx.compose.material.icons.Icons.Default.TaskAlt,
                 title = stringResource(R.string.fin_no_complaints),
+                modifier = Modifier.padding(top = com.cranezo.ui.theme.dimen_88),
                 body = stringResource(if (onNew != null) R.string.fin_complaints_empty_customer else R.string.fin_complaints_empty_owner),
                 actionText = if (onNew != null) stringResource(R.string.fin_new_complaint) else null,
                 onAction = onNew
@@ -382,6 +384,36 @@ fun ComplaintDetailScreen(vm: FinanceViewModel, complaintId: String, isOwner: Bo
                         status = null
                     }
                 )
+            }
+        }
+        Spacer(modifier = Modifier.height(dimen_16))
+    }
+}
+
+/** Customer: what the Cranezo team has done with each request */
+@Composable
+fun TeamRequestsScreen(vm: FinanceViewModel, onBack: () -> Unit) {
+    val state by vm.ui.collectAsStateWithLifecycle()
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { vm.loadTeamRequests() }
+    FinPage(stringResource(R.string.rq_team_requests), onBack, subtitle = stringResource(R.string.rq_team_requests_sub)) {
+        if ("team_requests" in state.loaded && state.teamRequests.isEmpty()) EmptyText(stringResource(R.string.rq_team_requests_none))
+        state.teamRequests.forEach { r ->
+            val color = when (r.lead_status) {
+                "no_service" -> FinRed
+                "forwarded" -> FinGreen
+                "contacted" -> FinBlue
+                else -> AmberPrimary
+            }
+            FinSection {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Textview(r.request_code.orEmpty(), size = font_12, color = appColors.textSecondary, modifier = Modifier.weight(1f))
+                    BookingTag(r.lead_status_label ?: r.status_label.orEmpty(), color)
+                }
+                Textview(r.crane_title.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)
+                Textview(listOfNotNull(r.location, formatServerDate(r.start_at)).joinToString(" · "), size = font_12, color = appColors.textSecondary)
+                r.lead_message?.let { Textview(it, size = font_13, color = appColors.textPrimary) }
+                r.note?.takeIf { it.isNotBlank() }?.let { Textview("\"$it\"", size = font_12, color = appColors.textSecondary) }
+                r.updated_at?.let { Textview(stringResource(R.string.rq_team_updated, formatServerDateTime(it)), size = font_10, color = appColors.textHint) }
             }
         }
         Spacer(modifier = Modifier.height(dimen_16))

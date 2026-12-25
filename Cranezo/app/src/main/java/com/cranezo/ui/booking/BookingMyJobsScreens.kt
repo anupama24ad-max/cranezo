@@ -94,7 +94,7 @@ private fun tabTagColor(tab: String?, label: String?): Color = when (tab) {
 fun MyJobsScreen(vm: BookingViewModel? = null, onBack: () -> Unit = {}) {
     val state = vm?.uiState?.collectAsStateWithLifecycle()?.value
         ?: BookingUiState(jobs = listOf(previewJobItem), jobsLoaded = true, counts = JobCounts(2, 1, 4, 2))
-    LaunchedEffect(Unit) { vm?.onIntent(BookingIntent.LoadJobs(state.jobsTab)) }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { vm?.onIntent(BookingIntent.LoadJobs(state.jobsTab)) }
 
     BookingScaffold(onBack = onBack, title = stringResource(R.string.bk_my_jobs), subtitle = stringResource(R.string.cj_my_jobs_sub)) {
         // One filter dropdown (All by default) instead of a row of chips
@@ -203,6 +203,11 @@ fun JobDetailsScreen(
     val booking = state.booking ?: return
     val context = LocalContext.current
     var cancelOpen by remember { mutableStateOf(false) }
+    var rateOpen by remember { mutableStateOf(false) }
+    RatingSheet(visible = rateOpen, onDismiss = { rateOpen = false }) { stars, comment ->
+        vm?.onIntent(BookingIntent.Rate(stars, comment))
+        rateOpen = false
+    }
     // a push about this booking (operator on the way, arrived, job started, completion code, completed...)
     // reloads it, and the screen switches to that stage by itself
     com.cranezo.push.OnPush { data ->
@@ -211,7 +216,11 @@ fun JobDetailsScreen(
     }
 
     // Whatever the stage is, the booking is kept fresh while it can still change
-    val live = booking.stage in listOf("accepted", "awaiting_operator", "en_route", "summary")
+    // (also while the final payment is pending, so it turns to Paid without reopening)
+    val live = booking.stage in listOf("accepted", "awaiting_operator", "en_route", "summary") || booking.actions?.can_pay == true
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+        booking.booking_id?.let { vm?.onIntent(BookingIntent.PollBooking(it)) }
+    }
     LaunchedEffect(booking.booking_id, live) {
         val id = booking.booking_id ?: return@LaunchedEffect
         while (live) {
@@ -252,6 +261,7 @@ fun JobDetailsScreen(
                     }
                     completed -> {
                         if (actions?.can_pay == true) CommonGradientButton(text = stringResource(R.string.cj_complete_payment), onClick = onPay)
+                        if (actions?.can_rate == true) CommonGradientButton(text = stringResource(R.string.cj_rate_experience), onClick = { rateOpen = true })
                         if (actions?.can_view_receipt == true) CommonGradientButton(text = stringResource(R.string.cj_view_receipt), onClick = onReceipt)
                     }
                     else -> {
@@ -371,14 +381,10 @@ fun JobDetailsScreen(
                     BookingTag((booking.payment?.status_label ?: "").uppercase(), if (paid) SuccessGreen else AmberPrimary)
                 }
                 Spacer(modifier = Modifier.height(dimen_6))
+                PaymentRows(booking.payment)
                 booking.payment?.let { p ->
-                    PriceLine(stringResource(R.string.cj_booking_amount, (p.booking_hours ?: 0.0).toInt()), rupees(p.booking_amount))
-                    if ((p.extra_time_amount ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_extra_time_min, p.extra_minutes ?: 0), rupees(p.extra_time_amount))
-                    PriceLine(stringResource(R.string.bk_total_amount), rupees(p.final_total), bold = true)
+                    if ((p.balance_due ?: 0.0) > 0) PriceLine(stringResource(R.string.cj_balance_due), rupees(p.balance_due), bold = true)
                 }
-            }
-            if (actions?.can_rate == true) {
-                Textview(stringResource(R.string.cj_rate_from_jobs), size = font_11, color = appColors.primaryText)
             }
         }
         Spacer(modifier = Modifier.height(dimen_8))
@@ -535,7 +541,7 @@ private fun PaymentProgressCard(p: com.cranezo.ui.booking.model.BookingPayment?)
         Spacer(modifier = Modifier.height(dimen_10))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(dimen_8).clip(CircleShape).background(green))
-            Textview("  " + stringResource(R.string.pp_advance_paid), size = font_12, color = appColors.textSecondary, modifier = Modifier.weight(1f))
+            Textview("  " + stringResource(if (balance <= 0.0) R.string.cj_total_paid else R.string.pp_advance_paid), size = font_12, color = appColors.textSecondary, modifier = Modifier.weight(1f))
             Textview(rupees(paid), size = font_13, color = green, fontWeight = FontWeight.Bold)
         }
         Spacer(modifier = Modifier.height(dimen_4))

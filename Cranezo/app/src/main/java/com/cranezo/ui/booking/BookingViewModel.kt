@@ -649,8 +649,17 @@ class BookingViewModel @Inject constructor(
     /** The final payment went through online (Razorpay, verified by the server): refresh and show Payment Successful */
     fun showPaidOnline() {
         val id = currentId() ?: return
-        pollBooking(id)
-        viewModelScope.launch { _effect.send(BookingEffect.Go(BookingRoutes.PAID, popUpTo = BookingRoutes.PAY)) }
+        val open = BookingEffect.Go(BookingRoutes.PAID, popUpTo = BookingRoutes.PAY)
+        viewModelScope.launch {
+            repo.bookingActionApi(headers(), "get", JSONObject().put("booking_id", id))
+                .isRequestCallSuspendSuccess(
+                    success = { response ->
+                        response?.data?.let { b -> _uiState.update { it.copy(booking = b) } }
+                        _effect.send(open)
+                    },
+                    failure = { _, _, _ -> _effect.send(open) }
+                )
+        }
     }
 
     /** Reloads the booking on screen (after a tip, so the thank-you shows) */

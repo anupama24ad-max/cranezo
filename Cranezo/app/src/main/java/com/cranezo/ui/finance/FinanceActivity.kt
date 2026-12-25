@@ -24,6 +24,8 @@ object FinanceRoutes {
     const val OPERATOR_DUES = "operator_dues"
     const val PAY_OPERATOR = "pay_operator"
     const val PLATFORM = "platform"
+    const val TEAM_REQUESTS = "team_requests"
+    const val COMPLETED_JOBS = "completed_jobs"
     // owner: detailed report (operator payments, platform fees)
     const val REPORT = "report"
     const val JOB_REQUESTS = "job_requests"
@@ -98,7 +100,9 @@ class FinanceActivity : BaseVMComposeActivity<FinanceViewModel>(FinanceViewModel
                 // after paying, go back to the list, which shows the "payment recorded" notice
                 PayOperatorScreen(vm, operatorId, operatorName, leave, onPaid = { nav.popBackStack() })
             }
-            composable(FinanceRoutes.PLATFORM) { OwnerPlatformScreen(vm, leave) }
+            composable(FinanceRoutes.COMPLETED_JOBS) { OwnerCompletedJobsScreen(vm, leave) }
+            composable(FinanceRoutes.TEAM_REQUESTS) { TeamRequestsScreen(vm, leave) }
+            composable(FinanceRoutes.PLATFORM) { OwnerPlatformScreen(vm, leave, startPeriod = startId ?: "all") }
             composable(FinanceRoutes.REPORT) { OwnerReportScreen(vm, leave) }
             composable(FinanceRoutes.JOB_REQUESTS) { OwnerJobRequestsScreen(vm, leave, dial) }
             composable(FinanceRoutes.CRANE_REQUESTS) {

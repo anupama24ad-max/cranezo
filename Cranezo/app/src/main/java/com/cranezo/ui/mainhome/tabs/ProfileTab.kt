@@ -339,6 +339,12 @@ fun HomeProfileScreen(
                     subtitle = stringResource(if (role == UserRole.CRANE_OWNER) R.string.fin_platform_sub else R.string.fin_complaints_customer_sub),
                     onClick = { context.startActivity(FinanceActivity.intent(context)) }
                 )
+                if (role != UserRole.CRANE_OWNER) MenuRow(
+                    icon = Icons.Default.Description,
+                    title = stringResource(R.string.rq_team_requests),
+                    subtitle = stringResource(R.string.rq_team_requests_sub),
+                    onClick = { context.startActivity(FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.TEAM_REQUESTS)) }
+                )
                 if (role == UserRole.CRANE_OWNER) {
                     // the owner's operator team: add, find a registered operator and send a request, how each is paid
                     MenuRow(

@@ -190,6 +190,7 @@ object PushNotifications {
             "operator_payments" -> com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.MY_PAYMENTS)
             "owner_settlements" -> com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.PLATFORM)
             // Rapido-style requests: the owner's list of requests near them; the customer's request screen
+            "team_requests" -> com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.TEAM_REQUESTS)
             "owner_crane_requests" -> com.cranezo.ui.finance.FinanceActivity.intent(context, com.cranezo.ui.finance.FinanceRoutes.CRANE_REQUESTS)
             "crane_request" -> BookingActivity.intent(context, BookingRoutes.REQUEST)
             "subscription" -> com.cranezo.ui.subscription.SubscriptionActivity.intent(context)

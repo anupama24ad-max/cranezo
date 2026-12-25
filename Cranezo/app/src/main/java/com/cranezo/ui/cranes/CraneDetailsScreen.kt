@@ -127,7 +127,17 @@ fun CraneDetailsScreen(
             )
 
             when {
-                crane != null -> DetailsContent(crane, onManageDocuments)
+                crane != null -> {
+                    // approved cranes only: changing a rejected crane would send it back for review
+                    if (crane.approval_status == 1) {
+                        ActiveSwitch(
+                            active = crane.availability_status == 0,
+                            saving = state.togglingActive,
+                            onChange = { on -> crane.id?.let { onIntent(CranesIntent.SetActive(it, on)) } }
+                        )
+                    }
+                    DetailsContent(crane, onManageDocuments)
+                }
 
                 state.detailLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     com.cranezo.ui.components.CranezoLoader()
@@ -153,6 +163,28 @@ fun CraneDetailsScreen(
                         onClick = { onIntent(CranesIntent.LoadDetail(craneId)) }
                     )
                 }
+            }
+        }
+    }
+}
+
+/** Pinned under the header, so it stays in reach while the page scrolls */
+@Composable
+private fun ActiveSwitch(active: Boolean, saving: Boolean, onChange: (Boolean) -> Unit) {
+    Box(modifier = Modifier.padding(start = dimen_16, end = dimen_16, bottom = dimen_12)) {
+        GlassCard(contentPadding = dimen_12) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Textview(
+                        stringResource(if (active) R.string.crane_active else R.string.crane_inactive),
+                        size = font_15, color = if (active) SuccessGreen else appColors.textPrimary, fontWeight = FontWeight.Bold
+                    )
+                    Textview(stringResource(if (active) R.string.crane_active_sub else R.string.crane_inactive_sub), size = font_11, color = appColors.textSecondary)
+                }
+                androidx.compose.material3.Switch(
+                    checked = active, onCheckedChange = onChange, enabled = !saving,
+                    colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = SuccessGreen)
+                )
             }
         }
     }

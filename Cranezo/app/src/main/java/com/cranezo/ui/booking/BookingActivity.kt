@@ -86,6 +86,14 @@ class BookingActivity :
         }.onFailure { requestVm.onPaymentError(order.order_id, it.message) }
     }
 
+    private fun goHome() {
+        startActivity(
+            Intent(this, com.cranezo.ui.mainhome.MainHomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        )
+        finish()
+    }
+
     companion object {
         private const val EXTRA_ROUTE = "route"
 
@@ -137,7 +145,13 @@ class BookingActivity :
             }
         }
 
-        val leave: () -> Unit = { if (!nav.popBackStack()) finish() }
+        // once something is paid, Back from the booking goes straight Home, not through the earlier steps
+        val leave: () -> Unit = {
+            val route = nav.currentDestination?.route
+            val paid = this@BookingActivity.requestVm.ui.value.paidNow
+            if (paid && (route == BookingRoutes.DETAILS || route == BookingRoutes.PAID || route == BookingRoutes.REQUEST)) goHome()
+            else if (!nav.popBackStack()) finish()
+        }
         BackHandler { leave() }
 
         // Crane requests (send to every nearby owner, pay the advance) have their own view model
@@ -154,6 +168,23 @@ class BookingActivity :
                 onPick = { method -> pickOrder = null; openCheckout(order, method) },
                 onDismiss = { pickOrder = null }
             )
+        }
+        payState.confirming?.let { state ->
+            androidx.compose.ui.window.Dialog(
+                onDismissRequest = {},
+                properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+            ) {
+                com.cranezo.ui.components.GlassCard(contentPadding = com.cranezo.ui.theme.dimen_20) {
+                    com.cranezo.ui.components.Textview(
+                        androidx.compose.ui.res.stringResource(if (state == "paid") com.cranezo.R.string.pay_confirming else com.cranezo.R.string.pay_checking),
+                        size = com.cranezo.ui.theme.font_14, color = com.cranezo.ui.theme.appColors.textPrimary
+                    )
+                    // the server also checks every minute, so leaving is safe
+                    com.cranezo.ui.components.CommonGradientButton(
+                        text = androidx.compose.ui.res.stringResource(com.cranezo.R.string.pay_go_home), onClick = { goHome() }
+                    )
+                }
+            }
         }
         // final balance paid online: show Payment Successful
         LaunchedEffect(payState.finalPaidBookingId) {
@@ -239,7 +270,7 @@ class BookingActivity :
             composable(BookingRoutes.REQUEST) {
                 com.cranezo.ui.booking.request.RequestStatusScreen(
                     vm = requestVm,
-                    onClose = { finish() },
+                    onClose = { if (requestVm.ui.value.paidNow) goHome() else finish() },
                     onEditBooking = toWhenStep,
                     onBooked = { id ->
                         requestVm.clearRequest()
@@ -306,14 +337,17 @@ class BookingActivity :
             composable(BookingRoutes.EXTRA_STATUS) { ExtraTimeStatusScreen(vm, onBack = leave) }
             composable(BookingRoutes.PAY) {
                 // final balance: online only (Razorpay)
-                FinalPaymentScreen(vm, onBack = leave, onPayOnline = {
-                    vm.currentBookingId()?.let { requestVm.startOnlinePayment(it, "final") }
+                FinalPaymentScreen(vm, onBack = leave, onReceipt = { nav.navigate(BookingRoutes.RECEIPT) }, onPayOnline = { tip ->
+                    vm.currentBookingId()?.let { requestVm.startOnlinePayment(it, "final", tip) }
                 })
             }
             composable(BookingRoutes.PAID) {
-                // after paying and rating, back leaves the booking screens at once (it does not walk back through them)
-                BackHandler { finish() }
-                PaymentSuccessfulScreen(vm, onBack = { finish() }, onTip = { amount -> vm.currentBookingId()?.let { requestVm.startOnlinePayment(it, "tip", amount) } })
+                // after paying, Back and Home both open the Home page
+                BackHandler { goHome() }
+                PaymentSuccessfulScreen(
+                    vm, onBack = { goHome() },
+                    // back to the booking, which reloads itself
+                    onViewDetails = { if (!nav.popBackStack(BookingRoutes.DETAILS, inclusive = false)) goHome() })
             }
             composable(BookingRoutes.RECEIPT) { ReceiptScreen(vm, onBack = leave) }
             composable(BookingRoutes.ACTIVE_TRACKING) { TrackMyCranesScreen(vm, onBack = leave) }

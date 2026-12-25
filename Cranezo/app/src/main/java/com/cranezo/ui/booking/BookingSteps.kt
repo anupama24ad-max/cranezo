@@ -135,7 +135,10 @@ private fun NotSureRow() {
     }
 
     if (show) {
-        val soon = { com.cranezo.ui.components.AppMessages.show(context.getString(R.string.tab_coming_soon)) }
+        val support: (String) -> Unit = { route ->
+            show = false
+            context.startActivity(com.cranezo.ui.support.SupportActivity.intent(context, route))
+        }
         ModalBottomSheet(
             onDismissRequest = { show = false },
             shape = RoundedCornerShape(topStart = dimen_28, topEnd = dimen_28),
@@ -157,12 +160,12 @@ private fun NotSureRow() {
                         Textview(stringResource(R.string.bk_sheet_subtitle), size = font_12, color = appColors.textSecondary)
                     }
                 }
-                SheetAction(Icons.Default.Chat, R.string.bk_sheet_chat, R.string.bk_sheet_chat_sub) { soon() }
+                SheetAction(Icons.Default.Chat, R.string.bk_sheet_chat, R.string.bk_sheet_chat_sub) { support(com.cranezo.ui.support.SupportRoutes.CHAT) }
                 SheetAction(Icons.Default.Phone, R.string.bk_sheet_call, R.string.bk_sheet_call_sub) {
-                    // No support number from the server yet: the dialer opens empty
-                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:")))
+                    // Help & Support has the Call Support number the admin set
+                    support(com.cranezo.ui.support.SupportRoutes.HELP)
                 }
-                SheetAction(Icons.Default.ListAlt, R.string.bk_sheet_questions, R.string.bk_sheet_questions_sub) { soon() }
+                SheetAction(Icons.Default.ListAlt, R.string.bk_sheet_questions, R.string.bk_sheet_questions_sub) { support(com.cranezo.ui.support.SupportRoutes.FAQ) }
             }
         }
     }
@@ -221,33 +224,26 @@ fun CraneTypeStep(vm: BookingViewModel? = null, onBack: () -> Unit = {}, onNext:
                     SelectableCard(
                         selected = selected,
                         onClick = { type.id?.let { vm?.onIntent(BookingIntent.SelectCraneType(it)) } },
-                        modifier = Modifier.weight(1f).aspectRatio(1.25f).heightIn(min = dimen_132)
+                        modifier = Modifier.weight(1f).height(dimen_158)
                     ) {
-                        // The whole picture is shown (scaled down, never cropped) above the name strip
-                        CraneImage(
-                            path = type.image,
-                            modifier = Modifier.matchParentSize(),
-                            shape = RoundedCornerShape(dimen_16),
-                            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                            imagePadding = androidx.compose.foundation.layout.PaddingValues(
-                                start = dimen_8, end = dimen_8, top = dimen_8, bottom = dimen_36 + dimen_4
-                            )
-                        )
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.BottomStart)
-                                .fillMaxWidth()
-                                .height(dimen_36)
-                                .background(Color.Black.copy(alpha = 0.45f))
-                                .padding(horizontal = dimen_10),
-                            contentAlignment = Alignment.CenterStart
+                        Column(
+                            modifier = Modifier.matchParentSize().padding(dimen_8),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
+                            CraneImage(
+                                path = type.image,
+                                modifier = Modifier.fillMaxWidth().weight(1f),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                                boxed = false
+                            )
+                            Spacer(modifier = Modifier.height(dimen_8))
                             Textview(
                                 text = type.name.orEmpty(),
                                 size = font_13,
-                                color = Color.White,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1
+                                color = appColors.textPrimary,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                maxLines = 2
                             )
                         }
                         if (selected) SelectedCheck(Modifier.align(Alignment.TopEnd).padding(dimen_8))

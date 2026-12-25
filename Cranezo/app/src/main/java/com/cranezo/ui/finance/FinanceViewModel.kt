@@ -21,6 +21,7 @@ import com.cranezo.ui.finance.model.OperatorEarnings
 import com.cranezo.ui.finance.model.OwnerJobMoney
 import com.cranezo.ui.finance.model.OwnerReport
 import com.cranezo.ui.finance.model.OwnerMoneySummary
+import com.cranezo.ui.finance.model.PayoutJobs
 import com.cranezo.ui.finance.model.PendingJobs
 import com.cranezo.ui.finance.model.PlatformBalance
 import com.cranezo.ui.finance.model.SettlementItem
@@ -54,6 +55,8 @@ data class FinanceUiState(
     val dues: OperatorDues? = null,
     val dueJobs: PendingJobs? = null,
     val platform: PendingJobs? = null,
+    val teamRequests: List<com.cranezo.ui.finance.model.TeamRequest> = emptyList(),
+    val payouts: PayoutJobs? = null,
     val platformBalance: PlatformBalance? = null,
     val report: OwnerReport? = null,
     val settlements: List<SettlementItem> = emptyList(),
@@ -295,6 +298,18 @@ class FinanceViewModel @Inject constructor(
             loadDues()
             onDone()
         }
+    }
+
+    /** Jobs with their breakdown: period today|week|month|all, status all|pending|paid|unpaid */
+    fun loadPayouts(period: String, status: String) {
+        _ui.update { it.copy(payouts = null) }
+        call<PayoutJobs>("owner/settlements/jobs", JSONObject().put("period", period).put("status", status), typeOf<PayoutJobs>(), page = "payouts") { d ->
+            _ui.update { it.copy(payouts = d) }
+        }
+    }
+
+    fun loadTeamRequests() = callAll<com.cranezo.ui.finance.model.TeamRequest>("customer/crane-requests", typeOf<List<com.cranezo.ui.finance.model.TeamRequest>>(), "team_requests") { d ->
+        _ui.update { it.copy(teamRequests = d) }
     }
 
     fun loadPlatform() {

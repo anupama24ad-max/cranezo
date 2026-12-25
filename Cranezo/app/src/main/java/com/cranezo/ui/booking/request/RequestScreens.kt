@@ -151,7 +151,7 @@ fun OfferScreen(bookingVm: BookingViewModel, vm: RequestViewModel, onBack: () ->
             }
             FinSection(stringResource(R.string.rq_none_title)) {
                 Textview(
-                    stringResource(R.string.rq_none_body, trimNumber(e.search_radius_km ?: 20.0)),
+                    stringResource(R.string.rq_none_body),
                     size = font_14, color = appColors.textSecondary
                 )
                 Spacer(modifier = Modifier.height(dimen_10))
