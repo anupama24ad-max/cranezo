@@ -29,7 +29,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 5
-        versionName = "1.0.1"
+        versionName = "1.1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -147,7 +147,7 @@ dependencies {
     implementation("com.google.maps.android:maps-compose:4.4.1")
 
     // Razorpay Checkout (customer online payments: advance and final balance)
-    implementation("com.razorpay:checkout:1.6.33")
+    implementation("com.razorpay:checkout:1.6.41")
 
     // Firebase Cloud Messaging (push notifications)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
