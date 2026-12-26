@@ -1,5 +1,8 @@
 package com.cranezo.ui.finance
 
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
@@ -803,7 +806,7 @@ private fun PayoutList(vm: FinanceViewModel, data: com.cranezo.ui.finance.model.
         data?.totals?.let { t ->
             Spacer(modifier = Modifier.height(dimen_8))
             listOf(R.string.so_paid to t.paid, R.string.so_in_progress to t.pending, R.string.so_not_paid to t.unpaid).forEach { (label, total) ->
-                TextRow(stringResource(label), stringResource(R.string.so_job_count, total?.jobs ?: 0, amountText(total?.amount)))
+                TextRow(stringResource(label), androidx.compose.ui.res.pluralStringResource(R.plurals.so_job_count, total?.jobs ?: 0, total?.jobs ?: 0, amountText(total?.amount)))
             }
         }
     }
@@ -820,7 +823,7 @@ private fun PayoutList(vm: FinanceViewModel, data: com.cranezo.ui.finance.model.
                 Spacer(modifier = Modifier.width(dimen_12))
                 Column(modifier = Modifier.weight(1f)) {
                     Textview(j.crane_title ?: j.booking_code.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold, maxLines = 1)
-                    Textview(listOfNotNull(j.crane_code, j.booking_code).joinToString(" • "), size = font_11, color = appColors.textSecondary, maxLines = 1)
+                    Textview(listOfNotNull(j.crane_code, j.booking_code.takeIf { j.crane_title != null }).joinToString(" • "), size = font_11, color = appColors.textSecondary, maxLines = 1)
                     Textview(
                         listOfNotNull(
                             com.cranezo.utils.formatServerDate(j.completed_at),
@@ -893,33 +896,52 @@ private fun FilterChips(options: List<Pair<String, String>>, selected: String, o
     }
 }
 
-/** A closed filter box that opens its choices as a list */
+/** A closed filter box that opens a rounded list of the same width, with a tick on the chosen one */
 @Composable
 private fun FilterDropdown(options: List<Pair<String, String>>, selected: String, modifier: Modifier = Modifier, onSelect: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Box(modifier) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        val boxWidth = maxWidth
         Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(dimen_12))
-                .background(appColors.subtleFill)
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50))
+                .background(if (open) badgeFill(AmberPrimary) else appColors.subtleFill)
+                .border(dimen_1, if (open) AmberPrimary else appColors.subtleBorder, RoundedCornerShape(50))
                 .clickable { open = true }
-                .padding(horizontal = dimen_12, vertical = dimen_10),
+                .padding(horizontal = dimen_14, vertical = dimen_10),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Textview(options.firstOrNull { it.first == selected }?.second.orEmpty(), size = font_13, color = appColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = appColors.textSecondary, modifier = Modifier.size(dimen_18))
+            val textColor = if (open) badgeText(AmberPrimary) else appColors.textPrimary
+            Textview(options.firstOrNull { it.first == selected }?.second.orEmpty(), size = font_13, color = textColor, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+            Icon(
+                if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                contentDescription = null, tint = textColor, modifier = Modifier.size(dimen_18)
+            )
         }
-        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        androidx.compose.material3.DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            modifier = Modifier.width(boxWidth),
+            offset = androidx.compose.ui.unit.DpOffset(dimen_1 - dimen_1, dimen_6),
+            shape = RoundedCornerShape(dimen_16),
+            containerColor = appColors.screenTop,
+            border = androidx.compose.foundation.BorderStroke(dimen_1, appColors.subtleBorder)
+        ) {
             options.forEach { (key, label) ->
-                androidx.compose.material3.DropdownMenuItem(
-                    text = {
-                        Textview(
-                            label, size = font_13,
-                            color = if (key == selected) appColors.primaryText else appColors.textPrimary,
-                            fontWeight = if (key == selected) FontWeight.Bold else FontWeight.Normal
-                        )
-                    },
-                    onClick = { open = false; onSelect(key) }
-                )
+                val on = key == selected
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = dimen_6, vertical = dimen_1)
+                        .clip(RoundedCornerShape(dimen_12))
+                        .background(if (on) badgeFill(AmberPrimary) else Color.Transparent)
+                        .clickable { open = false; onSelect(key) }
+                        .padding(horizontal = dimen_10, vertical = dimen_10),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Textview(
+                        label, size = font_13, color = if (on) badgeText(AmberPrimary) else appColors.textPrimary,
+                        fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, maxLines = 1, modifier = Modifier.weight(1f)
+                    )
+                    if (on) Icon(Icons.Filled.Check, contentDescription = null, tint = badgeText(AmberPrimary), modifier = Modifier.size(dimen_16))
+                }
             }
         }
     }

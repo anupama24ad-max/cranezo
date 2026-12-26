@@ -476,7 +476,10 @@
     <string name="op_pending_settlement">పెండింగ్ సెటిల్‌మెంట్</string>
     <string name="op_completed_settlement">పూర్తయిన సెటిల్‌మెంట్</string>
     <string name="op_jobs_earnings">పనులు &amp; సంపాదన</string>
-    <string name="op_n_jobs">%1$d పనులు</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d పని</item>
+        <item quantity="other">%1$d పనులు</item>
+    </plurals>
     <string name="op_settled">సెటిల్ అయింది</string>
     <string name="op_pending_settlement_tag">పెండింగ్ సెటిల్‌మెంట్</string>
     <string name="op_new_job_message">మీకు కొత్త పని కేటాయించబడింది. దయచేసి చూడండి.</string>

@@ -169,7 +169,7 @@ fun OfferScreen(bookingVm: BookingViewModel, vm: RequestViewModel, onBack: () ->
         }
 
         // ---- price ----
-        FinSection(stringResource(R.string.rq_cranes_near, e.found ?: 0)) {
+        FinSection(androidx.compose.ui.res.pluralStringResource(R.plurals.rq_cranes_near, e.found ?: 0, e.found ?: 0)) {
             e.price_range?.let { r ->
                 TextRow(
                     stringResource(R.string.rq_usual_price, e.hours ?: 0),

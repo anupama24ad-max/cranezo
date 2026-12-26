@@ -250,12 +250,11 @@ class BookingActivity :
                 LocationStep(vm, onBack = leave, onNext = { nav.navigate(BookingRoutes.DATETIME) })
             }
             composable(BookingRoutes.DATETIME) {
-                // "When" now includes how long: straight to the price screen
-                DateTimeStep(vm, onBack = leave, onNext = { nav.navigate(BookingRoutes.OFFER) })
+                // "When" now includes how long: straight to the cranes near the site
+                DateTimeStep(vm, onBack = leave, onNext = { vm.onIntent(BookingIntent.Search) })
             }
             composable(BookingRoutes.DURATION) {
-                // No list of cranes: the customer sees the price and makes an offer to every owner nearby
-                DurationStep(vm, onBack = leave, onNext = { nav.navigate(BookingRoutes.OFFER) })
+                DurationStep(vm, onBack = leave, onNext = { vm.onIntent(BookingIntent.Search) })
             }
             composable(BookingRoutes.OFFER) {
                 com.cranezo.ui.booking.request.OfferScreen(
@@ -282,7 +281,7 @@ class BookingActivity :
                 )
             }
             composable(BookingRoutes.RESULTS) {
-                AvailableCranesScreen(vm, onBack = leave, onEditRequirements = { backTo(BookingRoutes.DURATION) })
+                AvailableCranesScreen(vm, onBack = leave, onEditRequirements = { backTo(BookingRoutes.DATETIME) })
             }
             composable(BookingRoutes.CRANE) {
                 BookableCraneScreen(

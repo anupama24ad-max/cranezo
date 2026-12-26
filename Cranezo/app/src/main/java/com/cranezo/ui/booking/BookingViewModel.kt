@@ -395,7 +395,8 @@ class BookingViewModel @Inject constructor(
                             nextMin = paging?.max ?: (min + PAGE)
                         )
                     }
-                    if (reset) _effect.send(BookingEffect.Go(BookingRoutes.RESULTS))
+                    // cranes nearby: list them to book; none: the screen that sends the request to the Cranezo team
+                    if (reset) _effect.send(BookingEffect.Go(if (page.isEmpty()) BookingRoutes.OFFER else BookingRoutes.RESULTS))
                 },
                 failure = { _, _, message ->
                     _uiState.update { it.copy(isLoadingMore = false) }

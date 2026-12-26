@@ -16,7 +16,10 @@
     <string name="rq_change_details">Change time or place</string>
     <string name="rq_sent_team_title">Sent to our team</string>
     <string name="rq_sent_team_body">Our team has your request and will call you soon.</string>
-    <string name="rq_cranes_near">%1$d cranes near you</string>
+    <plurals name="rq_cranes_near">
+        <item quantity="one">%1$d crane near you</item>
+        <item quantity="other">%1$d cranes near you</item>
+    </plurals>
     <string name="rq_usual_price">Usual price for %1$d hours</string>
     <string name="rq_distance_charge">Distance charge (first %1$s km free)</string>
     <string name="rq_free">Free</string>
@@ -211,8 +214,8 @@
     <string name="bk_confirm_location">Confirm location</string>
     <string name="bk_finding_address">Finding the address…</string>
     <string name="bk_map_needs_key">The map is not available on this build.</string>
-    <string name="bk_pickup_point">Pickup point</string>
-    <string name="bk_select_pickup">Select pickup</string>
+    <string name="bk_pickup_point">Work site</string>
+    <string name="bk_select_pickup">Select work site</string>
     <string name="bk_search_address">Search address</string>
     <string name="bk_set_address">Set address</string>
     <string name="op_reach_site_toast">You are %1$s from the site. Reach the site to continue.</string>

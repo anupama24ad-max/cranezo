@@ -576,7 +576,10 @@
     <string name="op_pending_settlement">തീർപ്പാക്കാനുള്ള തുക</string>
     <string name="op_completed_settlement">തീർപ്പാക്കിയ തുക</string>
     <string name="op_jobs_earnings">ജോലികളും വരുമാനവും</string>
-    <string name="op_n_jobs">%1$d ജോലികൾ</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d ജോലി</item>
+        <item quantity="other">%1$d ജോലികൾ</item>
+    </plurals>
     <string name="op_settled">തീർപ്പാക്കി</string>
     <string name="op_pending_settlement_tag">തീർപ്പാക്കാനുള്ള തുക</string>
     <string name="op_new_job_message">നിങ്ങൾക്ക് പുതിയ ജോലി ഏൽപ്പിച്ചു. പരിശോധിക്കുക.</string>

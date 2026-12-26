@@ -576,7 +576,10 @@
     <string name="op_pending_settlement">ಬಾಕಿ ಇತ್ಯರ್ಥ</string>
     <string name="op_completed_settlement">ಪೂರ್ಣಗೊಂಡ ಇತ್ಯರ್ಥ</string>
     <string name="op_jobs_earnings">ಕೆಲಸಗಳು &amp; ಗಳಿಕೆ</string>
-    <string name="op_n_jobs">%1$d ಕೆಲಸಗಳು</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d ಕೆಲಸ</item>
+        <item quantity="other">%1$d ಕೆಲಸಗಳು</item>
+    </plurals>
     <string name="op_settled">ಇತ್ಯರ್ಥವಾಗಿದೆ</string>
     <string name="op_pending_settlement_tag">ಬಾಕಿ ಇತ್ಯರ್ಥ</string>
     <string name="op_new_job_message">ನಿಮಗೆ ಹೊಸ ಕೆಲಸ ನಿಯೋಜಿಸಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಿ.</string>

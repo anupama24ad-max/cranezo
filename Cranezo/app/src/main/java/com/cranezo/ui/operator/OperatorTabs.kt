@@ -554,7 +554,7 @@ fun OperatorEarningsTab(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
                     Textview(stringResource(R.string.op_period_earnings), size = font_12, color = appColors.textSecondary)
-                    Textview(stringResource(R.string.op_n_jobs, summary?.period_jobs ?: 0), size = font_11, color = appColors.textSecondary)
+                    Textview(androidx.compose.ui.res.pluralStringResource(R.plurals.op_n_jobs, summary?.period_jobs ?: 0, summary?.period_jobs ?: 0), size = font_11, color = appColors.textSecondary)
                 }
                 Textview(if ((state.home?.monthly_salary ?: 0.0) > 0 && (summary?.period_earnings ?: 0.0) == 0.0) stringResource(R.string.op_salaried) else rupees(summary?.period_earnings ?: 0.0), size = font_22, color = appColors.primaryText, fontWeight = FontWeight.Bold)
             }
@@ -579,7 +579,7 @@ fun OperatorEarningsTab(
         Textview(stringResource(R.string.op_settle_48h), size = font_12, color = appColors.textSecondary)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Textview(stringResource(R.string.op_jobs_earnings), size = font_16, color = appColors.textPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Textview(stringResource(R.string.op_n_jobs, state.earningsTotal), size = font_11, color = appColors.textSecondary)
+            Textview(androidx.compose.ui.res.pluralStringResource(R.plurals.op_n_jobs, state.earningsTotal, state.earningsTotal), size = font_11, color = appColors.textSecondary)
         }
 
         state.earningItems.forEach { item ->

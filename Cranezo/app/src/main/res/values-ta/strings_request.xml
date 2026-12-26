@@ -11,7 +11,10 @@
     <string name="rq_change_details">நேரம் அல்லது இடத்தை மாற்று</string>
     <string name="rq_sent_team_title">எங்கள் குழுவுக்கு அனுப்பப்பட்டது</string>
     <string name="rq_sent_team_body">உங்கள் கோரிக்கை எங்களிடம் உள்ளது, விரைவில் அழைப்போம்.</string>
-    <string name="rq_cranes_near">உங்கள் அருகில் %1$d கிரேன்கள்</string>
+    <plurals name="rq_cranes_near">
+        <item quantity="one">உங்கள் அருகில் %1$d கிரேன்</item>
+        <item quantity="other">உங்கள் அருகில் %1$d கிரேன்கள்</item>
+    </plurals>
     <string name="rq_usual_price">%1$d மணிக்கு வழக்கமான விலை</string>
     <string name="rq_distance_charge">தூரக் கட்டணம் (முதல் %1$s கி.மீ இலவசம்)</string>
     <string name="rq_free">இலவசம்</string>
@@ -201,8 +204,8 @@
     <string name="bk_confirm_location">இடத்தை உறுதிசெய்</string>
     <string name="bk_finding_address">முகவரியைத் தேடுகிறது…</string>
     <string name="bk_map_needs_key">இந்தப் பதிப்பில் வரைபடம் இல்லை.</string>
-    <string name="bk_pickup_point">தொடக்க இடம்</string>
-    <string name="bk_select_pickup">தொடக்க இடத்தைத் தேர்ந்தெடு</string>
+    <string name="bk_pickup_point">வேலை இடம்</string>
+    <string name="bk_select_pickup">வேலை இடத்தைத் தேர்ந்தெடு</string>
     <string name="bk_search_address">முகவரி தேடு</string>
     <string name="bk_set_address">முகவரியை அமை</string>
     <string name="op_reach_site_toast">நீங்கள் தளத்திலிருந்து %1$s தொலைவில் உள்ளீர்கள். தொடர தளத்தை அடையவும்.</string>

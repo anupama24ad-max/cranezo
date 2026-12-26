@@ -576,7 +576,10 @@
     <string name="op_pending_settlement">நிலுவைத் தீர்வு</string>
     <string name="op_completed_settlement">முடிந்த தீர்வு</string>
     <string name="op_jobs_earnings">வேலைகள் &amp; வருமானம்</string>
-    <string name="op_n_jobs">%1$d வேலைகள்</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d வேலை</item>
+        <item quantity="other">%1$d வேலைகள்</item>
+    </plurals>
     <string name="op_settled">தீர்க்கப்பட்டது</string>
     <string name="op_pending_settlement_tag">நிலுவைத் தீர்வு</string>
     <string name="op_new_job_message">உங்களுக்குப் புதிய வேலை ஒதுக்கப்பட்டுள்ளது. பார்க்கவும்.</string>

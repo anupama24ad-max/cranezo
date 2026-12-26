@@ -60,7 +60,7 @@ fun OwnerReportScreen(vm: FinanceViewModel, onBack: () -> Unit) {
         }
 
         FinSection(stringResource(R.string.rep_money)) {
-            Textview(stringResource(R.string.op_n_jobs, r?.jobs ?: 0), size = font_12, color = appColors.textSecondary)
+            Textview(androidx.compose.ui.res.pluralStringResource(R.plurals.op_n_jobs, r?.jobs ?: 0, r?.jobs ?: 0), size = font_12, color = appColors.textSecondary)
             Spacer(modifier = Modifier.height(dimen_6))
             MoneyRow(stringResource(R.string.rep_customers_paid), r?.customer_paid)
             MoneyRow(stringResource(R.string.rep_platform_fee, trimNumber(r?.platform_fee_percent ?: 0.0)), -(r?.platform_fee ?: 0.0))
@@ -85,7 +85,7 @@ fun OwnerReportScreen(vm: FinanceViewModel, onBack: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Textview(o.operator?.name.orEmpty(), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                        Textview(stringResource(R.string.op_n_jobs, o.jobs ?: 0), size = font_11, color = appColors.textSecondary)
+                        Textview(androidx.compose.ui.res.pluralStringResource(R.plurals.op_n_jobs, o.jobs ?: 0, o.jobs ?: 0), size = font_11, color = appColors.textSecondary)
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Textview(amountText(o.commission), size = font_14, color = appColors.textPrimary, fontWeight = FontWeight.Bold)

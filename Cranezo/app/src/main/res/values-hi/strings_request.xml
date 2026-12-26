@@ -11,7 +11,10 @@
     <string name="rq_change_details">समय या जगह बदलें</string>
     <string name="rq_sent_team_title">टीम को भेज दिया</string>
     <string name="rq_sent_team_body">हमारी टीम के पास आपका अनुरोध है और जल्द ही आपको कॉल करेगी।</string>
-    <string name="rq_cranes_near">आपके पास %1$d क्रेन</string>
+    <plurals name="rq_cranes_near">
+        <item quantity="one">आपके पास %1$d क्रेन</item>
+        <item quantity="other">आपके पास %1$d क्रेन</item>
+    </plurals>
     <string name="rq_usual_price">%1$d घंटे की सामान्य कीमत</string>
     <string name="rq_distance_charge">दूरी शुल्क (पहले %1$s किमी मुफ्त)</string>
     <string name="rq_free">मुफ्त</string>
@@ -206,8 +209,8 @@
     <string name="bk_confirm_location">लोकेशन पक्की करें</string>
     <string name="bk_finding_address">पता ढूँढ रहे हैं…</string>
     <string name="bk_map_needs_key">इस बिल्ड में नक्शा उपलब्ध नहीं है।</string>
-    <string name="bk_pickup_point">पिकअप पॉइंट</string>
-    <string name="bk_select_pickup">पिकअप चुनें</string>
+    <string name="bk_pickup_point">काम की जगह</string>
+    <string name="bk_select_pickup">काम की जगह चुनें</string>
     <string name="bk_search_address">पता खोजें</string>
     <string name="bk_set_address">पता सेट करें</string>
     <string name="op_reach_site_toast">आप साइट से %1$s दूर हैं। आगे बढ़ने के लिए साइट पर पहुँचें।</string>

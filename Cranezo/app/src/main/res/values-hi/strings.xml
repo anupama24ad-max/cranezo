@@ -476,7 +476,10 @@
     <string name="op_pending_settlement">लंबित निपटान</string>
     <string name="op_completed_settlement">पूरा निपटान</string>
     <string name="op_jobs_earnings">काम और कमाई</string>
-    <string name="op_n_jobs">%1$d काम</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d काम</item>
+        <item quantity="other">%1$d काम</item>
+    </plurals>
     <string name="op_settled">निपटाया गया</string>
     <string name="op_pending_settlement_tag">लंबित निपटान</string>
     <string name="op_new_job_message">आपको एक नया काम असाइन हुआ है। कृपया देखें।</string>

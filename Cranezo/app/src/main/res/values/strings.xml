@@ -630,7 +630,10 @@
     <string name="op_pending_settlement">Pending Settlement</string>
     <string name="op_completed_settlement">Completed Settlement</string>
     <string name="op_jobs_earnings">Jobs &amp; Earnings</string>
-    <string name="op_n_jobs">%1$d Jobs</string>
+    <plurals name="op_n_jobs">
+        <item quantity="one">%1$d Job</item>
+        <item quantity="other">%1$d Jobs</item>
+    </plurals>
     <string name="op_settled">Settled</string>
     <string name="op_pending_settlement_tag">Pending Settlement</string>
     <string name="op_new_job_message">A new job has been assigned to you. Please review it.</string>
@@ -935,7 +938,10 @@
     <string name="so_op_salaried">Operator salaried</string>
     <string name="so_op_not_set">Operator pay not set</string>
     <string name="so_none">No jobs for this filter.</string>
-    <string name="so_job_count">%1$d jobs · %2$s</string>
+    <plurals name="so_job_count">
+        <item quantity="one">%1$d job · %2$s</item>
+        <item quantity="other">%1$d jobs · %2$s</item>
+    </plurals>
     <string name="tip_none">No tip</string>
     <string name="tip_add">Add a tip for your operator</string>
     <string name="tip_add_sub">Paid together with the balance. All of it goes to the operator.</string>
